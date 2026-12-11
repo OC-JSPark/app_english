@@ -1,0 +1,897 @@
+[
+  {
+    "code": "ted_cutts_30days",
+    "title": "Try Something New for 30 Days",
+    "speaker": "Matt Cutts",
+    "youtube_id": "JnfBXjWm7hc",
+    "duration_sec": 207,
+    "level": 1,
+    "segments": [
+      {
+        "seq": 1,
+        "start_ms": 15260,
+        "end_ms": 20236,
+        "hint_ko": "몇 년 전, 나는 틀에 박힌 생활에 갇힌 듯한 기분이었다.",
+        "is_benchmark": true
+      },
+      {
+        "seq": 2,
+        "start_ms": 20260,
+        "end_ms": 28236,
+        "hint_ko": "그래서 한 유명한 다큐멘터리 감독을 본받아 30일 동안 새로운 것을 해 보기로 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 3,
+        "start_ms": 28783,
+        "end_ms": 30536,
+        "hint_ko": "아이디어는 사실 꽤 간단하다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 4,
+        "start_ms": 30935,
+        "end_ms": 36236,
+        "hint_ko": "늘 삶에 더하고 싶었던 일을 하나 떠올려서, 앞으로 30일 동안 해 보라.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 5,
+        "start_ms": 37157,
+        "end_ms": 46236,
+        "hint_ko": "30일은 새 습관을 들이거나, 뉴스 보기 같은 습관을 끊기에 딱 알맞은 기간이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 6,
+        "start_ms": 46260,
+        "end_ms": 49451,
+        "hint_ko": "30일 도전을 하면서 몇 가지를 배웠다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 7,
+        "start_ms": 49882,
+        "end_ms": 57236,
+        "hint_ko": "첫째, 몇 달이 그냥 잊힌 채 흘러가는 대신 시간이 훨씬 더 기억에 남았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 8,
+        "start_ms": 57260,
+        "end_ms": 60832,
+        "hint_ko": "이건 한 달 동안 매일 사진 한 장을 찍는 도전의 일부였다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 9,
+        "start_ms": 60856,
+        "end_ms": 65281,
+        "hint_ko": "그날 내가 어디에 있었고 무엇을 하고 있었는지 정확히 기억난다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 10,
+        "start_ms": 66392,
+        "end_ms": 72236,
+        "hint_ko": "더 많고 더 어려운 30일 도전을 할수록 자신감이 커졌다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 11,
+        "start_ms": 72839,
+        "end_ms": 79105,
+        "hint_ko": "책상에만 붙어 있던 컴퓨터광이 자전거로 출근하는 사람이 됐다. 그것도 재미로!",
+        "is_benchmark": false
+      },
+      {
+        "seq": 12,
+        "start_ms": 80503,
+        "end_ms": 85236,
+        "hint_ko": "작년에는 아프리카에서 가장 높은 산인 킬리만자로에도 올랐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 13,
+        "start_ms": 85260,
+        "end_ms": 90283,
+        "hint_ko": "30일 도전을 시작하기 전이었다면 그렇게 모험하지는 못했을 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 14,
+        "start_ms": 91260,
+        "end_ms": 98236,
+        "hint_ko": "무언가를 정말 간절히 원하면 30일 동안은 무엇이든 할 수 있다는 것도 알게 됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 15,
+        "start_ms": 99365,
+        "end_ms": 101230,
+        "hint_ko": "소설을 써 보고 싶었던 적이 있나요?",
+        "is_benchmark": false
+      },
+      {
+        "seq": 16,
+        "start_ms": 102219,
+        "end_ms": 110236,
+        "hint_ko": "매년 11월이면 수만 명이 30일 만에 5만 단어짜리 소설을 처음부터 써 보려고 한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 17,
+        "start_ms": 110923,
+        "end_ms": 116999,
+        "hint_ko": "한 달 동안 하루에 1,667단어씩만 쓰면 된다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 18,
+        "start_ms": 117833,
+        "end_ms": 119236,
+        "hint_ko": "그래서 나도 해 봤다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 19,
+        "start_ms": 119260,
+        "end_ms": 124242,
+        "hint_ko": "비결은 그날 쓸 분량을 다 쓰기 전에는 잠자리에 들지 않는 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 20,
+        "start_ms": 124790,
+        "end_ms": 127958,
+        "hint_ko": "잠은 모자라겠지만 소설은 끝낼 수 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 21,
+        "start_ms": 129029,
+        "end_ms": 132236,
+        "hint_ko": "그럼 내 책이 다음번 위대한 미국 소설일까?",
+        "is_benchmark": false
+      },
+      {
+        "seq": 22,
+        "start_ms": 132707,
+        "end_ms": 136096,
+        "hint_ko": "아니다. 한 달 만에 썼으니 형편없다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 23,
+        "start_ms": 137786,
+        "end_ms": 146236,
+        "hint_ko": "하지만 앞으로 파티에서 유명인을 만나도 '저는 컴퓨터 과학자예요'라고만 말할 필요는 없다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 24,
+        "start_ms": 146260,
+        "end_ms": 149599,
+        "hint_ko": "원한다면 '저는 소설가예요'라고 말할 수 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 25,
+        "start_ms": 153009,
+        "end_ms": 155236,
+        "hint_ko": "마지막으로 하나만 더 말하고 싶다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 26,
+        "start_ms": 155260,
+        "end_ms": 162483,
+        "hint_ko": "계속할 수 있는 작고 지속 가능한 변화를 만들었을 때 더 오래 유지됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 27,
+        "start_ms": 162507,
+        "end_ms": 165236,
+        "hint_ko": "크고 엉뚱한 도전이 나쁜 것은 아니다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 28,
+        "start_ms": 165260,
+        "end_ms": 167626,
+        "hint_ko": "사실 그런 도전은 정말 재미있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 29,
+        "start_ms": 168088,
+        "end_ms": 169690,
+        "hint_ko": "하지만 오래 유지되기는 어렵다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 30,
+        "start_ms": 170510,
+        "end_ms": 174917,
+        "hint_ko": "30일 동안 설탕을 끊었더니, 31일째에는 이런 모습이 됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 31,
+        "start_ms": 177269,
+        "end_ms": 179710,
+        "hint_ko": "그래서 여러분에게 묻고 싶다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 32,
+        "start_ms": 179734,
+        "end_ms": 181469,
+        "hint_ko": "무엇을 기다리고 있나요?",
+        "is_benchmark": false
+      },
+      {
+        "seq": 33,
+        "start_ms": 181493,
+        "end_ms": 187395,
+        "hint_ko": "장담하건대, 앞으로 30일은 좋든 싫든 지나갈 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 34,
+        "start_ms": 187419,
+        "end_ms": 193389,
+        "hint_ko": "그러니 늘 해 보고 싶었던 일을 떠올려서 한번 도전해 보는 게 어떨까요!",
+        "is_benchmark": false
+      },
+      {
+        "seq": 35,
+        "start_ms": 193971,
+        "end_ms": 195320,
+        "hint_ko": "앞으로 30일 동안요.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 36,
+        "start_ms": 195916,
+        "end_ms": 197236,
+        "hint_ko": "고맙습니다.",
+        "is_benchmark": false
+      }
+    ]
+  },
+  {
+    "code": "ted_jones_nurses",
+    "title": "A Tribute to Nurses",
+    "speaker": "Carolyn Jones",
+    "youtube_id": "urOCG-MlB9g",
+    "duration_sec": 649,
+    "level": 1,
+    "segments": [
+      {
+        "seq": 1,
+        "start_ms": 12460,
+        "end_ms": 20660,
+        "hint_ko": "환자로서 우리는 보통 의사 이름은 기억하지만, 간호사 이름은 잊곤 한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 2,
+        "start_ms": 21420,
+        "end_ms": 22620,
+        "hint_ko": "나는 한 명을 기억한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 3,
+        "start_ms": 23220,
+        "end_ms": 31220,
+        "hint_ko": "몇 년 전 유방암에 걸렸는데, 수술과 치료 초기는 그럭저럭 잘 넘겼다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 4,
+        "start_ms": 31660,
+        "end_ms": 36156,
+        "hint_ko": "무슨 일이 있는지 숨길 수 있었고, 모두가 알 필요는 없었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 5,
+        "start_ms": 36180,
+        "end_ms": 41620,
+        "hint_ko": "딸을 학교에 데려다주고 남편과 외식도 할 수 있었다. 사람들을 속일 수 있었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 6,
+        "start_ms": 42540,
+        "end_ms": 53780,
+        "hint_ko": "하지만 항암 치료 날짜가 잡히자 겁이 났다. 그 치료로 머리카락이 모두 빠질 걸 알았기 때문이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 7,
+        "start_ms": 54300,
+        "end_ms": 58420,
+        "hint_ko": "더 이상 아무 일 없는 척할 수 없을 것이었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 8,
+        "start_ms": 59260,
+        "end_ms": 60556,
+        "hint_ko": "나는 무서웠다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 9,
+        "start_ms": 60580,
+        "end_ms": 66556,
+        "hint_ko": "모두가 나를 조심조심 대하는 게 어떤 기분인지 알았고, 그저 평범하게 느끼고 싶었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 10,
+        "start_ms": 66580,
+        "end_ms": 73916,
+        "hint_ko": "첫 항암 치료를 받으러 간 날, 나는 감정적으로 무너진 상태였다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 11,
+        "start_ms": 73940,
+        "end_ms": 82476,
+        "hint_ko": "담당 간호사 조앤이 들어왔을 때, 온몸이 의자에서 일어나 도망치라고 말하고 있었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 12,
+        "start_ms": 82500,
+        "end_ms": 86260,
+        "hint_ko": "하지만 조앤은 나를 보며 오랜 친구처럼 말을 걸었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 13,
+        "start_ms": 87060,
+        "end_ms": 90596,
+        "hint_ko": "그러고는 머리 염색을 어디서 했느냐고 물었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 14,
+        "start_ms": 91740,
+        "end_ms": 98556,
+        "hint_ko": "장난하나 싶었다. 머리카락을 곧 잃을 사람에게 머리 얘기를 하다니?",
+        "is_benchmark": false
+      },
+      {
+        "seq": 15,
+        "start_ms": 98580,
+        "end_ms": 102900,
+        "hint_ko": "조금 화가 나서 '정말요? 머리 얘기요?'라고 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 16,
+        "start_ms": 103460,
+        "end_ms": 107180,
+        "hint_ko": "그녀는 어깨를 으쓱하며 '다시 자랄 거예요.'라고 말했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 17,
+        "start_ms": 108100,
+        "end_ms": 115196,
+        "hint_ko": "그 순간 그녀는 내가 놓친 것, 언젠가 내 삶이 다시 평범해질 거라는 걸 말해 주었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 18,
+        "start_ms": 115220,
+        "end_ms": 118620,
+        "hint_ko": "그녀는 정말 그렇게 믿었고, 그래서 나도 믿게 됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 19,
+        "start_ms": 119340,
+        "end_ms": 125756,
+        "hint_ko": "암과 싸우면서 머리카락 걱정을 하는 게 처음엔 사소해 보일 수 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 20,
+        "start_ms": 125780,
+        "end_ms": 133860,
+        "hint_ko": "하지만 외모만이 아니라, 모두가 나를 너무 조심스럽게 대할까 봐 걱정되는 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 21,
+        "start_ms": 134580,
+        "end_ms": 138116,
+        "hint_ko": "조앤 덕분에 6개월 만에 처음으로 평범한 기분을 느꼈다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 22,
+        "start_ms": 138140,
+        "end_ms": 147620,
+        "hint_ko": "우리는 그녀의 남자 친구, 뉴욕에서 집 구하기, 내 치료 반응에 대해 뒤섞어 이야기했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 23,
+        "start_ms": 148180,
+        "end_ms": 154820,
+        "hint_ko": "그녀가 어떻게 본능적으로 나와 이야기하는 법을 알았는지 늘 궁금했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 24,
+        "start_ms": 155300,
+        "end_ms": 162540,
+        "hint_ko": "조앤과 그녀에 대한 존경심이 간호사의 세계로 들어가는 여정의 시작이었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 25,
+        "start_ms": 163180,
+        "end_ms": 168300,
+        "hint_ko": "몇 년 뒤, 간호사들이 하는 일을 기리는 프로젝트를 맡게 됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 26,
+        "start_ms": 168940,
+        "end_ms": 173460,
+        "hint_ko": "조앤부터 시작해서 전국에서 100명이 넘는 간호사를 만났다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 27,
+        "start_ms": 174140,
+        "end_ms": 181380,
+        "hint_ko": "5년 동안 책과 다큐멘터리를 위해 간호사들을 인터뷰하고 사진과 영상으로 담았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 28,
+        "start_ms": 182380,
+        "end_ms": 196020,
+        "hint_ko": "팀과 함께 노화·전쟁·빈곤·교도소 같은 큰 보건 문제가 있는 곳들로 미국 횡단 경로를 짰다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 29,
+        "start_ms": 196660,
+        "end_ms": 203340,
+        "hint_ko": "그리고 그런 문제를 겪는 환자가 가장 많은 곳으로 갔다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 30,
+        "start_ms": 204100,
+        "end_ms": 209700,
+        "hint_ko": "병원과 시설에 그곳을 가장 잘 대표할 간호사를 추천해 달라고 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 31,
+        "start_ms": 210620,
+        "end_ms": 213460,
+        "hint_ko": "처음 만난 간호사 중 한 명은 브리짓이었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 32,
+        "start_ms": 214020,
+        "end_ms": 217500,
+        "hint_ko": "브리짓은 카메룬에서 네 남매 중 맏이로 태어났다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 33,
+        "start_ms": 218220,
+        "end_ms": 224076,
+        "hint_ko": "그녀의 아버지는 일하다가 4층에서 떨어져 허리를 크게 다쳤다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 34,
+        "start_ms": 224100,
+        "end_ms": 230700,
+        "hint_ko": "아버지는 누워만 지내면서 필요한 돌봄을 받지 못하는 게 어떤지 자주 이야기했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 35,
+        "start_ms": 231220,
+        "end_ms": 234980,
+        "hint_ko": "그 일이 브리짓을 간호사의 길로 이끌었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 36,
+        "start_ms": 235820,
+        "end_ms": 244780,
+        "hint_ko": "지금 뉴욕의 간호사인 그녀는 다양한 배경과 종교를 가진 환자들을 돌본다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 37,
+        "start_ms": 245220,
+        "end_ms": 253020,
+        "hint_ko": "그녀는 문화 차이가 건강에 미치는 영향을 이해하는 데 경력을 바쳤다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 38,
+        "start_ms": 254100,
+        "end_ms": 261900,
+        "hint_ko": "그녀는 중환자실에 깃털 한 묶음을 가져오고 싶어 했던 환자 이야기를 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 39,
+        "start_ms": 262900,
+        "end_ms": 265916,
+        "hint_ko": "그것이 그 환자가 마음의 위안을 얻는 방법이었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 40,
+        "start_ms": 265940,
+        "end_ms": 279940,
+        "hint_ko": "환자들은 저마다 다른 종교와 물건으로 위안을 얻으니, 그 모두를 존중해야 한다고 말했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 41,
+        "start_ms": 281020,
+        "end_ms": 290316,
+        "hint_ko": "이 사람은 제이슨이다. 산간 지역의 방문 간호사로, 어릴 때 아버지가 주유소와 정비소를 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 42,
+        "start_ms": 290340,
+        "end_ms": 294660,
+        "hint_ko": "그래서 그는 지금 간호사로 돌보는 그 동네에서 자동차를 고쳤다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 43,
+        "start_ms": 295420,
+        "end_ms": 302556,
+        "hint_ko": "대학 시절엔 남자가 간호사가 되는 게 멋없다고 여겨져서 몇 년 동안 피했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 44,
+        "start_ms": 302580,
+        "end_ms": 308020,
+        "hint_ko": "한동안 트럭을 몰았지만, 그의 인생은 늘 그를 간호 일로 다시 이끌었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 45,
+        "start_ms": 310060,
+        "end_ms": 315876,
+        "hint_ko": "산간 지역 간호사인 제이슨은 구급차도 못 가는 곳까지 간다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 46,
+        "start_ms": 315900,
+        "end_ms": 319340,
+        "hint_ko": "이 사진에서 그는 예전에 도로였던 곳에 서 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 47,
+        "start_ms": 319900,
+        "end_ms": 333300,
+        "hint_ko": "광산 개발로 길이 물에 잠겨서, 이제 환자 집에 가려면 차를 몰고 개울을 거슬러 올라가야 한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 48,
+        "start_ms": 334180,
+        "end_ms": 337260,
+        "hint_ko": "내가 함께 간 날, 차 앞 범퍼가 떨어져 나갔다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 49,
+        "start_ms": 337980,
+        "end_ms": 344596,
+        "hint_ko": "다음 날 아침 그는 일어나서 차를 고치고, 다음 환자를 만나러 나섰다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 50,
+        "start_ms": 345500,
+        "end_ms": 356620,
+        "hint_ko": "그가 큰 연민으로 환자를 돌보는 걸 보며, 간호가 얼마나 가까이 다가가는 일인지 다시 느꼈다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 51,
+        "start_ms": 357860,
+        "end_ms": 360956,
+        "hint_ko": "브라이언을 만났을 때 그는 아직 마음의 상처가 생생했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 52,
+        "start_ms": 360980,
+        "end_ms": 368196,
+        "hint_ko": "해외 파병에서 막 돌아와 아직 일상생활에 다시 적응하지 못한 상태였다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 53,
+        "start_ms": 368220,
+        "end_ms": 375756,
+        "hint_ko": "그는 독일에서 전장에서 막 온 군인들을 돌보던 간호사 시절을 이야기했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 54,
+        "start_ms": 375780,
+        "end_ms": 381660,
+        "hint_ko": "병원에서 군인들이 눈을 떴을 때 처음 보는 사람이 그일 때가 많았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 55,
+        "start_ms": 382300,
+        "end_ms": 392940,
+        "hint_ko": "다친 채 누워 있는 군인들이 처음 하는 말은 '언제 돌아갈 수 있나요? 동료들을 두고 왔어요.'였다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 56,
+        "start_ms": 393900,
+        "end_ms": 398900,
+        "hint_ko": "브라이언은 '아무 데도 안 가요. 이미 충분히 했어요.'라고 말해 줘야 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 57,
+        "start_ms": 399820,
+        "end_ms": 404580,
+        "hint_ko": "브라이언은 간호사이자 전투를 겪은 군인이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 58,
+        "start_ms": 405100,
+        "end_ms": 411540,
+        "hint_ko": "그래서 그는 자신이 돌보는 참전 용사들을 이해하고 치유를 돕기에 특별한 위치에 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 59,
+        "start_ms": 413380,
+        "end_ms": 419116,
+        "hint_ko": "이분은 스티븐 수녀로, 위스콘신에서 요양원을 운영한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 60,
+        "start_ms": 419140,
+        "end_ms": 423596,
+        "hint_ko": "그 요양원에는 삶의 처음부터 끝까지가 모두 담겨 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 61,
+        "start_ms": 423620,
+        "end_ms": 433876,
+        "hint_ko": "어릴 때 농장에 살고 싶었던 그녀는 농장 동물을 데려올 기회가 생기자 신나서 데려왔다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 62,
+        "start_ms": 433900,
+        "end_ms": 437436,
+        "hint_ko": "봄이 되면 그 동물들이 새끼를 낳는다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 63,
+        "start_ms": 437460,
+        "end_ms": 453860,
+        "hint_ko": "그녀는 새끼 동물로 동물 치료를 하는데, 자기 이름도 기억 못 하는 어르신들도 새끼 양을 안으면 기뻐한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 64,
+        "start_ms": 455220,
+        "end_ms": 461276,
+        "hint_ko": "그날 나는 촬영을 위해 그녀를 요양원 밖으로 모시고 가야 했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 65,
+        "start_ms": 461300,
+        "end_ms": 465060,
+        "hint_ko": "떠나기 전, 그녀는 임종을 앞둔 환자의 방에 들어갔다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 66,
+        "start_ms": 465820,
+        "end_ms": 476460,
+        "hint_ko": "그녀는 몸을 숙여, 오늘은 자리를 비우지만 때가 오면 편히 떠나시라고 말했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 67,
+        "start_ms": 477100,
+        "end_ms": 487260,
+        "hint_ko": "놓아줌으로써 누군가를 온전히 사랑한다는 걸 보여 줄 수 있다는 걸 처음 보았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 68,
+        "start_ms": 487860,
+        "end_ms": 490180,
+        "hint_ko": "그렇게 꽉 붙잡고 있을 필요는 없다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 69,
+        "start_ms": 491220,
+        "end_ms": 499860,
+        "hint_ko": "그곳에서 나는 인생의 어느 때, 어느 곳보다 더 많은 삶을 보았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 70,
+        "start_ms": 501140,
+        "end_ms": 505196,
+        "hint_ko": "의료에 관해서라면 우리는 복잡한 시대에 살고 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 71,
+        "start_ms": 505220,
+        "end_ms": 511140,
+        "hint_ko": "삶의 길이만이 아니라 삶의 질도 중요하다는 걸 잊기 쉽다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 72,
+        "start_ms": 511940,
+        "end_ms": 518380,
+        "hint_ko": "생명을 살리는 새 기술이 생기면서 우리는 아주 복잡한 결정을 내려야 할 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 73,
+        "start_ms": 519100,
+        "end_ms": 525900,
+        "hint_ko": "이런 기술은 생명을 구하기도 하지만, 고통과 죽음의 과정을 늘릴 수도 있다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 74,
+        "start_ms": 527739,
+        "end_ms": 532708,
+        "hint_ko": "이런 상황을 어떻게 헤쳐 나가야 할까? 받을 수 있는 도움이 모두 필요하다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 75,
+        "start_ms": 533580,
+        "end_ms": 539660,
+        "hint_ko": "간호사는 침대 곁에서 보내는 시간 때문에 우리와 특별한 관계를 맺는다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 76,
+        "start_ms": 540580,
+        "end_ms": 544340,
+        "hint_ko": "그 시간 동안 일종의 정서적 친밀감이 생긴다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 77,
+        "start_ms": 546460,
+        "end_ms": 550980,
+        "hint_ko": "지난여름 8월 9일, 아버지가 심장마비로 돌아가셨다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 78,
+        "start_ms": 552420,
+        "end_ms": 558060,
+        "hint_ko": "어머니는 큰 충격을 받았고, 아버지 없는 세상을 상상할 수 없었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 79,
+        "start_ms": 559180,
+        "end_ms": 567460,
+        "hint_ko": "나흘 뒤 어머니는 넘어져 고관절이 부러졌고, 수술을 받으며 생사를 다투게 됐다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 80,
+        "start_ms": 568700,
+        "end_ms": 574900,
+        "hint_ko": "나는 다시 한번 간호사의 돌봄을 받는 쪽이 됐다. 이번에는 엄마를 위해서였다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 81,
+        "start_ms": 576020,
+        "end_ms": 581020,
+        "hint_ko": "형제자매와 나는 사흘 동안 중환자실에서 엄마 곁을 지켰다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 82,
+        "start_ms": 581780,
+        "end_ms": 591260,
+        "hint_ko": "옳은 결정을 내리고 엄마의 뜻을 따르려 하면서, 우리는 간호사의 안내에 기대고 있었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 83,
+        "start_ms": 592020,
+        "end_ms": 595020,
+        "hint_ko": "그리고 이번에도 그들은 우리를 실망시키지 않았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 84,
+        "start_ms": 596420,
+        "end_ms": 606660,
+        "hint_ko": "그들은 엄마의 마지막 나흘을 어떻게 돌봐야 할지 잘 알았고, 위안을 주고 고통을 덜어 주었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 85,
+        "start_ms": 608140,
+        "end_ms": 617140,
+        "hint_ko": "엄마에게 예쁜 잠옷을 입혀 드리라고 권했는데, 엄마보다 우리에게 큰 의미가 있었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 86,
+        "start_ms": 618820,
+        "end_ms": 624580,
+        "hint_ko": "그리고 엄마의 마지막 숨에 딱 맞춰 나를 깨우러 와 주었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 87,
+        "start_ms": 625420,
+        "end_ms": 629540,
+        "hint_ko": "엄마가 떠난 뒤 나를 얼마나 오래 엄마 곁에 둬야 할지도 알았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 88,
+        "start_ms": 630780,
+        "end_ms": 639500,
+        "hint_ko": "그들이 어떻게 그런 걸 아는지 모르지만, 다시 나를 이끌어 준 것에 영원히 감사한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 89,
+        "start_ms": 640740,
+        "end_ms": 642236,
+        "hint_ko": "정말 감사합니다.",
+        "is_benchmark": false
+      }
+    ]
+  }
+]

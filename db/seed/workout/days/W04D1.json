@@ -1,0 +1,69 @@
+{
+  "code": "W04D1",
+  "week_no": 4,
+  "day_no": 1,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0411",
+    "w0210",
+    "w0233",
+    "w0339",
+    "w0466",
+    "w0463",
+    "w0277",
+    "w0653",
+    "w0640",
+    "w0309",
+    "w0624",
+    "w0163",
+    "w0537",
+    "w0274",
+    "w0517"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W04P08",
+    "W04P01",
+    "W04P02"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 357860,
+    "listen_end_ms": 423596,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "I like it은 끝 k를 다음 모음에 이어 [아이 라이킷]처럼 말해요. play의 pl은 모음 없이 붙여서 [플레이].",
+    "retell_keywords": [
+      "Brian",
+      "soldiers",
+      "Germany",
+      "hospital",
+      "go back",
+      "enough",
+      "nurse and soldier",
+      "veterans"
+    ],
+    "retell_guide_ko": "브라이언은 어떤 경험을 한 간호사인가요? 다친 군인들은 눈을 뜨면 처음에 무슨 말을 했나요?",
+    "impromptu_topic_en": "Your friend asks you to play soccer this Saturday, but you have other plans. Explain what you do on Saturdays and suggest another day.",
+    "impromptu_topic_ko": "친구가 이번 토요일에 축구를 하자는데 다른 일정이 있어요. 토요일에 보통 하는 일을 말하고 다른 날을 제안해 보세요.",
+    "writing_prompt_ko": "주말에 보통 하는 일을 토요일과 일요일로 나눠 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what you usually do on Saturday and Sunday."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "code": "W01D4",
+  "week_no": 1,
+  "day_no": 4,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0010",
+    "w0499",
+    "w0797",
+    "w0792",
+    "w0215",
+    "w0168",
+    "w0348",
+    "w0198",
+    "w0546",
+    "w0711",
+    "w0422",
+    "w0225",
+    "w0268",
+    "w0491",
+    "w0098"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W01P09",
+    "W01P10",
+    "W01P11"
+  ],
+  "ted": {
+    "talk_code": "ted_cutts_30days",
+    "listen_start_ms": 162507,
+    "listen_end_ms": 197236,
+    "segment_seqs": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "every는 첫소리 e에 힘을 줘서 [에브리], together는 가운데 ge에 힘을 줘서 [투게더]처럼 말해요.",
+    "retell_keywords": [
+      "crazy challenges",
+      "fun",
+      "sugar",
+      "day 31",
+      "my question",
+      "waiting for",
+      "next 30 days",
+      "give it a shot"
+    ],
+    "retell_guide_ko": "강연자는 청중에게 어떤 질문을 했나요? 앞으로 30일 동안 무엇을 해 보라고 했나요?",
+    "impromptu_topic_en": "Your new friend wants to practice English with you. Suggest a time and a place, and give your contact information.",
+    "impromptu_topic_ko": "새 친구가 같이 영어 연습을 하고 싶어 해요. 시간과 장소를 제안하고 연락처를 알려 주세요.",
+    "writing_prompt_ko": "매일 하는 나의 공부 습관과, 누군가와 같이 하고 싶은 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your daily study habit and something you want to do with a friend."
+  }
+}

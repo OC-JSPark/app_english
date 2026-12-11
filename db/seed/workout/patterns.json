@@ -1,0 +1,1730 @@
+[
+  {
+    "code": "W01P01",
+    "template_en": "I'm {name/state}.",
+    "meaning_ko": "저는 ~예요 / 저는 ~해요",
+    "source_week": 1,
+    "source_line_seq": 2,
+    "structure_note_ko": "I'm = I am의 줄임말이에요.\n뒤에 이름, 기분, 상태를 넣어 나를 소개해요.\n의문문은 Are you ~?, 부정문은 I'm not ~.",
+    "model_en": "I'm Minsu.",
+    "model_ko": "저는 민수예요.",
+    "question_en": "Are you Minsu?",
+    "question_ko": "민수 씨예요?",
+    "negative_en": "I'm not Minsu.",
+    "negative_ko": "저는 민수가 아니에요.",
+    "cues": [
+      {
+        "cue_en": "fine",
+        "answer_en": "I'm fine.",
+        "answer_ko": "저는 잘 지내요.",
+        "lexeme_code": "w0242"
+      },
+      {
+        "cue_en": "busy",
+        "answer_en": "I'm busy.",
+        "answer_ko": "저는 바빠요.",
+        "lexeme_code": "w0089"
+      },
+      {
+        "cue_en": "new here",
+        "answer_en": "I'm new here.",
+        "answer_ko": "저는 여기 처음이에요.",
+        "lexeme_code": "w0476"
+      },
+      {
+        "cue_en": "glad",
+        "answer_en": "I'm glad.",
+        "answer_ko": "저는 기뻐요.",
+        "lexeme_code": "w0287"
+      },
+      {
+        "cue_en": "sorry",
+        "answer_en": "I'm sorry.",
+        "answer_ko": "미안해요.",
+        "lexeme_code": "w0646"
+      },
+      {
+        "cue_en": "free now",
+        "answer_en": "I'm free now.",
+        "answer_ko": "저 지금 시간 있어요.",
+        "lexeme_code": "w0266"
+      }
+    ]
+  },
+  {
+    "code": "W01P02",
+    "template_en": "Please {verb}.",
+    "meaning_ko": "~하세요 (공손한 부탁)",
+    "source_week": 1,
+    "source_line_seq": 2,
+    "structure_note_ko": "Please + 동사원형 = 정중하게 부탁하는 말이에요.\nPlease는 문장 끝에 와도 돼요: Sit down, please.\n하지 말라고 할 때는 Please don't ~.",
+    "model_en": "Please sit down.",
+    "model_ko": "앉으세요.",
+    "question_en": "Could you sit down, please?",
+    "question_ko": "앉아 주시겠어요?",
+    "negative_en": "Please don't sit down.",
+    "negative_ko": "앉지 마세요.",
+    "cues": [
+      {
+        "cue_en": "come in",
+        "answer_en": "Please come in.",
+        "answer_ko": "들어오세요.",
+        "lexeme_code": "w0143"
+      },
+      {
+        "cue_en": "say it again",
+        "answer_en": "Please say it again.",
+        "answer_ko": "다시 말해 주세요.",
+        "lexeme_code": "w0009"
+      },
+      {
+        "cue_en": "call me",
+        "answer_en": "Please call me.",
+        "answer_ko": "저한테 전화해 주세요.",
+        "lexeme_code": "w0098"
+      },
+      {
+        "cue_en": "help me",
+        "answer_en": "Please help me.",
+        "answer_ko": "저 좀 도와주세요.",
+        "lexeme_code": "w0330"
+      },
+      {
+        "cue_en": "speak slowly",
+        "answer_en": "Please speak slowly.",
+        "answer_ko": "천천히 말해 주세요.",
+        "lexeme_code": "w0650"
+      },
+      {
+        "cue_en": "ask me",
+        "answer_en": "Please ask me.",
+        "answer_ko": "저한테 물어보세요.",
+        "lexeme_code": "w0030"
+      }
+    ]
+  },
+  {
+    "code": "W01P03",
+    "template_en": "This {thing} is free.",
+    "meaning_ko": "이 ~는 비어 있어요 / 써도 돼요",
+    "source_week": 1,
+    "source_line_seq": 1,
+    "structure_note_ko": "free는 '무료'뿐 아니라 '비어 있는, 시간이 있는'이라는 뜻도 있어요.\n자리·테이블·방이 비었는지 물을 때 Is this ~ free?\n부정문은 isn't를 써요.",
+    "model_en": "This seat is free.",
+    "model_ko": "이 자리는 비어 있어요.",
+    "question_en": "Is this seat free?",
+    "question_ko": "이 자리 비어 있나요?",
+    "negative_en": "This seat isn't free.",
+    "negative_ko": "이 자리는 비어 있지 않아요.",
+    "cues": [
+      {
+        "cue_en": "table",
+        "answer_en": "This table is free.",
+        "answer_ko": "이 테이블은 비어 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "room",
+        "answer_en": "This room is free.",
+        "answer_ko": "이 방은 비어 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "chair",
+        "answer_en": "This chair is free.",
+        "answer_ko": "이 의자는 비어 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "desk",
+        "answer_en": "This desk is free.",
+        "answer_ko": "이 책상은 비어 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "place",
+        "answer_en": "This place is free.",
+        "answer_ko": "이 자리는 비어 있어요.",
+        "lexeme_code": "w0533"
+      }
+    ]
+  },
+  {
+    "code": "W01P04",
+    "template_en": "I'm from {place}.",
+    "meaning_ko": "저는 ~ 출신이에요",
+    "source_week": 1,
+    "source_line_seq": 5,
+    "structure_note_ko": "from은 '~에서, ~ 출신'이라는 뜻이에요.\n어디 출신인지 물을 때는 Where are you from?\n부정문은 I'm not from ~.",
+    "model_en": "I'm from Canada.",
+    "model_ko": "저는 캐나다에서 왔어요.",
+    "question_en": "Are you from Canada?",
+    "question_ko": "캐나다에서 오셨어요?",
+    "negative_en": "I'm not from Canada.",
+    "negative_ko": "저는 캐나다 출신이 아니에요.",
+    "cues": [
+      {
+        "cue_en": "Korea",
+        "answer_en": "I'm from Korea.",
+        "answer_ko": "저는 한국 출신이에요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "Busan",
+        "answer_en": "I'm from Busan.",
+        "answer_ko": "저는 부산 출신이에요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "a big city",
+        "answer_en": "I'm from a big city.",
+        "answer_ko": "저는 대도시 출신이에요.",
+        "lexeme_code": "w0128"
+      },
+      {
+        "cue_en": "a small town",
+        "answer_en": "I'm from a small town.",
+        "answer_ko": "저는 작은 마을 출신이에요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "the same country",
+        "answer_en": "I'm from the same country.",
+        "answer_ko": "저도 같은 나라 출신이에요.",
+        "lexeme_code": "w0150"
+      }
+    ]
+  },
+  {
+    "code": "W01P05",
+    "template_en": "I live in {place}.",
+    "meaning_ko": "저는 ~에 살아요",
+    "source_week": 1,
+    "source_line_seq": 5,
+    "structure_note_ko": "live in + 도시·나라·집 종류 = ~에 살다.\n의문문은 Do you live in ~?\n부정문은 I don't live in ~.",
+    "model_en": "I live in Seoul.",
+    "model_ko": "저는 서울에 살아요.",
+    "question_en": "Do you live in Seoul?",
+    "question_ko": "서울에 사세요?",
+    "negative_en": "I don't live in Seoul.",
+    "negative_ko": "저는 서울에 살지 않아요.",
+    "cues": [
+      {
+        "cue_en": "an apartment",
+        "answer_en": "I live in an apartment.",
+        "answer_ko": "저는 아파트에 살아요.",
+        "lexeme_code": "w0024"
+      },
+      {
+        "cue_en": "a small house",
+        "answer_en": "I live in a small house.",
+        "answer_ko": "저는 작은 집에 살아요.",
+        "lexeme_code": "w0349"
+      },
+      {
+        "cue_en": "a big city",
+        "answer_en": "I live in a big city.",
+        "answer_ko": "저는 대도시에 살아요.",
+        "lexeme_code": "w0128"
+      },
+      {
+        "cue_en": "Incheon",
+        "answer_en": "I live in Incheon.",
+        "answer_ko": "저는 인천에 살아요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "this country",
+        "answer_en": "I live in this country.",
+        "answer_ko": "저는 이 나라에 살아요.",
+        "lexeme_code": "w0150"
+      },
+      {
+        "cue_en": "a new place",
+        "answer_en": "I live in a new place.",
+        "answer_ko": "저는 새집에 살아요.",
+        "lexeme_code": "w0476"
+      }
+    ]
+  },
+  {
+    "code": "W01P06",
+    "template_en": "I'm a(n) {job}.",
+    "meaning_ko": "저는 ~예요 (직업)",
+    "source_week": 1,
+    "source_line_seq": 7,
+    "structure_note_ko": "직업 앞에는 a를 붙이고, 모음 소리로 시작하면 an을 붙여요.\n예: a teacher, an engineer\n의문문은 Are you a ~?, 부정문은 I'm not a ~.",
+    "model_en": "I'm an English teacher.",
+    "model_ko": "저는 영어 선생님이에요.",
+    "question_en": "Are you an English teacher?",
+    "question_ko": "영어 선생님이세요?",
+    "negative_en": "I'm not an English teacher.",
+    "negative_ko": "저는 영어 선생님이 아니에요.",
+    "cues": [
+      {
+        "cue_en": "teacher",
+        "answer_en": "I'm a teacher.",
+        "answer_ko": "저는 선생님이에요.",
+        "lexeme_code": "w0683"
+      },
+      {
+        "cue_en": "student",
+        "answer_en": "I'm a student.",
+        "answer_ko": "저는 학생이에요.",
+        "lexeme_code": "w0664"
+      },
+      {
+        "cue_en": "nurse",
+        "answer_en": "I'm a nurse.",
+        "answer_ko": "저는 간호사예요.",
+        "lexeme_code": "w0492"
+      },
+      {
+        "cue_en": "doctor",
+        "answer_en": "I'm a doctor.",
+        "answer_ko": "저는 의사예요.",
+        "lexeme_code": "w0181"
+      },
+      {
+        "cue_en": "engineer",
+        "answer_en": "I'm an engineer.",
+        "answer_ko": "저는 엔지니어예요.",
+        "lexeme_code": "w0209"
+      }
+    ]
+  },
+  {
+    "code": "W01P07",
+    "template_en": "I work at {place}.",
+    "meaning_ko": "저는 ~에서 일해요",
+    "source_week": 1,
+    "source_line_seq": 8,
+    "structure_note_ko": "work at + 일하는 곳 = ~에서 일하다.\n의문문은 Do you work at ~?\n부정문은 I don't work at ~.",
+    "model_en": "I work at a bank.",
+    "model_ko": "저는 은행에서 일해요.",
+    "question_en": "Do you work at a bank?",
+    "question_ko": "은행에서 일하세요?",
+    "negative_en": "I don't work at a bank.",
+    "negative_ko": "저는 은행에서 일하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "a school",
+        "answer_en": "I work at a school.",
+        "answer_ko": "저는 학교에서 일해요.",
+        "lexeme_code": "w0599"
+      },
+      {
+        "cue_en": "a hospital",
+        "answer_en": "I work at a hospital.",
+        "answer_ko": "저는 병원에서 일해요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "an office",
+        "answer_en": "I work at an office.",
+        "answer_ko": "저는 사무실에서 일해요.",
+        "lexeme_code": "w0496"
+      },
+      {
+        "cue_en": "a restaurant",
+        "answer_en": "I work at a restaurant.",
+        "answer_ko": "저는 식당에서 일해요.",
+        "lexeme_code": "w0573"
+      },
+      {
+        "cue_en": "a big company",
+        "answer_en": "I work at a big company.",
+        "answer_ko": "저는 큰 회사에서 일해요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "home",
+        "answer_en": "I work at home.",
+        "answer_ko": "저는 집에서 일해요.",
+        "lexeme_code": "w0342"
+      }
+    ]
+  },
+  {
+    "code": "W01P08",
+    "template_en": "I'm learning English for {purpose}.",
+    "meaning_ko": "저는 ~ 때문에(위해) 영어를 배우고 있어요",
+    "source_week": 1,
+    "source_line_seq": 8,
+    "structure_note_ko": "I'm + 동사-ing = 지금(요즘) ~하고 있다.\nfor + 명사 = ~을 위해서.\n의문문은 Are you learning ~?, 부정문은 I'm not learning ~.",
+    "model_en": "I'm learning English for my job.",
+    "model_ko": "저는 일 때문에 영어를 배우고 있어요.",
+    "question_en": "Are you learning English for your job?",
+    "question_ko": "일 때문에 영어를 배우고 있어요?",
+    "negative_en": "I'm not learning English for my job.",
+    "negative_ko": "일 때문에 영어를 배우는 건 아니에요.",
+    "cues": [
+      {
+        "cue_en": "my family",
+        "answer_en": "I'm learning English for my family.",
+        "answer_ko": "저는 가족을 위해 영어를 배우고 있어요.",
+        "lexeme_code": "w0225"
+      },
+      {
+        "cue_en": "my future",
+        "answer_en": "I'm learning English for my future.",
+        "answer_ko": "저는 제 미래를 위해 영어를 배우고 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "fun",
+        "answer_en": "I'm learning English for fun.",
+        "answer_ko": "저는 재미로 영어를 배우고 있어요.",
+        "lexeme_code": "w0274"
+      },
+      {
+        "cue_en": "my trip",
+        "answer_en": "I'm learning English for my trip.",
+        "answer_ko": "저는 여행 때문에 영어를 배우고 있어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "my work",
+        "answer_en": "I'm learning English for my work.",
+        "answer_ko": "저는 업무 때문에 영어를 배우고 있어요.",
+        "lexeme_code": "w0787"
+      },
+      {
+        "cue_en": "my class",
+        "answer_en": "I'm learning English for my class.",
+        "answer_ko": "저는 수업 때문에 영어를 배우고 있어요.",
+        "lexeme_code": "w0129"
+      }
+    ]
+  },
+  {
+    "code": "W01P09",
+    "template_en": "I {activity} every {time}.",
+    "meaning_ko": "저는 매 ~마다 ~해요",
+    "source_week": 1,
+    "source_line_seq": 10,
+    "structure_note_ko": "every + 시간(day, morning, week) = 매 ~마다. 습관을 말할 때 써요.\n의문문은 Do you ~ every ~?\n부정문은 I don't ~ every ~.",
+    "model_en": "I study every morning.",
+    "model_ko": "저는 매일 아침 공부해요.",
+    "question_en": "Do you study every morning?",
+    "question_ko": "매일 아침 공부하세요?",
+    "negative_en": "I don't study every morning.",
+    "negative_ko": "저는 매일 아침 공부하지는 않아요.",
+    "cues": [
+      {
+        "cue_en": "study / day",
+        "answer_en": "I study every day.",
+        "answer_ko": "저는 매일 공부해요.",
+        "lexeme_code": "w0665"
+      },
+      {
+        "cue_en": "practice / evening",
+        "answer_en": "I practice every evening.",
+        "answer_ko": "저는 매일 저녁 연습해요.",
+        "lexeme_code": "w0546"
+      },
+      {
+        "cue_en": "work / day",
+        "answer_en": "I work every day.",
+        "answer_ko": "저는 매일 일해요.",
+        "lexeme_code": "w0787"
+      },
+      {
+        "cue_en": "call my mom / week",
+        "answer_en": "I call my mom every week.",
+        "answer_ko": "저는 매주 엄마한테 전화해요.",
+        "lexeme_code": "w0098"
+      },
+      {
+        "cue_en": "get up early / morning",
+        "answer_en": "I get up early every morning.",
+        "answer_ko": "저는 매일 아침 일찍 일어나요.",
+        "lexeme_code": "w0198"
+      },
+      {
+        "cue_en": "meet my friends / weekend",
+        "answer_en": "I meet my friends every weekend.",
+        "answer_ko": "저는 주말마다 친구들을 만나요.",
+        "lexeme_code": "w0268"
+      }
+    ]
+  },
+  {
+    "code": "W01P10",
+    "template_en": "Let's {verb} together.",
+    "meaning_ko": "같이 ~해요",
+    "source_week": 1,
+    "source_line_seq": 11,
+    "structure_note_ko": "Let's + 동사원형 = 같이 ~하자(제안).\n제안을 물을 때는 Shall we ~ together?\n하지 말자고 할 때는 Let's not ~.",
+    "model_en": "Let's practice together.",
+    "model_ko": "같이 연습해요.",
+    "question_en": "Shall we practice together?",
+    "question_ko": "같이 연습할까요?",
+    "negative_en": "Let's not practice together.",
+    "negative_ko": "같이 연습하지 말아요.",
+    "cues": [
+      {
+        "cue_en": "study",
+        "answer_en": "Let's study together.",
+        "answer_ko": "같이 공부해요.",
+        "lexeme_code": "w0665"
+      },
+      {
+        "cue_en": "learn English",
+        "answer_en": "Let's learn English together.",
+        "answer_ko": "같이 영어 배워요.",
+        "lexeme_code": "w0400"
+      },
+      {
+        "cue_en": "go home",
+        "answer_en": "Let's go home together.",
+        "answer_ko": "같이 집에 가요.",
+        "lexeme_code": "w0342"
+      },
+      {
+        "cue_en": "have lunch",
+        "answer_en": "Let's have lunch together.",
+        "answer_ko": "같이 점심 먹어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "walk",
+        "answer_en": "Let's walk together.",
+        "answer_ko": "같이 걸어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "start",
+        "answer_en": "Let's start together.",
+        "answer_ko": "같이 시작해요.",
+        "lexeme_code": "w0656"
+      }
+    ]
+  },
+  {
+    "code": "W01P11",
+    "template_en": "Here's my {thing}.",
+    "meaning_ko": "여기 제 ~예요",
+    "source_week": 1,
+    "source_line_seq": 12,
+    "structure_note_ko": "Here's = Here is. 물건을 건네거나 보여 줄 때 써요.\n의문문은 Is this your ~?\n부정문은 This isn't my ~.",
+    "model_en": "Here's my phone number.",
+    "model_ko": "여기 제 전화번호예요.",
+    "question_en": "Is this your phone number?",
+    "question_ko": "이게 당신 전화번호예요?",
+    "negative_en": "This isn't my phone number.",
+    "negative_ko": "이건 제 전화번호가 아니에요.",
+    "cues": [
+      {
+        "cue_en": "office number",
+        "answer_en": "Here's my office number.",
+        "answer_ko": "여기 제 사무실 번호예요.",
+        "lexeme_code": "w0491"
+      },
+      {
+        "cue_en": "email address",
+        "answer_en": "Here's my email address.",
+        "answer_ko": "여기 제 이메일 주소예요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "card",
+        "answer_en": "Here's my card.",
+        "answer_ko": "여기 제 명함이에요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "home address",
+        "answer_en": "Here's my home address.",
+        "answer_ko": "여기 제 집 주소예요.",
+        "lexeme_code": "w0342"
+      },
+      {
+        "cue_en": "name",
+        "answer_en": "Here's my name.",
+        "answer_ko": "여기 제 이름이에요.",
+        "lexeme_code": "w0468"
+      },
+      {
+        "cue_en": "new number",
+        "answer_en": "Here's my new number.",
+        "answer_ko": "여기 제 새 번호예요.",
+        "lexeme_code": "w0476"
+      }
+    ]
+  },
+  {
+    "code": "W02P01",
+    "template_en": "I have {family}.",
+    "meaning_ko": "저는 ~이(가) 있어요 (가족)",
+    "source_week": 2,
+    "source_line_seq": 2,
+    "structure_note_ko": "have + 가족 = ~이 있다. 두 명 이상이면 -s를 붙여요(two brothers).\n의문문은 Do you have any ~?\n부정문은 I don't have any ~.",
+    "model_en": "I have one sister.",
+    "model_ko": "저는 누나가 한 명 있어요.",
+    "question_en": "Do you have any sisters?",
+    "question_ko": "누나나 여동생 있어요?",
+    "negative_en": "I don't have any sisters.",
+    "negative_ko": "저는 자매가 없어요.",
+    "cues": [
+      {
+        "cue_en": "two brothers",
+        "answer_en": "I have two brothers.",
+        "answer_ko": "저는 형제가 둘 있어요.",
+        "lexeme_code": "w0083"
+      },
+      {
+        "cue_en": "a son",
+        "answer_en": "I have a son.",
+        "answer_ko": "저는 아들이 하나 있어요.",
+        "lexeme_code": "w0644"
+      },
+      {
+        "cue_en": "a daughter",
+        "answer_en": "I have a daughter.",
+        "answer_ko": "저는 딸이 하나 있어요.",
+        "lexeme_code": "w0167"
+      },
+      {
+        "cue_en": "three kids",
+        "answer_en": "I have three kids.",
+        "answer_ko": "저는 아이가 셋 있어요.",
+        "lexeme_code": "w0380"
+      },
+      {
+        "cue_en": "a big family",
+        "answer_en": "I have a big family.",
+        "answer_ko": "저는 가족이 많아요.",
+        "lexeme_code": "w0063"
+      },
+      {
+        "cue_en": "one cousin in Busan",
+        "answer_en": "I have one cousin in Busan.",
+        "answer_ko": "부산에 사촌이 한 명 있어요.",
+        "lexeme_code": "w0152"
+      }
+    ]
+  },
+  {
+    "code": "W02P02",
+    "template_en": "She's a(n) {job}.",
+    "meaning_ko": "그녀는(그는) ~예요 (직업)",
+    "source_week": 2,
+    "source_line_seq": 4,
+    "structure_note_ko": "She's = She is, He's = He is.\n직업 앞에 a/an을 붙여요.\n의문문은 Is she a ~?, 부정문은 She isn't a ~.",
+    "model_en": "She's a nurse.",
+    "model_ko": "그녀는 간호사예요.",
+    "question_en": "Is she a nurse?",
+    "question_ko": "그녀는 간호사예요?",
+    "negative_en": "She isn't a nurse.",
+    "negative_ko": "그녀는 간호사가 아니에요.",
+    "cues": [
+      {
+        "cue_en": "teacher",
+        "answer_en": "She's a teacher.",
+        "answer_ko": "그녀는 선생님이에요.",
+        "lexeme_code": "w0683"
+      },
+      {
+        "cue_en": "doctor",
+        "answer_en": "She's a doctor.",
+        "answer_ko": "그녀는 의사예요.",
+        "lexeme_code": "w0181"
+      },
+      {
+        "cue_en": "engineer / he",
+        "answer_en": "He's an engineer.",
+        "answer_ko": "그는 엔지니어예요.",
+        "lexeme_code": "w0209"
+      },
+      {
+        "cue_en": "student",
+        "answer_en": "She's a student.",
+        "answer_ko": "그녀는 학생이에요.",
+        "lexeme_code": "w0664"
+      },
+      {
+        "cue_en": "cook / he",
+        "answer_en": "He's a cook.",
+        "answer_ko": "그는 요리사예요.",
+        "lexeme_code": "w0145"
+      }
+    ]
+  },
+  {
+    "code": "W02P03",
+    "template_en": "She works at {place}.",
+    "meaning_ko": "그녀는 ~에서 일해요",
+    "source_week": 2,
+    "source_line_seq": 4,
+    "structure_note_ko": "주어가 he/she이면 동사에 -s를 붙여요: work → works.\n의문문은 Does she work at ~?\n부정문은 She doesn't work at ~. (doesn't 뒤에는 -s 없음)",
+    "model_en": "She works at a hospital.",
+    "model_ko": "그녀는 병원에서 일해요.",
+    "question_en": "Does she work at a hospital?",
+    "question_ko": "그녀는 병원에서 일해요?",
+    "negative_en": "She doesn't work at a hospital.",
+    "negative_ko": "그녀는 병원에서 일하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "a school",
+        "answer_en": "She works at a school.",
+        "answer_ko": "그녀는 학교에서 일해요.",
+        "lexeme_code": "w0599"
+      },
+      {
+        "cue_en": "a bank",
+        "answer_en": "She works at a bank.",
+        "answer_ko": "그녀는 은행에서 일해요.",
+        "lexeme_code": "w0043"
+      },
+      {
+        "cue_en": "a restaurant",
+        "answer_en": "She works at a restaurant.",
+        "answer_ko": "그녀는 식당에서 일해요.",
+        "lexeme_code": "w0573"
+      },
+      {
+        "cue_en": "an office / he",
+        "answer_en": "He works at an office.",
+        "answer_ko": "그는 사무실에서 일해요.",
+        "lexeme_code": "w0496"
+      },
+      {
+        "cue_en": "home / he",
+        "answer_en": "He works at home.",
+        "answer_ko": "그는 집에서 일해요.",
+        "lexeme_code": "w0342"
+      }
+    ]
+  },
+  {
+    "code": "W02P04",
+    "template_en": "She has {thing}.",
+    "meaning_ko": "그녀는 ~이(가) 있어요",
+    "source_week": 2,
+    "source_line_seq": 6,
+    "structure_note_ko": "주어가 he/she이면 have가 has로 바뀌어요.\n의문문은 Does she have ~?\n부정문은 She doesn't have ~. (doesn't 뒤에는 have)",
+    "model_en": "She has two kids.",
+    "model_ko": "그녀는 아이가 둘 있어요.",
+    "question_en": "Does she have two kids?",
+    "question_ko": "그녀는 아이가 둘 있어요?",
+    "negative_en": "She doesn't have any kids.",
+    "negative_ko": "그녀는 아이가 없어요.",
+    "cues": [
+      {
+        "cue_en": "a husband",
+        "answer_en": "She has a husband.",
+        "answer_ko": "그녀는 남편이 있어요.",
+        "lexeme_code": "w0355"
+      },
+      {
+        "cue_en": "a baby",
+        "answer_en": "She has a baby.",
+        "answer_ko": "그녀는 아기가 있어요.",
+        "lexeme_code": "w0035"
+      },
+      {
+        "cue_en": "a lot of money / he",
+        "answer_en": "He has a lot of money.",
+        "answer_ko": "그는 돈이 많아요.",
+        "lexeme_code": "w0452"
+      },
+      {
+        "cue_en": "a big house",
+        "answer_en": "She has a big house.",
+        "answer_ko": "그녀는 큰 집이 있어요.",
+        "lexeme_code": "w0349"
+      },
+      {
+        "cue_en": "a problem / he",
+        "answer_en": "He has a problem.",
+        "answer_ko": "그에게 문제가 있어요.",
+        "lexeme_code": "w0553"
+      },
+      {
+        "cue_en": "a wife and a son / he",
+        "answer_en": "He has a wife and a son.",
+        "answer_ko": "그는 아내와 아들이 있어요.",
+        "lexeme_code": "w0775"
+      }
+    ]
+  },
+  {
+    "code": "W02P05",
+    "template_en": "They live in {place}.",
+    "meaning_ko": "그들은 ~에 살아요",
+    "source_week": 2,
+    "source_line_seq": 10,
+    "structure_note_ko": "they(그들)는 여러 사람을 가리켜요. 동사에 -s를 붙이지 않아요.\n의문문은 Do they live in ~?\n부정문은 They don't live in ~.",
+    "model_en": "They live in Daejeon.",
+    "model_ko": "그분들은 대전에 사세요.",
+    "question_en": "Do they live in Daejeon?",
+    "question_ko": "그분들은 대전에 사세요?",
+    "negative_en": "They don't live in Daejeon.",
+    "negative_ko": "그분들은 대전에 살지 않아요.",
+    "cues": [
+      {
+        "cue_en": "Busan",
+        "answer_en": "They live in Busan.",
+        "answer_ko": "그들은 부산에 살아요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "a small town",
+        "answer_en": "They live in a small town.",
+        "answer_ko": "그들은 작은 마을에 살아요.",
+        "lexeme_code": "w0633"
+      },
+      {
+        "cue_en": "the same city",
+        "answer_en": "They live in the same city.",
+        "answer_ko": "그들은 같은 도시에 살아요.",
+        "lexeme_code": "w0595"
+      },
+      {
+        "cue_en": "a big house",
+        "answer_en": "They live in a big house.",
+        "answer_ko": "그들은 큰 집에 살아요.",
+        "lexeme_code": "w0063"
+      },
+      {
+        "cue_en": "an apartment",
+        "answer_en": "They live in an apartment.",
+        "answer_ko": "그들은 아파트에 살아요.",
+        "lexeme_code": "w0024"
+      }
+    ]
+  },
+  {
+    "code": "W02P06",
+    "template_en": "My {person} is {age}.",
+    "meaning_ko": "제 ~은(는) ~살이에요",
+    "source_week": 2,
+    "source_line_seq": 8,
+    "structure_note_ko": "나이는 be동사 + 숫자로 말해요. years old는 생략해도 돼요.\n의문문은 How old is your ~? / Is your ~ ten?\n부정문은 My ~ isn't ~.",
+    "model_en": "My son is ten.",
+    "model_ko": "제 아들은 열 살이에요.",
+    "question_en": "Is your son ten?",
+    "question_ko": "아드님이 열 살이에요?",
+    "negative_en": "My son isn't ten.",
+    "negative_ko": "제 아들은 열 살이 아니에요.",
+    "cues": [
+      {
+        "cue_en": "daughter / five",
+        "answer_en": "My daughter is five.",
+        "answer_ko": "제 딸은 다섯 살이에요.",
+        "lexeme_code": "w0167"
+      },
+      {
+        "cue_en": "mother / sixty",
+        "answer_en": "My mother is sixty.",
+        "answer_ko": "어머니는 예순이세요.",
+        "lexeme_code": "w0458"
+      },
+      {
+        "cue_en": "father / seventy",
+        "answer_en": "My father is seventy.",
+        "answer_ko": "아버지는 일흔이세요.",
+        "lexeme_code": "w0232"
+      },
+      {
+        "cue_en": "baby / one",
+        "answer_en": "My baby is one.",
+        "answer_ko": "우리 아기는 한 살이에요.",
+        "lexeme_code": "w0035"
+      },
+      {
+        "cue_en": "brother / four years younger",
+        "answer_en": "My brother is four years younger.",
+        "answer_ko": "남동생은 저보다 네 살 어려요.",
+        "lexeme_code": "w0264"
+      },
+      {
+        "cue_en": "sister / two years older",
+        "answer_en": "My sister is two years older.",
+        "answer_ko": "누나는 저보다 두 살 많아요.",
+        "lexeme_code": "w0733"
+      }
+    ]
+  },
+  {
+    "code": "W02P07",
+    "template_en": "You must be {adj}.",
+    "meaning_ko": "~하겠어요 (추측)",
+    "source_week": 2,
+    "source_line_seq": 11,
+    "structure_note_ko": "must be + 형용사 = 분명 ~하겠다(상대의 상황을 짐작).\n확인할 때는 Are you ~?\n아닐 거라고 짐작할 때는 You can't be ~.",
+    "model_en": "You must be tired.",
+    "model_ko": "피곤하겠어요.",
+    "question_en": "Are you tired?",
+    "question_ko": "피곤해요?",
+    "negative_en": "You can't be tired.",
+    "negative_ko": "피곤할 리가 없어요.",
+    "cues": [
+      {
+        "cue_en": "hungry",
+        "answer_en": "You must be hungry.",
+        "answer_ko": "배고프겠어요.",
+        "lexeme_code": "w0352"
+      },
+      {
+        "cue_en": "busy",
+        "answer_en": "You must be busy.",
+        "answer_ko": "바쁘겠어요.",
+        "lexeme_code": "w0089"
+      },
+      {
+        "cue_en": "happy",
+        "answer_en": "You must be happy.",
+        "answer_ko": "기쁘겠어요.",
+        "lexeme_code": "w0317"
+      },
+      {
+        "cue_en": "very proud",
+        "answer_en": "You must be very proud.",
+        "answer_ko": "정말 자랑스럽겠어요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "a good uncle",
+        "answer_en": "You must be a good uncle.",
+        "answer_ko": "좋은 삼촌이겠네요.",
+        "lexeme_code": "w0737"
+      }
+    ]
+  },
+  {
+    "code": "W02P08",
+    "template_en": "I visit {person} every {time}.",
+    "meaning_ko": "저는 매 ~마다 ~을(를) 찾아가요",
+    "source_week": 2,
+    "source_line_seq": 12,
+    "structure_note_ko": "visit + 사람/장소 = ~을 방문하다(찾아가다).\n의문문은 Do you visit ~ every ~?\n부정문은 I don't visit ~ every ~.",
+    "model_en": "I visit my parents every month.",
+    "model_ko": "저는 매달 부모님을 찾아뵈어요.",
+    "question_en": "Do you visit your parents every month?",
+    "question_ko": "매달 부모님을 찾아뵈어요?",
+    "negative_en": "I don't visit my parents every month.",
+    "negative_ko": "매달 부모님을 찾아뵙지는 않아요.",
+    "cues": [
+      {
+        "cue_en": "my uncle / year",
+        "answer_en": "I visit my uncle every year.",
+        "answer_ko": "저는 매년 삼촌을 찾아뵈어요.",
+        "lexeme_code": "w0737"
+      },
+      {
+        "cue_en": "my sister / week",
+        "answer_en": "I visit my sister every week.",
+        "answer_ko": "저는 매주 언니(누나) 집에 가요.",
+        "lexeme_code": "w0625"
+      },
+      {
+        "cue_en": "my cousin / summer",
+        "answer_en": "I visit my cousin every summer.",
+        "answer_ko": "저는 여름마다 사촌을 만나러 가요.",
+        "lexeme_code": "w0152"
+      },
+      {
+        "cue_en": "my mom / weekend",
+        "answer_en": "I visit my mom every weekend.",
+        "answer_ko": "저는 주말마다 엄마를 뵈러 가요.",
+        "lexeme_code": "w0451"
+      },
+      {
+        "cue_en": "my grandmother / month",
+        "answer_en": "I visit my grandmother every month.",
+        "answer_ko": "저는 매달 할머니를 찾아뵈어요.",
+        "lexeme_code": null
+      }
+    ]
+  },
+  {
+    "code": "W02P09",
+    "template_en": "We {verb} together.",
+    "meaning_ko": "우리는 같이 ~해요",
+    "source_week": 2,
+    "source_line_seq": 12,
+    "structure_note_ko": "together = 함께. 같이 하는 일을 말할 때 문장 끝에 붙여요.\n의문문은 Do you ~ together?\n부정문은 We don't ~ together.",
+    "model_en": "We have dinner together.",
+    "model_ko": "우리는 같이 저녁을 먹어요.",
+    "question_en": "Do you have dinner together?",
+    "question_ko": "같이 저녁 먹어요?",
+    "negative_en": "We don't have dinner together.",
+    "negative_ko": "우리는 같이 저녁을 먹지 않아요.",
+    "cues": [
+      {
+        "cue_en": "eat lunch",
+        "answer_en": "We eat lunch together.",
+        "answer_ko": "우리는 같이 점심을 먹어요.",
+        "lexeme_code": "w0425"
+      },
+      {
+        "cue_en": "watch movies",
+        "answer_en": "We watch movies together.",
+        "answer_ko": "우리는 같이 영화를 봐요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "cook",
+        "answer_en": "We cook together.",
+        "answer_ko": "우리는 같이 요리해요.",
+        "lexeme_code": "w0145"
+      },
+      {
+        "cue_en": "play games",
+        "answer_en": "We play games together.",
+        "answer_ko": "우리는 같이 게임을 해요.",
+        "lexeme_code": "w0277"
+      },
+      {
+        "cue_en": "drink coffee",
+        "answer_en": "We drink coffee together.",
+        "answer_ko": "우리는 같이 커피를 마셔요.",
+        "lexeme_code": "w0139"
+      }
+    ]
+  },
+  {
+    "code": "W03P01",
+    "template_en": "I {verb} at {time}.",
+    "meaning_ko": "저는 ~시에 ~해요",
+    "source_week": 3,
+    "source_line_seq": 2,
+    "structure_note_ko": "at + 시각 = ~시에. 하루 일과를 말할 때 가장 많이 써요.\n의문문은 Do you ~ at ~? / What time do you ~?\n부정문은 I don't ~ at ~.",
+    "model_en": "I wake up at six.",
+    "model_ko": "저는 여섯 시에 일어나요.",
+    "question_en": "Do you wake up at six?",
+    "question_ko": "여섯 시에 일어나요?",
+    "negative_en": "I don't wake up at six.",
+    "negative_ko": "저는 여섯 시에 일어나지 않아요.",
+    "cues": [
+      {
+        "cue_en": "have lunch / noon",
+        "answer_en": "I have lunch at noon.",
+        "answer_ko": "저는 열두 시에 점심을 먹어요.",
+        "lexeme_code": "w0425"
+      },
+      {
+        "cue_en": "leave home / eight",
+        "answer_en": "I leave home at eight.",
+        "answer_ko": "저는 여덟 시에 집을 나서요.",
+        "lexeme_code": "w0342"
+      },
+      {
+        "cue_en": "start work / nine",
+        "answer_en": "I start work at nine.",
+        "answer_ko": "저는 아홉 시에 일을 시작해요.",
+        "lexeme_code": "w0656"
+      },
+      {
+        "cue_en": "go to bed / eleven",
+        "answer_en": "I go to bed at eleven.",
+        "answer_ko": "저는 열한 시에 자요.",
+        "lexeme_code": "w0053"
+      },
+      {
+        "cue_en": "finish work / six",
+        "answer_en": "I finish work at six.",
+        "answer_ko": "저는 여섯 시에 일이 끝나요.",
+        "lexeme_code": "w0244"
+      },
+      {
+        "cue_en": "have dinner / seven",
+        "answer_en": "I have dinner at seven.",
+        "answer_ko": "저는 일곱 시에 저녁을 먹어요.",
+        "lexeme_code": "w0177"
+      }
+    ]
+  },
+  {
+    "code": "W03P02",
+    "template_en": "I take {transport}.",
+    "meaning_ko": "저는 ~을(를) 타요",
+    "source_week": 3,
+    "source_line_seq": 6,
+    "structure_note_ko": "교통수단을 탈 때는 take를 써요: take the bus / the subway.\n의문문은 Do you take ~?\n부정문은 I don't take ~.",
+    "model_en": "I take the bus.",
+    "model_ko": "저는 버스를 타요.",
+    "question_en": "Do you take the bus?",
+    "question_ko": "버스 타요?",
+    "negative_en": "I don't take the bus.",
+    "negative_ko": "저는 버스를 타지 않아요.",
+    "cues": [
+      {
+        "cue_en": "the subway",
+        "answer_en": "I take the subway.",
+        "answer_ko": "저는 지하철을 타요.",
+        "lexeme_code": "w0666"
+      },
+      {
+        "cue_en": "a taxi",
+        "answer_en": "I take a taxi.",
+        "answer_ko": "저는 택시를 타요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "the train",
+        "answer_en": "I take the train.",
+        "answer_ko": "저는 기차를 타요.",
+        "lexeme_code": "w0722"
+      },
+      {
+        "cue_en": "the bus to work",
+        "answer_en": "I take the bus to work.",
+        "answer_ko": "저는 버스를 타고 출근해요.",
+        "lexeme_code": "w0088"
+      },
+      {
+        "cue_en": "the first train",
+        "answer_en": "I take the first train.",
+        "answer_ko": "저는 첫차를 타요.",
+        "lexeme_code": "w0246"
+      }
+    ]
+  },
+  {
+    "code": "W03P03",
+    "template_en": "It takes about {time}.",
+    "meaning_ko": "~쯤 걸려요",
+    "source_week": 3,
+    "source_line_seq": 6,
+    "structure_note_ko": "It takes + 시간 = (시간이) ~ 걸리다. about은 '약, ~쯤'.\n걸리는 시간을 물을 때는 How long does it take?\n부정문은 It doesn't take ~.",
+    "model_en": "It takes about forty minutes.",
+    "model_ko": "40분쯤 걸려요.",
+    "question_en": "Does it take about forty minutes?",
+    "question_ko": "40분쯤 걸려요?",
+    "negative_en": "It doesn't take forty minutes.",
+    "negative_ko": "40분까지는 안 걸려요.",
+    "cues": [
+      {
+        "cue_en": "ten minutes",
+        "answer_en": "It takes about ten minutes.",
+        "answer_ko": "10분쯤 걸려요.",
+        "lexeme_code": "w0688"
+      },
+      {
+        "cue_en": "an hour",
+        "answer_en": "It takes about an hour.",
+        "answer_ko": "한 시간쯤 걸려요.",
+        "lexeme_code": "w0348"
+      },
+      {
+        "cue_en": "half an hour",
+        "answer_en": "It takes about half an hour.",
+        "answer_ko": "30분쯤 걸려요.",
+        "lexeme_code": "w0313"
+      },
+      {
+        "cue_en": "twenty minutes",
+        "answer_en": "It takes about twenty minutes.",
+        "answer_ko": "20분쯤 걸려요.",
+        "lexeme_code": "w0447"
+      },
+      {
+        "cue_en": "two hours",
+        "answer_en": "It takes about two hours.",
+        "answer_ko": "두 시간쯤 걸려요.",
+        "lexeme_code": "w0733"
+      }
+    ]
+  },
+  {
+    "code": "W03P04",
+    "template_en": "Sometimes I {verb}.",
+    "meaning_ko": "가끔 저는 ~해요",
+    "source_week": 3,
+    "source_line_seq": 8,
+    "structure_note_ko": "빈도: always(항상) > usually(보통) > often(자주) > sometimes(가끔) > never(전혀).\nsometimes는 문장 앞이나 동사 앞에 와요.\n의문문은 Do you sometimes ~?, 반대는 I never ~.",
+    "model_en": "Sometimes I work late.",
+    "model_ko": "가끔 늦게까지 일해요.",
+    "question_en": "Do you sometimes work late?",
+    "question_ko": "가끔 늦게까지 일해요?",
+    "negative_en": "I never work late.",
+    "negative_ko": "저는 절대 늦게까지 일하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "cook dinner",
+        "answer_en": "Sometimes I cook dinner.",
+        "answer_ko": "가끔 저녁을 요리해요.",
+        "lexeme_code": "w0145"
+      },
+      {
+        "cue_en": "walk to work",
+        "answer_en": "Sometimes I walk to work.",
+        "answer_ko": "가끔 걸어서 출근해요.",
+        "lexeme_code": "w0749"
+      },
+      {
+        "cue_en": "eat lunch at my desk",
+        "answer_en": "Sometimes I eat lunch at my desk.",
+        "answer_ko": "가끔 책상에서 점심을 먹어요.",
+        "lexeme_code": "w0202"
+      },
+      {
+        "cue_en": "get home late",
+        "answer_en": "Sometimes I get home late.",
+        "answer_ko": "가끔 집에 늦게 들어가요.",
+        "lexeme_code": "w0395"
+      },
+      {
+        "cue_en": "run in the morning",
+        "answer_en": "Sometimes I run in the morning.",
+        "answer_ko": "가끔 아침에 달리기를 해요.",
+        "lexeme_code": "w0590"
+      }
+    ]
+  },
+  {
+    "code": "W03P05",
+    "template_en": "I {verb} before I {verb}.",
+    "meaning_ko": "저는 ~하기 전에 ~해요",
+    "source_week": 3,
+    "source_line_seq": 12,
+    "structure_note_ko": "before + 주어 + 동사 = ~하기 전에. 순서를 말할 때 써요.\n의문문은 Do you ~ before you ~?\n부정문은 I don't ~ before I ~.",
+    "model_en": "I read a book before I sleep.",
+    "model_ko": "저는 자기 전에 책을 읽어요.",
+    "question_en": "Do you read a book before you sleep?",
+    "question_ko": "자기 전에 책 읽어요?",
+    "negative_en": "I don't read before I sleep.",
+    "negative_ko": "저는 자기 전에 책을 읽지 않아요.",
+    "cues": [
+      {
+        "cue_en": "wash my face / go to bed",
+        "answer_en": "I wash my face before I go to bed.",
+        "answer_ko": "저는 자기 전에 세수해요.",
+        "lexeme_code": "w0754"
+      },
+      {
+        "cue_en": "drink coffee / start work",
+        "answer_en": "I drink coffee before I start work.",
+        "answer_ko": "저는 일 시작하기 전에 커피를 마셔요.",
+        "lexeme_code": "w0139"
+      },
+      {
+        "cue_en": "eat breakfast / leave home",
+        "answer_en": "I eat breakfast before I leave home.",
+        "answer_ko": "저는 집을 나서기 전에 아침을 먹어요.",
+        "lexeme_code": "w0079"
+      },
+      {
+        "cue_en": "take a shower / eat",
+        "answer_en": "I take a shower before I eat.",
+        "answer_ko": "저는 밥 먹기 전에 샤워해요.",
+        "lexeme_code": "w0621"
+      },
+      {
+        "cue_en": "watch the news / sleep",
+        "answer_en": "I watch the news before I sleep.",
+        "answer_ko": "저는 자기 전에 뉴스를 봐요.",
+        "lexeme_code": "w0477"
+      }
+    ]
+  },
+  {
+    "code": "W03P06",
+    "template_en": "I watch {thing}.",
+    "meaning_ko": "저는 ~을(를) 봐요",
+    "source_week": 3,
+    "source_line_seq": 10,
+    "structure_note_ko": "TV, 영화, 경기처럼 움직이는 것을 볼 때는 watch를 써요.\n의문문은 Do you watch ~?\n부정문은 I don't watch ~.",
+    "model_en": "I watch the news.",
+    "model_ko": "저는 뉴스를 봐요.",
+    "question_en": "Do you watch the news?",
+    "question_ko": "뉴스 봐요?",
+    "negative_en": "I don't watch the news.",
+    "negative_ko": "저는 뉴스를 보지 않아요.",
+    "cues": [
+      {
+        "cue_en": "TV",
+        "answer_en": "I watch TV.",
+        "answer_ko": "저는 TV를 봐요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "movies",
+        "answer_en": "I watch movies.",
+        "answer_ko": "저는 영화를 봐요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "soccer games",
+        "answer_en": "I watch soccer games.",
+        "answer_ko": "저는 축구 경기를 봐요.",
+        "lexeme_code": "w0640"
+      },
+      {
+        "cue_en": "videos on my phone",
+        "answer_en": "I watch videos on my phone.",
+        "answer_ko": "저는 휴대폰으로 영상을 봐요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "the news at night",
+        "answer_en": "I watch the news at night.",
+        "answer_ko": "저는 밤에 뉴스를 봐요.",
+        "lexeme_code": "w0481"
+      }
+    ]
+  },
+  {
+    "code": "W03P07",
+    "template_en": "You always look {adj}.",
+    "meaning_ko": "당신은 늘 ~해 보여요",
+    "source_week": 3,
+    "source_line_seq": 1,
+    "structure_note_ko": "look + 형용사 = ~해 보이다. always는 look 앞에 와요.\n의문문은 Do I look ~?\n부정문은 You don't look ~.",
+    "model_en": "You always look busy.",
+    "model_ko": "늘 바빠 보여요.",
+    "question_en": "Do I always look busy?",
+    "question_ko": "제가 늘 바빠 보여요?",
+    "negative_en": "You don't look busy.",
+    "negative_ko": "바빠 보이지 않아요.",
+    "cues": [
+      {
+        "cue_en": "happy",
+        "answer_en": "You always look happy.",
+        "answer_ko": "늘 행복해 보여요.",
+        "lexeme_code": "w0317"
+      },
+      {
+        "cue_en": "tired",
+        "answer_en": "You always look tired.",
+        "answer_ko": "늘 피곤해 보여요.",
+        "lexeme_code": "w0708"
+      },
+      {
+        "cue_en": "young",
+        "answer_en": "You always look young.",
+        "answer_ko": "늘 젊어 보여요.",
+        "lexeme_code": "w0797"
+      },
+      {
+        "cue_en": "great",
+        "answer_en": "You always look great.",
+        "answer_ko": "늘 멋져 보여요.",
+        "lexeme_code": "w0303"
+      },
+      {
+        "cue_en": "hungry",
+        "answer_en": "You always look hungry.",
+        "answer_ko": "늘 배고파 보여요.",
+        "lexeme_code": "w0352"
+      }
+    ]
+  },
+  {
+    "code": "W03P08",
+    "template_en": "I {verb} in the {time}.",
+    "meaning_ko": "저는 ~에(아침/오후/저녁) ~해요",
+    "source_week": 3,
+    "source_line_seq": 9,
+    "structure_note_ko": "in the morning / afternoon / evening = 아침에/오후에/저녁에.\n밤은 at night라고 해요.\n의문문은 Do you ~ in the ~?, 부정문은 I don't ~ in the ~.",
+    "model_en": "I exercise in the morning.",
+    "model_ko": "저는 아침에 운동해요.",
+    "question_en": "Do you exercise in the morning?",
+    "question_ko": "아침에 운동해요?",
+    "negative_en": "I don't exercise in the morning.",
+    "negative_ko": "저는 아침에 운동하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "study / evening",
+        "answer_en": "I study in the evening.",
+        "answer_ko": "저는 저녁에 공부해요.",
+        "lexeme_code": "w0214"
+      },
+      {
+        "cue_en": "take a walk / afternoon",
+        "answer_en": "I take a walk in the afternoon.",
+        "answer_ko": "저는 오후에 산책해요.",
+        "lexeme_code": "w0008"
+      },
+      {
+        "cue_en": "drink coffee / morning",
+        "answer_en": "I drink coffee in the morning.",
+        "answer_ko": "저는 아침에 커피를 마셔요.",
+        "lexeme_code": "w0191"
+      },
+      {
+        "cue_en": "read / evening",
+        "answer_en": "I read in the evening.",
+        "answer_ko": "저는 저녁에 책을 읽어요.",
+        "lexeme_code": "w0568"
+      },
+      {
+        "cue_en": "work / afternoon",
+        "answer_en": "I work in the afternoon.",
+        "answer_ko": "저는 오후에 일해요.",
+        "lexeme_code": "w0787"
+      }
+    ]
+  },
+  {
+    "code": "W04P01",
+    "template_en": "I {verb} on {day}.",
+    "meaning_ko": "저는 ~요일에 ~해요",
+    "source_week": 4,
+    "source_line_seq": 2,
+    "structure_note_ko": "on + 요일 = ~요일에. 매주 그렇다면 on Saturdays처럼 -s를 붙여도 돼요.\n의문문은 Do you ~ on ~?\n부정문은 I don't ~ on ~.",
+    "model_en": "I play soccer on Saturday.",
+    "model_ko": "저는 토요일에 축구를 해요.",
+    "question_en": "Do you play soccer on Saturday?",
+    "question_ko": "토요일에 축구해요?",
+    "negative_en": "I don't play soccer on Saturday.",
+    "negative_ko": "저는 토요일에 축구를 하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "go hiking / Sunday",
+        "answer_en": "I go hiking on Sunday.",
+        "answer_ko": "저는 일요일에 등산을 가요.",
+        "lexeme_code": "w0335"
+      },
+      {
+        "cue_en": "watch a movie / Friday",
+        "answer_en": "I watch a movie on Friday.",
+        "answer_ko": "저는 금요일에 영화를 봐요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "meet my friends / weekends",
+        "answer_en": "I meet my friends on weekends.",
+        "answer_ko": "저는 주말에 친구들을 만나요.",
+        "lexeme_code": "w0763"
+      },
+      {
+        "cue_en": "clean my room / Saturday",
+        "answer_en": "I clean my room on Saturday.",
+        "answer_ko": "저는 토요일에 방을 청소해요.",
+        "lexeme_code": "w0131"
+      },
+      {
+        "cue_en": "play tennis / Sunday",
+        "answer_en": "I play tennis on Sunday.",
+        "answer_ko": "저는 일요일에 테니스를 쳐요.",
+        "lexeme_code": "w0537"
+      }
+    ]
+  },
+  {
+    "code": "W04P02",
+    "template_en": "I enjoy {verb-ing}.",
+    "meaning_ko": "저는 ~하는 걸 즐겨요",
+    "source_week": 4,
+    "source_line_seq": 4,
+    "structure_note_ko": "enjoy 뒤에는 동사-ing나 명사가 와요(enjoy to ~는 틀려요).\n의문문은 Do you enjoy ~?\n부정문은 I don't enjoy ~.",
+    "model_en": "I enjoy cooking.",
+    "model_ko": "저는 요리하는 걸 즐겨요.",
+    "question_en": "Do you enjoy cooking?",
+    "question_ko": "요리하는 거 즐겨요?",
+    "negative_en": "I don't enjoy cooking.",
+    "negative_ko": "저는 요리하는 걸 즐기지 않아요.",
+    "cues": [
+      {
+        "cue_en": "singing",
+        "answer_en": "I enjoy singing.",
+        "answer_ko": "저는 노래하는 걸 즐겨요.",
+        "lexeme_code": "w0624"
+      },
+      {
+        "cue_en": "dancing",
+        "answer_en": "I enjoy dancing.",
+        "answer_ko": "저는 춤추는 걸 즐겨요.",
+        "lexeme_code": "w0163"
+      },
+      {
+        "cue_en": "playing games",
+        "answer_en": "I enjoy playing games.",
+        "answer_ko": "저는 게임하는 걸 즐겨요.",
+        "lexeme_code": "w0277"
+      },
+      {
+        "cue_en": "watching movies",
+        "answer_en": "I enjoy watching movies.",
+        "answer_ko": "저는 영화 보는 걸 즐겨요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "reading books",
+        "answer_en": "I enjoy reading books.",
+        "answer_ko": "저는 책 읽는 걸 즐겨요.",
+        "lexeme_code": "w0568"
+      }
+    ]
+  },
+  {
+    "code": "W04P03",
+    "template_en": "I like {verb-ing}.",
+    "meaning_ko": "저는 ~하는 걸 좋아해요",
+    "source_week": 4,
+    "source_line_seq": 6,
+    "structure_note_ko": "like + 동사-ing = ~하는 것을 좋아하다.\n의문문은 Do you like ~?\n부정문은 I don't like ~.",
+    "model_en": "I like cooking.",
+    "model_ko": "저는 요리하는 걸 좋아해요.",
+    "question_en": "Do you like cooking?",
+    "question_ko": "요리하는 거 좋아해요?",
+    "negative_en": "I don't like cooking.",
+    "negative_ko": "저는 요리하는 걸 좋아하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "playing the guitar",
+        "answer_en": "I like playing the guitar.",
+        "answer_ko": "저는 기타 치는 걸 좋아해요.",
+        "lexeme_code": "w0309"
+      },
+      {
+        "cue_en": "watching soccer",
+        "answer_en": "I like watching soccer.",
+        "answer_ko": "저는 축구 보는 걸 좋아해요.",
+        "lexeme_code": "w0640"
+      },
+      {
+        "cue_en": "listening to music",
+        "answer_en": "I like listening to music.",
+        "answer_ko": "저는 음악 듣는 걸 좋아해요.",
+        "lexeme_code": "w0466"
+      },
+      {
+        "cue_en": "taking pictures",
+        "answer_en": "I like taking pictures.",
+        "answer_ko": "저는 사진 찍는 걸 좋아해요.",
+        "lexeme_code": null
+      },
+      {
+        "cue_en": "trying new food",
+        "answer_en": "I like trying new food.",
+        "answer_ko": "저는 새로운 음식을 먹어 보는 걸 좋아해요.",
+        "lexeme_code": "w0728"
+      }
+    ]
+  },
+  {
+    "code": "W04P04",
+    "template_en": "My favorite {thing} is {X}.",
+    "meaning_ko": "제가 제일 좋아하는 ~은(는) ~예요",
+    "source_week": 4,
+    "source_line_seq": 7,
+    "structure_note_ko": "favorite = 가장 좋아하는. 이미 '가장'의 뜻이라 most를 붙이지 않아요.\n의문문은 What's your favorite ~? / Is your favorite ~ ~?\n부정문은 My favorite ~ isn't ~.",
+    "model_en": "My favorite food is kimchi stew.",
+    "model_ko": "제가 제일 좋아하는 음식은 김치찌개예요.",
+    "question_en": "Is your favorite food kimchi stew?",
+    "question_ko": "제일 좋아하는 음식이 김치찌개예요?",
+    "negative_en": "My favorite food isn't kimchi stew.",
+    "negative_ko": "제가 제일 좋아하는 음식은 김치찌개가 아니에요.",
+    "cues": [
+      {
+        "cue_en": "sport / soccer",
+        "answer_en": "My favorite sport is soccer.",
+        "answer_ko": "제가 제일 좋아하는 운동은 축구예요.",
+        "lexeme_code": "w0653"
+      },
+      {
+        "cue_en": "season / autumn",
+        "answer_en": "My favorite season is autumn.",
+        "answer_ko": "제가 제일 좋아하는 계절은 가을이에요.",
+        "lexeme_code": "w0604"
+      },
+      {
+        "cue_en": "color / blue",
+        "answer_en": "My favorite color is blue.",
+        "answer_ko": "제가 제일 좋아하는 색은 파란색이에요.",
+        "lexeme_code": "w0142"
+      },
+      {
+        "cue_en": "game / chess",
+        "answer_en": "My favorite game is chess.",
+        "answer_ko": "제가 제일 좋아하는 게임은 체스예요.",
+        "lexeme_code": "w0277"
+      },
+      {
+        "cue_en": "day / Friday",
+        "answer_en": "My favorite day is Friday.",
+        "answer_ko": "제가 제일 좋아하는 요일은 금요일이에요.",
+        "lexeme_code": "w0168"
+      }
+    ]
+  },
+  {
+    "code": "W04P05",
+    "template_en": "I want to {verb}.",
+    "meaning_ko": "저는 ~하고 싶어요",
+    "source_week": 4,
+    "source_line_seq": 9,
+    "structure_note_ko": "want to + 동사원형 = ~하고 싶다. 빠르게 말하면 [워너]처럼 들려요.\n의문문은 Do you want to ~?\n부정문은 I don't want to ~.",
+    "model_en": "I want to try it.",
+    "model_ko": "그거 해 보고 싶어요.",
+    "question_en": "Do you want to try it?",
+    "question_ko": "해 보고 싶어요?",
+    "negative_en": "I don't want to try it.",
+    "negative_ko": "그건 해 보고 싶지 않아요.",
+    "cues": [
+      {
+        "cue_en": "learn the guitar",
+        "answer_en": "I want to learn the guitar.",
+        "answer_ko": "기타를 배우고 싶어요.",
+        "lexeme_code": "w0400"
+      },
+      {
+        "cue_en": "play tennis",
+        "answer_en": "I want to play tennis.",
+        "answer_ko": "테니스를 치고 싶어요.",
+        "lexeme_code": "w0537"
+      },
+      {
+        "cue_en": "cook for my friends",
+        "answer_en": "I want to cook for my friends.",
+        "answer_ko": "친구들에게 요리를 해 주고 싶어요.",
+        "lexeme_code": "w0145"
+      },
+      {
+        "cue_en": "sing a Korean song",
+        "answer_en": "I want to sing a Korean song.",
+        "answer_ko": "한국 노래를 부르고 싶어요.",
+        "lexeme_code": "w0624"
+      },
+      {
+        "cue_en": "go to a party",
+        "answer_en": "I want to go to a party.",
+        "answer_ko": "파티에 가고 싶어요.",
+        "lexeme_code": "w0517"
+      }
+    ]
+  },
+  {
+    "code": "W04P06",
+    "template_en": "I like {noun}.",
+    "meaning_ko": "저는 ~을(를) 좋아해요",
+    "source_week": 4,
+    "source_line_seq": 10,
+    "structure_note_ko": "like + 명사 = ~을 좋아하다. 셀 수 있는 것은 복수형으로 말해요(I like dogs).\n의문문은 Do you like ~?\n부정문은 I don't like ~.",
+    "model_en": "I like spicy food.",
+    "model_ko": "저는 매운 음식을 좋아해요.",
+    "question_en": "Do you like spicy food?",
+    "question_ko": "매운 음식 좋아해요?",
+    "negative_en": "I don't like spicy food.",
+    "negative_ko": "저는 매운 음식을 좋아하지 않아요.",
+    "cues": [
+      {
+        "cue_en": "Korean music",
+        "answer_en": "I like Korean music.",
+        "answer_ko": "저는 한국 음악을 좋아해요.",
+        "lexeme_code": "w0466"
+      },
+      {
+        "cue_en": "old movies",
+        "answer_en": "I like old movies.",
+        "answer_ko": "저는 옛날 영화를 좋아해요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "sports",
+        "answer_en": "I like sports.",
+        "answer_ko": "저는 운동을 좋아해요.",
+        "lexeme_code": "w0653"
+      },
+      {
+        "cue_en": "parties",
+        "answer_en": "I like parties.",
+        "answer_ko": "저는 파티를 좋아해요.",
+        "lexeme_code": "w0517"
+      },
+      {
+        "cue_en": "sweet food",
+        "answer_en": "I like sweet food.",
+        "answer_ko": "저는 단 음식을 좋아해요.",
+        "lexeme_code": "w0256"
+      }
+    ]
+  },
+  {
+    "code": "W04P07",
+    "template_en": "Let's go to {place} together.",
+    "meaning_ko": "같이 ~에 가요",
+    "source_week": 4,
+    "source_line_seq": 12,
+    "structure_note_ko": "Let's go to + 장소 = ~에 같이 가자.\n제안을 물을 때는 Shall we go to ~?\n하지 말자고 할 때는 Let's not go to ~.",
+    "model_en": "Let's go to a concert together.",
+    "model_ko": "같이 콘서트 가요.",
+    "question_en": "Shall we go to a concert together?",
+    "question_ko": "같이 콘서트 갈까요?",
+    "negative_en": "Let's not go to a concert.",
+    "negative_ko": "콘서트는 가지 말아요.",
+    "cues": [
+      {
+        "cue_en": "the movies",
+        "answer_en": "Let's go to the movies together.",
+        "answer_ko": "같이 영화 보러 가요.",
+        "lexeme_code": "w0463"
+      },
+      {
+        "cue_en": "the park",
+        "answer_en": "Let's go to the park together.",
+        "answer_ko": "같이 공원에 가요.",
+        "lexeme_code": "w0515"
+      },
+      {
+        "cue_en": "a restaurant",
+        "answer_en": "Let's go to a restaurant together.",
+        "answer_ko": "같이 식당에 가요.",
+        "lexeme_code": "w0573"
+      },
+      {
+        "cue_en": "the beach",
+        "answer_en": "Let's go to the beach together.",
+        "answer_ko": "같이 해변에 가요.",
+        "lexeme_code": "w0048"
+      },
+      {
+        "cue_en": "a party",
+        "answer_en": "Let's go to a party together.",
+        "answer_ko": "같이 파티에 가요.",
+        "lexeme_code": "w0517"
+      }
+    ]
+  },
+  {
+    "code": "W04P08",
+    "template_en": "That sounds {adj}!",
+    "meaning_ko": "~하겠네요! / ~하게 들리네요!",
+    "source_week": 4,
+    "source_line_seq": 3,
+    "structure_note_ko": "sound + 형용사 = ~하게 들리다. 상대 말에 반응할 때 써요.\n의문문은 Does that sound ~?\n부정문은 That doesn't sound ~.",
+    "model_en": "That sounds fun!",
+    "model_ko": "재미있겠네요!",
+    "question_en": "Does that sound fun?",
+    "question_ko": "그거 재미있을 것 같아요?",
+    "negative_en": "That doesn't sound fun.",
+    "negative_ko": "그건 재미없을 것 같아요.",
+    "cues": [
+      {
+        "cue_en": "great",
+        "answer_en": "That sounds great!",
+        "answer_ko": "좋네요!",
+        "lexeme_code": "w0303"
+      },
+      {
+        "cue_en": "good",
+        "answer_en": "That sounds good!",
+        "answer_ko": "좋아요!",
+        "lexeme_code": "w0295"
+      },
+      {
+        "cue_en": "hard",
+        "answer_en": "That sounds hard!",
+        "answer_ko": "어렵겠네요!",
+        "lexeme_code": "w0318"
+      },
+      {
+        "cue_en": "easy",
+        "answer_en": "That sounds easy!",
+        "answer_ko": "쉽겠네요!",
+        "lexeme_code": "w0201"
+      },
+      {
+        "cue_en": "wonderful",
+        "answer_en": "That sounds wonderful!",
+        "answer_ko": "정말 멋지네요!",
+        "lexeme_code": "w0784"
+      }
+    ]
+  }
+]

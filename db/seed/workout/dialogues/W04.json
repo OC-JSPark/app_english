@@ -1,0 +1,197 @@
+{
+  "week_no": 4,
+  "title": "주말과 취미 이야기하기",
+  "situation_ko": "영어 모임에서 다시 만난 엠마와 민수. 엠마가 주말에 무엇을 하는지 묻자, 민수는 축구와 요리 이야기를 하고 두 사람은 좋아하는 음식과 음악 이야기를 나눕니다.",
+  "role_a_name": "Emma",
+  "role_a_desc_ko": "캐나다에서 온 영어 선생님. 한국 음식과 음악을 좋아한다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "주말에 축구와 요리를 즐기는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "What do you usually do on weekends?",
+      "text_ko": "주말에는 보통 뭐 해요?",
+      "buildup_chunks": [
+        "on weekends?",
+        "do you usually do on weekends?",
+        "What do you usually do on weekends?"
+      ],
+      "distractors": [
+        "What do you usually eat at the bank?",
+        "How many weekends do you have?",
+        "Where is your weekend?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "I play soccer with my friends on Saturday.",
+      "text_ko": "토요일에는 친구들이랑 축구를 해요.",
+      "buildup_chunks": [
+        "on Saturday.",
+        "with my friends on Saturday.",
+        "I play soccer with my friends on Saturday."
+      ],
+      "distractors": [
+        "I work at a bank on weekdays.",
+        "It's Saturday today.",
+        "I'm from Busan."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "That sounds fun! Are you good at it?",
+      "text_ko": "재미있겠네요! 잘해요?",
+      "buildup_chunks": [
+        "good at it?",
+        "Are you good at it?",
+        "That sounds fun! Are you good at it?"
+      ],
+      "distractors": [
+        "That sounds bad! Are you sick?",
+        "That sounds fun! How much is it?",
+        "That's too bad! Where are your friends?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Not really, but I enjoy it a lot.",
+      "text_ko": "별로요, 그래도 정말 즐거워요.",
+      "buildup_chunks": [
+        "it a lot.",
+        "I enjoy it a lot.",
+        "Not really, but I enjoy it a lot."
+      ],
+      "distractors": [
+        "Yes, I have two brothers.",
+        "No, I don't have a ball. It's red.",
+        "At six in the morning."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "What about Sunday? Do you have a hobby?",
+      "text_ko": "일요일은요? 취미가 있어요?",
+      "buildup_chunks": [
+        "a hobby?",
+        "Do you have a hobby?",
+        "What about Sunday? Do you have a hobby?"
+      ],
+      "distractors": [
+        "What about Sunday? Is it cold?",
+        "What about your car? Is it fast?",
+        "Do you have a pen I can use?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Yes, I like cooking. I make dinner for my family.",
+      "text_ko": "네, 요리를 좋아해요. 가족을 위해 저녁을 만들어요.",
+      "buildup_chunks": [
+        "for my family.",
+        "I make dinner for my family.",
+        "I like cooking. I make dinner for my family.",
+        "Yes, I like cooking. I make dinner for my family."
+      ],
+      "distractors": [
+        "Yes, I have a brother and a sister.",
+        "No, I'm not hungry.",
+        "Yes, I work at a bank."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Wow! What's your favorite food to cook?",
+      "text_ko": "와! 제일 좋아하는 요리는 뭐예요?",
+      "buildup_chunks": [
+        "food to cook?",
+        "your favorite food to cook?",
+        "What's your favorite food to cook?",
+        "Wow! What's your favorite food to cook?"
+      ],
+      "distractors": [
+        "Wow! What time is it now?",
+        "Oh no! Are they angry?",
+        "Wow! How old is your kitchen?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Kimchi stew. It's easy, and everyone loves it.",
+      "text_ko": "김치찌개요. 쉽고 다들 좋아해요.",
+      "buildup_chunks": [
+        "everyone loves it.",
+        "It's easy, and everyone loves it.",
+        "Kimchi stew. It's easy, and everyone loves it."
+      ],
+      "distractors": [
+        "I cook every day.",
+        "My kitchen is small.",
+        "Seven o'clock in the evening."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "I want to try it someday.",
+      "text_ko": "언젠가 먹어 보고 싶어요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "I want to buy a new car.",
+        "I don't like my job.",
+        "I want to go to bed now."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Sure! Do you like spicy food?",
+      "text_ko": "좋아요! 매운 음식 좋아해요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Sure! Do you like your job?",
+        "No! It's my kitchen.",
+        "Sure! Where do you live?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "I love it. And I really like Korean music, too.",
+      "text_ko": "정말 좋아해요. 그리고 한국 음악도 정말 좋아해요.",
+      "buildup_chunks": [
+        "Korean music, too.",
+        "I really like Korean music, too.",
+        "I love it. And I really like Korean music, too."
+      ],
+      "distractors": [
+        "I live in Seoul. And I like the bus, too.",
+        "No, I don't have a hobby.",
+        "It's five dollars."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Great! Let's go to a concert together sometime.",
+      "text_ko": "좋네요! 언제 같이 콘서트 가요.",
+      "buildup_chunks": [
+        "together sometime.",
+        "Let's go to a concert together sometime.",
+        "Great! Let's go to a concert together sometime."
+      ],
+      "distractors": [
+        "Great! Let's eat kimchi stew at the bank.",
+        "That's too bad. Let's go home.",
+        "I'm sorry. I don't have a car."
+      ]
+    }
+  ]
+}

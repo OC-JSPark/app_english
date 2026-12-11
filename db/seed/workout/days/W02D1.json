@@ -1,0 +1,69 @@
+{
+  "code": "W02D1",
+  "week_no": 2,
+  "day_no": 1,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0232",
+    "w0458",
+    "w0083",
+    "w0625",
+    "w0514",
+    "w0124",
+    "w0380",
+    "w0644",
+    "w0167",
+    "w0355",
+    "w0775",
+    "w0035",
+    "w0737",
+    "w0152",
+    "w0162"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W02P01",
+    "W02P02",
+    "W02P03"
+  ],
+  "ted": {
+    "talk_code": "ted_cutts_30days",
+    "listen_start_ms": 15260,
+    "listen_end_ms": 72236,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "brother, mother, father의 th는 혀끝을 윗니와 아랫니 사이에 살짝 물고 목을 울려 소리 내요. 'd'나 'ㄷ'으로 말하지 않도록 해요.",
+    "retell_keywords": [
+      "stuck in a rut",
+      "follow",
+      "something new",
+      "add",
+      "subtract",
+      "watching the news",
+      "memorable",
+      "self-confidence"
+    ],
+    "retell_guide_ko": "강연자가 30일 도전으로 처음 배운 것은 무엇인가요? 매일 사진을 찍으면서 무엇이 달라졌나요?",
+    "impromptu_topic_en": "Show a family photo to a friend and explain who each person is.",
+    "impromptu_topic_ko": "친구에게 가족사진을 보여 주며 사진 속 사람이 각각 누구인지 설명해 보세요.",
+    "writing_prompt_ko": "우리 가족이 몇 명이고 누가 있는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the people in your family."
+  }
+}

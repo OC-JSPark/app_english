@@ -1,0 +1,65 @@
+{
+  "code": "W02D5",
+  "week_no": 2,
+  "day_no": 5,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0047",
+    "w0321",
+    "w0180",
+    "w0282",
+    "w0428",
+    "w0286",
+    "w0388",
+    "w0699",
+    "w0687",
+    "w0677",
+    "w0606",
+    "w0419",
+    "w0620",
+    "w0557",
+    "w0741"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W02P09",
+    "W02P03",
+    "W02P05"
+  ],
+  "ted": {
+    "talk_code": "ted_cutts_30days",
+    "listen_start_ms": 20260,
+    "listen_end_ms": 187395,
+    "segment_seqs": [
+      2,
+      5,
+      7,
+      9,
+      11,
+      13,
+      17,
+      19,
+      26,
+      33
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "문장에서 중요한 단어에 힘을 줘요. I have ONE OLDer SISter and a YOUNGer BROther.처럼 숫자·가족 단어를 또렷하게 말해요.",
+    "retell_keywords": [
+      "30 days",
+      "habit",
+      "a picture",
+      "bike",
+      "novel",
+      "small changes",
+      "sugar",
+      "waiting for"
+    ],
+    "retell_guide_ko": "강연에서 가장 기억에 남는 30일 도전은 무엇인가요? 가족과 함께 해 보고 싶은 30일 도전이 있나요?",
+    "impromptu_topic_en": "A new friend asks about your family. Talk about your family members and their jobs for one minute.",
+    "impromptu_topic_ko": "새 친구가 가족에 대해 물어요. 1분 동안 가족 구성원과 그들의 직업을 이야기해 보세요.",
+    "writing_prompt_ko": "가족 수, 구성원, 직업, 사는 곳, 함께 하는 일을 넣어 가족 소개 글을 5문장으로 써 보세요.",
+    "writing_prompt_en": "Write a 5-sentence introduction to your family."
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "week_no": 3,
+  "title": "평일 하루 일과 이야기하기",
+  "situation_ko": "주말에 만난 친구 사라가 늘 바빠 보이는 민수에게 평일 하루를 어떻게 보내는지 묻습니다. 민수는 일어나는 시간부터 잠드는 시간까지 순서대로 이야기합니다.",
+  "role_a_name": "Sara",
+  "role_a_desc_ko": "민수의 친구. 프리랜서라 출퇴근이 없다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "버스로 출퇴근하는 직장인. 아침형 인간이다(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "You always look busy. What's your day like?",
+      "text_ko": "늘 바빠 보여요. 하루를 어떻게 보내요?",
+      "buildup_chunks": [
+        "your day like?",
+        "What's your day like?",
+        "You always look busy. What's your day like?"
+      ],
+      "distractors": [
+        "You always look tired. Where is the bus?",
+        "Your day is very big. How much is it?",
+        "What's your phone? Is it new?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "I wake up at six and take a shower.",
+      "text_ko": "여섯 시에 일어나서 샤워를 해요.",
+      "buildup_chunks": [
+        "take a shower.",
+        "and take a shower.",
+        "I wake up at six and take a shower."
+      ],
+      "distractors": [
+        "I'm thirty years old.",
+        "It's a sunny day today.",
+        "I like my new phone."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "That's early! Do you eat breakfast?",
+      "text_ko": "일찍 일어나네요! 아침은 먹어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "That's too bad! Are you sick?",
+        "That's expensive! How much is it?",
+        "That's early! Where is your sister?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Just coffee and toast. Then I leave at seven.",
+      "text_ko": "그냥 커피랑 토스트요. 그리고 일곱 시에 나가요.",
+      "buildup_chunks": [
+        "leave at seven.",
+        "Then I leave at seven.",
+        "Just coffee and toast. Then I leave at seven."
+      ],
+      "distractors": [
+        "Yes, I work at a bank.",
+        "No, I don't have a car.",
+        "Just a little. I'm from Seoul."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "How do you get to work?",
+      "text_ko": "회사에는 어떻게 가요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "How old is your work?",
+        "How much is your bus?",
+        "How do you like my shoes?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "I take the bus. It takes about forty minutes.",
+      "text_ko": "버스를 타요. 40분쯤 걸려요.",
+      "buildup_chunks": [
+        "forty minutes.",
+        "It takes about forty minutes.",
+        "I take the bus. It takes about forty minutes."
+      ],
+      "distractors": [
+        "I work at a bank.",
+        "I get up at six.",
+        "I like my job very much."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "That's a long time. When do you finish work?",
+      "text_ko": "오래 걸리네요. 일은 언제 끝나요?",
+      "buildup_chunks": [
+        "finish work?",
+        "When do you finish work?",
+        "That's a long time. When do you finish work?"
+      ],
+      "distractors": [
+        "That's a long time. Where are you from?",
+        "That's cheap. Can I buy one?",
+        "That's great. Happy birthday!"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Usually at six, but sometimes I work late.",
+      "text_ko": "보통 여섯 시인데, 가끔 늦게까지 일해요.",
+      "buildup_chunks": [
+        "I work late.",
+        "but sometimes I work late.",
+        "Usually at six, but sometimes I work late."
+      ],
+      "distractors": [
+        "I take the subway.",
+        "I work at a big office.",
+        "For about forty minutes."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "You must be tired. What do you do in the evening?",
+      "text_ko": "피곤하겠어요. 저녁에는 뭐 해요?",
+      "buildup_chunks": [
+        "in the evening?",
+        "What do you do in the evening?",
+        "You must be tired. What do you do in the evening?"
+      ],
+      "distractors": [
+        "You must be a nurse. Where's the hospital?",
+        "That's early. Do you like mornings?",
+        "Good morning. How are you?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "I have dinner and watch the news.",
+      "text_ko": "저녁을 먹고 뉴스를 봐요.",
+      "buildup_chunks": [
+        "watch the news.",
+        "and watch the news.",
+        "I have dinner and watch the news."
+      ],
+      "distractors": [
+        "I wake up at six.",
+        "I take the bus to work.",
+        "I work at a bank."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "What time do you go to bed?",
+      "text_ko": "몇 시에 자요?",
+      "buildup_chunks": [
+        "go to bed?",
+        "What time do you go to bed?"
+      ],
+      "distractors": [
+        "Where do you watch the bus?",
+        "How much is the news?",
+        "What color is your bed?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Around eleven. I read a book before I sleep.",
+      "text_ko": "열한 시쯤이요. 자기 전에 책을 읽어요.",
+      "buildup_chunks": [
+        "before I sleep.",
+        "I read a book before I sleep.",
+        "Around eleven. I read a book before I sleep."
+      ],
+      "distractors": [
+        "By bus. It takes forty minutes.",
+        "I sleep in my bed.",
+        "Yes, I go to bed."
+      ]
+    }
+  ]
+}

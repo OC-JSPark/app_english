@@ -1,0 +1,202 @@
+{
+  "week_no": 1,
+  "title": "처음 만난 사람과 인사하기",
+  "situation_ko": "퇴근 후 카페에서 열리는 영어 모임. 민수가 혼자 앉아 있는데, 처음 보는 엠마가 옆자리에 앉아도 되는지 묻습니다. 두 사람은 이름과 출신, 하는 일을 소개합니다.",
+  "role_a_name": "Emma",
+  "role_a_desc_ko": "캐나다에서 온 영어 선생님. 서울에 산 지 얼마 안 됐다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "은행에서 일하는 직장인. 업무 때문에 영어를 배우고 있다(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hi, I'm Emma. Is this seat free?",
+      "text_ko": "안녕하세요, 저는 엠마예요. 이 자리 비어 있나요?",
+      "buildup_chunks": [
+        "this seat free?",
+        "Is this seat free?",
+        "Hi, I'm Emma. Is this seat free?"
+      ],
+      "distractors": [
+        "Bye, Emma. See you next week.",
+        "Thanks, I'm full now.",
+        "It's seven o'clock now."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes, it is. I'm Minsu. Please sit down.",
+      "text_ko": "네, 비어 있어요. 저는 민수예요. 앉으세요.",
+      "buildup_chunks": [
+        "sit down.",
+        "Please sit down.",
+        "I'm Minsu. Please sit down.",
+        "Yes, it is. I'm Minsu. Please sit down."
+      ],
+      "distractors": [
+        "No, I'm not. I'm a student.",
+        "Yes, I do. I like coffee.",
+        "It's on the second floor."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Thanks. Nice to meet you, Minsu.",
+      "text_ko": "고마워요. 만나서 반가워요, 민수 씨.",
+      "buildup_chunks": null,
+      "distractors": [
+        "You're welcome. See you tomorrow.",
+        "Sorry, I'm late again.",
+        "Thanks. How much is it?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Nice to meet you, too. Where are you from?",
+      "text_ko": "저도 만나서 반가워요. 어디에서 오셨어요?",
+      "buildup_chunks": [
+        "are you from?",
+        "Where are you from?",
+        "Nice to meet you, too. Where are you from?"
+      ],
+      "distractors": [
+        "I'm fine, thank you. And you?",
+        "Nice to meet you, too. What time is it?",
+        "Yes, please. I'd like some water."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "I'm from Canada, but I live in Seoul now.",
+      "text_ko": "캐나다에서 왔는데, 지금은 서울에 살아요.",
+      "buildup_chunks": [
+        "in Seoul now.",
+        "I live in Seoul now.",
+        "but I live in Seoul now.",
+        "I'm from Canada, but I live in Seoul now."
+      ],
+      "distractors": [
+        "I'm from the bank. I work there.",
+        "I'm going to Canada next week.",
+        "I'm fine. I live alone."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Oh, really? What do you do here?",
+      "text_ko": "아, 그래요? 여기서 무슨 일 하세요?",
+      "buildup_chunks": [
+        "do you do here?",
+        "What do you do here?",
+        "Oh, really? What do you do here?"
+      ],
+      "distractors": [
+        "Oh, really? How old is Canada?",
+        "Oh, really? I don't like Seoul.",
+        "Oh, really? What are you eating?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "I'm an English teacher. How about you?",
+      "text_ko": "영어 선생님이에요. 민수 씨는요?",
+      "buildup_chunks": [
+        "How about you?",
+        "an English teacher. How about you?",
+        "I'm an English teacher. How about you?"
+      ],
+      "distractors": [
+        "I'm from Toronto. It's a big city.",
+        "I go to bed at eleven.",
+        "I'm fine, thanks. How about you?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "I work at a bank. I'm learning English for my job.",
+      "text_ko": "저는 은행에서 일해요. 일 때문에 영어를 배우고 있어요.",
+      "buildup_chunks": [
+        "for my job.",
+        "I'm learning English for my job.",
+        "I work at a bank. I'm learning English for my job."
+      ],
+      "distractors": [
+        "I'm thirty years old.",
+        "I live in Seoul with my family.",
+        "I like coffee and tea."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Your English is really good. Do you study every day?",
+      "text_ko": "영어를 정말 잘하시네요. 매일 공부하세요?",
+      "buildup_chunks": [
+        "every day?",
+        "Do you study every day?",
+        "Your English is really good. Do you study every day?"
+      ],
+      "distractors": [
+        "Your bank is really big. Do you have money?",
+        "That's too bad. Are you tired?",
+        "Good night. See you tomorrow."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Thank you. I study for an hour every morning.",
+      "text_ko": "고마워요. 매일 아침 한 시간씩 공부해요.",
+      "buildup_chunks": [
+        "every morning.",
+        "for an hour every morning.",
+        "I study for an hour every morning.",
+        "Thank you. I study for an hour every morning."
+      ],
+      "distractors": [
+        "No, I don't. I'm a teacher.",
+        "Yes, I'm from Seoul.",
+        "Thank you. I have an apple every morning."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Good for you! Let's practice together sometime.",
+      "text_ko": "멋지네요! 언제 같이 연습해요.",
+      "buildup_chunks": [
+        "together sometime.",
+        "Let's practice together sometime.",
+        "Good for you! Let's practice together sometime."
+      ],
+      "distractors": [
+        "That's too bad. Let's go home.",
+        "Good for you! Let's eat lunch at the bank.",
+        "Really? I don't like mornings."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "I'd love that. Here's my phone number.",
+      "text_ko": "좋아요. 여기 제 전화번호예요.",
+      "buildup_chunks": [
+        "my phone number.",
+        "Here's my phone number.",
+        "I'd love that. Here's my phone number."
+      ],
+      "distractors": [
+        "I'm sorry to hear that.",
+        "I'm sorry. I'm from Canada.",
+        "I'd love that. It's five dollars."
+      ]
+    }
+  ]
+}

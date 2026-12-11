@@ -1,0 +1,69 @@
+{
+  "code": "W03D2",
+  "week_no": 3,
+  "day_no": 2,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0088",
+    "w0107",
+    "w0291",
+    "w0143",
+    "w0676",
+    "w0749",
+    "w0590",
+    "w0707",
+    "w0447",
+    "w0313",
+    "w0054",
+    "w0007",
+    "w0031",
+    "w0094",
+    "w0709"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W03P02",
+    "W03P03",
+    "W03P01"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 73940,
+    "listen_end_ms": 133860,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "takes, minutes처럼 끝의 s를 분명히 말해요. forty[포-티]는 앞에, fourteen[포-틴]은 뒤에 힘을 줘요.",
+    "retell_keywords": [
+      "Joanne",
+      "old friends",
+      "hair",
+      "angry",
+      "grow back",
+      "normal again",
+      "believed",
+      "worried"
+    ],
+    "retell_guide_ko": "간호사 조앤은 처음에 무엇을 물었나요? 그 말이 강연자에게 왜 힘이 됐나요?",
+    "impromptu_topic_en": "The bus is not coming, and you will be late for work. Call your coworker. Explain how you usually get to work and what you will do now.",
+    "impromptu_topic_ko": "버스가 안 와서 회사에 늦을 것 같아요. 동료에게 전화해서 평소 출근 방법과 지금 어떻게 할지 말해 보세요.",
+    "writing_prompt_ko": "출퇴근(또는 등교) 방법과 걸리는 시간, 가는 길에 하는 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about how you get to work or school and how long it takes."
+  }
+}

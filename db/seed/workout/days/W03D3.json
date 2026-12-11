@@ -1,0 +1,69 @@
+{
+  "code": "W03D3",
+  "week_no": 3,
+  "day_no": 3,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0017",
+    "w0497",
+    "w0475",
+    "w0710",
+    "w0762",
+    "w0246",
+    "w0695",
+    "w0479",
+    "w0394",
+    "w0395",
+    "w0396",
+    "w0036",
+    "w0769",
+    "w0500",
+    "w0361"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W03P04",
+    "W03P08",
+    "W03P03"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 134580,
+    "listen_end_ms": 209700,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "usually[유-쥬얼리]와 sometimes[썸타임즈]는 첫 음절에 힘을 줘요. usually의 su는 [수]가 아니라 [쥬]에 가까워요.",
+    "retell_keywords": [
+      "six months",
+      "talked",
+      "apartments",
+      "wondered",
+      "project",
+      "100 nurses",
+      "five years",
+      "across America"
+    ],
+    "retell_guide_ko": "강연자는 조앤을 만난 뒤 어떤 일을 하게 됐나요? 몇 년 동안 무엇을 했나요?",
+    "impromptu_topic_en": "Your boss asks you to work late tonight, but you have plans. Explain your usual evening and ask to leave on time.",
+    "impromptu_topic_ko": "상사가 오늘 야근을 부탁했는데 약속이 있어요. 평소 저녁 일과를 설명하고 제시간에 퇴근해도 되는지 물어보세요.",
+    "writing_prompt_ko": "보통 몇 시에 일이 끝나는지, 늦게 끝나는 날에는 어떤지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about when you finish work and what happens on busy days."
+  }
+}

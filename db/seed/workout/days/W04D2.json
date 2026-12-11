@@ -1,0 +1,69 @@
+{
+  "code": "W04D2",
+  "week_no": 4,
+  "day_no": 2,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0256",
+    "w0145",
+    "w0751",
+    "w0473",
+    "w0728",
+    "w0093",
+    "w0317",
+    "w0037",
+    "w0303",
+    "w0765",
+    "w0744",
+    "w0376",
+    "w0437",
+    "w0358",
+    "w0344"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W04P02",
+    "W04P03",
+    "W04P01"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 423620,
+    "listen_end_ms": 505196,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "-ing의 ng는 혀 뒤쪽을 입천장에 붙이고 코로 울리는 소리예요. cooking 끝에 '그' 소리를 붙이지 않아요.",
+    "retell_keywords": [
+      "Sister Stephen",
+      "nursing home",
+      "farm animals",
+      "spring",
+      "baby lamb",
+      "dying patient",
+      "letting go",
+      "life"
+    ],
+    "retell_guide_ko": "스티븐 수녀는 요양원에서 동물을 어떻게 활용하나요? 강연자는 그곳에서 무엇을 느꼈나요?",
+    "impromptu_topic_en": "It's your first day at a hobby club. Talk about what you enjoy doing and why.",
+    "impromptu_topic_ko": "취미 동호회 첫 모임이에요. 내가 즐겨 하는 일과 그 이유를 말해 보세요.",
+    "writing_prompt_ko": "내가 즐겨 하는 취미와 그 이유, 얼마나 자주 하는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a hobby you enjoy, why you like it, and how often you do it."
+  }
+}

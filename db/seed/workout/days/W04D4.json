@@ -1,0 +1,69 @@
+{
+  "code": "W04D4",
+  "week_no": 4,
+  "day_no": 4,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0101",
+    "w0776",
+    "w0436",
+    "w0405",
+    "w0446",
+    "w0234",
+    "w0571",
+    "w0774",
+    "w0757",
+    "w0691",
+    "w0487",
+    "w0489",
+    "w0504",
+    "w0259",
+    "w0738"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W04P06",
+    "W04P07",
+    "W04P05"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 568700,
+    "listen_end_ms": 642236,
+    "segment_seqs": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Let's는 끝의 ts를 분명히 [렛츠]. together는 가운데 ge에 힘을 줘서 [투게더]처럼 말해요.",
+    "retell_keywords": [
+      "mom",
+      "ICU",
+      "three days",
+      "decisions",
+      "comfort",
+      "nightgown",
+      "last breath",
+      "grateful"
+    ],
+    "retell_guide_ko": "간호사들은 강연자의 어머니와 가족을 어떻게 도왔나요? 강연자는 마지막에 어떤 마음을 전했나요?",
+    "impromptu_topic_en": "Your friend doesn't like spicy food, but you want to eat together. Ask what they like and suggest a place to go.",
+    "impromptu_topic_ko": "친구가 매운 음식을 못 먹는데 같이 밥을 먹고 싶어요. 좋아하는 것을 묻고 갈 곳을 제안해 보세요.",
+    "writing_prompt_ko": "좋아하는 것과 싫어하는 것을 하나씩 골라 이유와 함께 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about one thing you like and one thing you don't like, with reasons."
+  }
+}

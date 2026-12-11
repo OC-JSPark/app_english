@@ -1,0 +1,65 @@
+{
+  "code": "W03D5",
+  "week_no": 3,
+  "day_no": 5,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0586",
+    "w0503",
+    "w0568",
+    "w0072",
+    "w0477",
+    "w0755",
+    "w0747",
+    "w0314",
+    "w0220",
+    "w0323",
+    "w0071",
+    "w0639",
+    "w0051",
+    "w0359",
+    "w0034"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W03P01",
+    "W03P02",
+    "W03P05"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 281020,
+    "listen_end_ms": 356620,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "before I sleep, after I eat처럼 접속사 뒤의 짧은 문장은 한 덩어리로 끊지 않고 이어서 말해요.",
+    "retell_keywords": [
+      "Jason",
+      "home nurse",
+      "mountains",
+      "cars",
+      "trucks",
+      "ambulance",
+      "road",
+      "next patient"
+    ],
+    "retell_guide_ko": "제이슨은 간호사가 되기 전에 무슨 일을 했나요? 환자를 만나러 가는 길은 어땠나요?",
+    "impromptu_topic_en": "A new coworker asks about your daily routine. Describe your whole day from morning to night for one minute.",
+    "impromptu_topic_ko": "새 동료가 하루 일과를 물어요. 1분 동안 아침부터 밤까지 하루를 설명해 보세요.",
+    "writing_prompt_ko": "평일 하루 일과를 아침–낮–저녁–밤 순서로 5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 5 sentences about your weekday: morning, daytime, evening, and night."
+  }
+}

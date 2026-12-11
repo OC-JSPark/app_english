@@ -1,0 +1,65 @@
+{
+  "code": "W04D5",
+  "week_no": 4,
+  "day_no": 5,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0011",
+    "w0027",
+    "w0029",
+    "w0052",
+    "w0061",
+    "w0095",
+    "w0109",
+    "w0363",
+    "w0364",
+    "w0367",
+    "w0412",
+    "w0505",
+    "w0506",
+    "w0604",
+    "w0605"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W04P04",
+    "W04P07",
+    "W04P08"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 12460,
+    "listen_end_ms": 639500,
+    "segment_seqs": [
+      1,
+      8,
+      12,
+      16,
+      21,
+      26,
+      35,
+      45,
+      75,
+      88
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "That sounds GREAT!처럼 감정을 나타내는 형용사에 힘과 높낮이를 주면 반응이 자연스러워요.",
+    "retell_keywords": [
+      "nurses",
+      "Joanne",
+      "normal",
+      "project",
+      "Bridget",
+      "Jason",
+      "Brian",
+      "grateful"
+    ],
+    "retell_guide_ko": "강연에 나온 간호사 중 가장 기억에 남는 사람은 누구인가요? 강연자가 전하고 싶은 메시지는 무엇인가요?",
+    "impromptu_topic_en": "You're at a party. Talk about your hobbies and what you like for one minute, and invite someone to join you.",
+    "impromptu_topic_ko": "파티에서 1분 동안 취미와 좋아하는 것을 이야기하고, 누군가에게 같이 하자고 초대해 보세요.",
+    "writing_prompt_ko": "나의 취미와 좋아하는 것을 소개하고, 친구에게 함께 하자고 제안하는 글을 5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 5 sentences introducing your hobbies and inviting a friend to join you."
+  }
+}

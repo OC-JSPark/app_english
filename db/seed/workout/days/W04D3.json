@@ -1,0 +1,69 @@
+{
+  "code": "W04D3",
+  "week_no": 4,
+  "day_no": 3,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0763",
+    "w0533",
+    "w0661",
+    "w0698",
+    "w0772",
+    "w0066",
+    "w0334",
+    "w0716",
+    "w0578",
+    "w0402",
+    "w0791",
+    "w0727",
+    "w0777",
+    "w0618",
+    "w0467"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W04P04",
+    "W04P05",
+    "W04P03"
+  ],
+  "ted": {
+    "talk_code": "ted_jones_nurses",
+    "listen_start_ms": 505220,
+    "listen_end_ms": 574900,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "favorite은 첫 음절 fa에 힘을 주고 가운데 vo는 약하게 [페이브릿]. want to는 빠르게 [워너]처럼 이어져요.",
+    "retell_keywords": [
+      "health care",
+      "quality of life",
+      "technology",
+      "decisions",
+      "bedside",
+      "father",
+      "mother",
+      "nurses"
+    ],
+    "retell_guide_ko": "강연자는 의료 기술의 어떤 점이 복잡하다고 했나요? 간호사는 왜 우리와 특별한 관계를 맺나요?",
+    "impromptu_topic_en": "A coworker asks for a dish to cook or a movie to watch this weekend. Recommend your favorite and explain why.",
+    "impromptu_topic_ko": "동료가 이번 주말에 해 볼 요리나 볼 영화를 추천해 달래요. 내가 제일 좋아하는 것을 추천하고 이유를 말해 보세요.",
+    "writing_prompt_ko": "가장 좋아하는 음식(또는 영화·노래)과 그 이유를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your favorite food, movie, or song and why you like it."
+  }
+}

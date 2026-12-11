@@ -1,0 +1,314 @@
+[
+  {
+    "week_no": 1,
+    "phase_code": "P1",
+    "unit_title": "인사·자기소개",
+    "situation_ko": "영어 모임에서 처음 만난 사람과 인사하고, 이름·출신·사는 곳·하는 일을 서로 소개합니다.",
+    "can_do": [
+      "처음 만난 사람과 인사하고 이름을 말할 수 있다",
+      "출신지와 사는 곳을 묻고 답할 수 있다",
+      "내가 하는 일과 영어를 배우는 이유를 짧게 말할 수 있다"
+    ],
+    "ted_talk_code": "ted_cutts_30days",
+    "assessment": "none"
+  },
+  {
+    "week_no": 2,
+    "phase_code": "P1",
+    "unit_title": "가족·직업",
+    "situation_ko": "새 동료와 점심을 먹으며 가족 구성과 가족이 하는 일을 이야기합니다.",
+    "can_do": [
+      "가족 구성원을 소개할 수 있다",
+      "가족의 직업과 사는 곳을 말할 수 있다",
+      "상대의 가족에 대해 간단히 물어볼 수 있다"
+    ],
+    "ted_talk_code": "ted_cutts_30days",
+    "assessment": "none"
+  },
+  {
+    "week_no": 3,
+    "phase_code": "P1",
+    "unit_title": "하루 일과",
+    "situation_ko": "친구와 평일 하루를 어떻게 보내는지 시간 순서대로 이야기합니다.",
+    "can_do": [
+      "일어나는 시간부터 잠드는 시간까지 하루 일과를 말할 수 있다",
+      "출퇴근 방법과 걸리는 시간을 말할 수 있다",
+      "상대의 일과를 묻고 비교할 수 있다"
+    ],
+    "ted_talk_code": "ted_jones_nurses",
+    "assessment": "none"
+  },
+  {
+    "week_no": 4,
+    "phase_code": "P1",
+    "unit_title": "좋아하는 것·취미",
+    "situation_ko": "주말에 무엇을 하는지, 좋아하는 음식·음악·운동은 무엇인지 이야기합니다.",
+    "can_do": [
+      "좋아하는 것과 싫어하는 것을 이유와 함께 말할 수 있다",
+      "취미와 그 활동을 얼마나 자주 하는지 말할 수 있다",
+      "상대에게 함께 하자고 제안할 수 있다"
+    ],
+    "ted_talk_code": "ted_jones_nurses",
+    "assessment": "monthly"
+  },
+  {
+    "week_no": 5,
+    "phase_code": "P1",
+    "unit_title": "시간·날짜·약속 잡기",
+    "situation_ko": "친구와 만날 날짜와 시간, 장소를 정하고 일정이 안 맞으면 다시 조정합니다.",
+    "can_do": [
+      "날짜와 시간을 묻고 말할 수 있다",
+      "약속을 제안하고 수락하거나 거절할 수 있다",
+      "일정이 안 될 때 다른 시간을 제안할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 6,
+    "phase_code": "P1",
+    "unit_title": "날씨·계절",
+    "situation_ko": "오늘 날씨와 좋아하는 계절, 계절마다 하는 일을 이야기합니다.",
+    "can_do": [
+      "오늘과 내일 날씨를 말할 수 있다",
+      "좋아하는 계절과 그 이유를 말할 수 있다",
+      "날씨에 따라 계획을 바꾸자고 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 7,
+    "phase_code": "P1",
+    "unit_title": "집·동네 소개",
+    "situation_ko": "새로 이사 온 이웃에게 우리 집과 동네의 가게·편의 시설을 소개합니다.",
+    "can_do": [
+      "사는 집의 크기와 방을 설명할 수 있다",
+      "동네에 있는 장소와 위치를 말할 수 있다",
+      "동네의 좋은 점과 불편한 점을 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 8,
+    "phase_code": "P1",
+    "unit_title": "지난 주말·과거 경험",
+    "situation_ko": "월요일 아침 동료와 지난 주말에 한 일과 예전 경험을 이야기합니다.",
+    "can_do": [
+      "지난 주말에 한 일을 과거 시제로 말할 수 있다",
+      "과거 경험에 대한 느낌을 말할 수 있다",
+      "상대의 경험을 묻고 반응할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "monthly"
+  },
+  {
+    "week_no": 9,
+    "phase_code": "P2",
+    "unit_title": "카페·식당 주문",
+    "situation_ko": "카페와 식당에서 음료와 음식을 주문하고 사이즈·옵션을 말합니다.",
+    "can_do": [
+      "음료와 음식을 주문할 수 있다",
+      "사이즈·옵션·포장 여부를 말할 수 있다",
+      "주문이 잘못됐을 때 정중하게 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 10,
+    "phase_code": "P2",
+    "unit_title": "쇼핑·가격 묻기",
+    "situation_ko": "옷 가게에서 사이즈와 색을 묻고, 가격과 할인 여부를 확인한 뒤 계산합니다.",
+    "can_do": [
+      "찾는 물건과 사이즈·색을 말할 수 있다",
+      "가격과 할인을 묻고 답을 이해할 수 있다",
+      "계산 방법을 말하고 교환·환불 조건을 물을 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 11,
+    "phase_code": "P2",
+    "unit_title": "길 찾기·대중교통",
+    "situation_ko": "처음 가는 곳에서 길을 묻고, 지하철·버스 타는 방법을 확인합니다.",
+    "can_do": [
+      "목적지 가는 길을 물을 수 있다",
+      "왼쪽·오른쪽·직진 같은 길 안내를 이해할 수 있다",
+      "대중교통 노선과 걸리는 시간을 물을 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 12,
+    "phase_code": "P2",
+    "unit_title": "호텔·식당 예약",
+    "situation_ko": "전화나 카운터에서 호텔 객실과 식당 자리를 예약하고 체크인합니다.",
+    "can_do": [
+      "날짜·인원·시간을 말하며 예약할 수 있다",
+      "예약을 확인하고 변경을 요청할 수 있다",
+      "체크인할 때 필요한 정보를 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "monthly"
+  },
+  {
+    "week_no": 13,
+    "phase_code": "P2",
+    "unit_title": "병원·약국",
+    "situation_ko": "병원과 약국에서 아픈 곳과 증상을 설명하고 약 복용법을 확인합니다.",
+    "can_do": [
+      "아픈 곳과 증상을 설명할 수 있다",
+      "언제부터 아팠는지 말할 수 있다",
+      "약 먹는 방법을 묻고 이해할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 14,
+    "phase_code": "P2",
+    "unit_title": "전화로 문의하기",
+    "situation_ko": "가게나 기관에 전화해서 영업시간, 가능 여부, 가격을 문의합니다.",
+    "can_do": [
+      "전화로 용건을 말할 수 있다",
+      "영업시간·가격·가능 여부를 물을 수 있다",
+      "못 알아들었을 때 다시 말해 달라고 요청할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 15,
+    "phase_code": "P2",
+    "unit_title": "여행 계획 세우기",
+    "situation_ko": "친구와 함께 갈 여행지, 기간, 교통편, 숙소를 의논합니다.",
+    "can_do": [
+      "가고 싶은 여행지와 이유를 말할 수 있다",
+      "여행 기간·교통·숙소를 의논할 수 있다",
+      "상대 의견에 동의하거나 다른 안을 제안할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 16,
+    "phase_code": "P2",
+    "unit_title": "문제 해결(분실·환불·불만)",
+    "situation_ko": "물건을 잃어버리거나 산 물건에 문제가 있을 때 상황을 설명하고 해결을 요청합니다.",
+    "can_do": [
+      "잃어버린 물건과 상황을 설명할 수 있다",
+      "환불이나 교환을 요청할 수 있다",
+      "불만을 정중하게 말하고 해결책을 확인할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "monthly"
+  },
+  {
+    "week_no": 17,
+    "phase_code": "P3",
+    "unit_title": "직장·업무 소개",
+    "situation_ko": "새로 만난 사람에게 회사와 부서, 맡은 업무를 소개합니다.",
+    "can_do": [
+      "회사와 부서를 소개할 수 있다",
+      "맡은 업무와 하루 업무 흐름을 설명할 수 있다",
+      "일에서 좋은 점과 어려운 점을 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 18,
+    "phase_code": "P3",
+    "unit_title": "회의 참여·의견 말하기",
+    "situation_ko": "팀 회의에서 안건에 대해 의견을 말하고 동의·반대를 표현합니다.",
+    "can_do": [
+      "안건에 대해 내 의견을 말할 수 있다",
+      "동의하거나 정중하게 반대할 수 있다",
+      "이유와 예를 들어 의견을 뒷받침할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 19,
+    "phase_code": "P3",
+    "unit_title": "전화 받기·메시지 남기기",
+    "situation_ko": "업무 전화를 받아 용건을 확인하고, 담당자가 없을 때 메시지를 받거나 남깁니다.",
+    "can_do": [
+      "업무 전화를 받고 용건을 물을 수 있다",
+      "메시지를 받아 적고 다시 확인할 수 있다",
+      "내 메시지를 남기고 연락처를 전달할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 20,
+    "phase_code": "P3",
+    "unit_title": "일정 조율·이메일 말로 설명하기",
+    "situation_ko": "동료와 회의 일정을 조율하고, 받은 이메일 내용을 말로 설명합니다.",
+    "can_do": [
+      "가능한 날짜와 시간을 제안하고 조율할 수 있다",
+      "일정 변경을 요청하고 이유를 말할 수 있다",
+      "이메일 내용을 짧게 요약해서 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "monthly"
+  },
+  {
+    "week_no": 21,
+    "phase_code": "P3",
+    "unit_title": "간단한 발표·설명",
+    "situation_ko": "팀원들 앞에서 프로젝트나 제품을 순서대로 짧게 발표합니다.",
+    "can_do": [
+      "발표를 시작하고 순서를 안내할 수 있다",
+      "핵심 내용을 순서대로 설명할 수 있다",
+      "질문을 받고 간단히 답할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 22,
+    "phase_code": "P3",
+    "unit_title": "제안·협상 기초",
+    "situation_ko": "거래처나 동료에게 제안을 하고, 조건을 주고받으며 합의점을 찾습니다.",
+    "can_do": [
+      "제안을 하고 장점을 설명할 수 있다",
+      "조건을 묻고 다른 조건을 제시할 수 있다",
+      "합의 내용을 정리해서 확인할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 23,
+    "phase_code": "P3",
+    "unit_title": "스몰토크·네트워킹",
+    "situation_ko": "행사나 모임에서 처음 만난 사람과 가벼운 대화를 시작하고 이어 갑니다.",
+    "can_do": [
+      "처음 만난 사람에게 대화를 걸 수 있다",
+      "공통 관심사를 찾아 질문하며 대화를 이어 갈 수 있다",
+      "자연스럽게 대화를 마무리하고 연락처를 교환할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "none"
+  },
+  {
+    "week_no": 24,
+    "phase_code": "P3",
+    "unit_title": "종합: 인터뷰 대응",
+    "situation_ko": "면접관의 질문에 자기소개, 경험, 계획, 의견을 3–5분 동안 이어서 말합니다.",
+    "can_do": [
+      "자기소개와 경력을 조리 있게 말할 수 있다",
+      "경험과 계획, 의견을 예를 들어 말할 수 있다",
+      "질문을 못 알아들었을 때 다시 묻고 바꿔 말할 수 있다"
+    ],
+    "ted_talk_code": null,
+    "assessment": "final"
+  }
+]

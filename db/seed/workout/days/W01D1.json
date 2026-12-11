@@ -1,0 +1,69 @@
+{
+  "code": "W01D1",
+  "week_no": 1,
+  "day_no": 1,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0333",
+    "w0329",
+    "w0468",
+    "w0480",
+    "w0440",
+    "w0287",
+    "w0764",
+    "w0538",
+    "w0692",
+    "w0646",
+    "w0242",
+    "w0295",
+    "w0457",
+    "w0266",
+    "w0714"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W01P01",
+    "W01P02",
+    "W01P03"
+  ],
+  "ted": {
+    "talk_code": "ted_cutts_30days",
+    "listen_start_ms": 15260,
+    "listen_end_ms": 72236,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "hi, hello의 h는 목에서 입김을 '하' 하고 부드럽게 내보내요. Nice to meet you는 meet와 you를 이어서 [밋츄]처럼 말해요.",
+    "retell_keywords": [
+      "a few years ago",
+      "stuck",
+      "try something new",
+      "30 days",
+      "simple",
+      "new habit",
+      "a picture every day",
+      "confidence"
+    ],
+    "retell_guide_ko": "강연자는 왜 30일 도전을 시작했나요? 30일이 왜 알맞은 기간이라고 했나요?",
+    "impromptu_topic_en": "You meet a new coworker in the elevator. Say hello and introduce yourself.",
+    "impromptu_topic_ko": "엘리베이터에서 새로 온 동료를 만났어요. 인사하고 자기소개를 해 보세요.",
+    "writing_prompt_ko": "처음 만난 사람에게 인사하고 이름과 오늘 기분을 소개하는 글을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences to greet someone new and introduce yourself."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "week_no": 2,
+  "title": "점심시간에 가족 이야기하기",
+  "situation_ko": "회사 근처 식당에서 새 동료 제이크와 점심을 먹는 민수. 제이크가 가족에 대해 묻자 민수는 누나와 남동생, 조카들, 부모님 이야기를 합니다.",
+  "role_a_name": "Jake",
+  "role_a_desc_ko": "민수의 새 동료. 다른 사람 이야기에 관심이 많다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "누나와 남동생이 있는 직장인. 부모님은 대전에 사신다(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Minsu, do you have any brothers or sisters?",
+      "text_ko": "민수 씨, 형제자매 있어요?",
+      "buildup_chunks": [
+        "brothers or sisters?",
+        "any brothers or sisters?",
+        "do you have any brothers or sisters?",
+        "Minsu, do you have any brothers or sisters?"
+      ],
+      "distractors": [
+        "Minsu, how much is your family?",
+        "Minsu, what time is your brother?",
+        "Minsu, is your family a big city?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes, I have one older sister and a younger brother.",
+      "text_ko": "네, 누나 한 명이랑 남동생 한 명이 있어요.",
+      "buildup_chunks": [
+        "a younger brother.",
+        "one older sister and a younger brother.",
+        "I have one older sister and a younger brother.",
+        "Yes, I have one older sister and a younger brother."
+      ],
+      "distractors": [
+        "Yes, I have a car and a bike.",
+        "No, I don't like my job.",
+        "She's at work right now."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Oh, nice. What does your sister do?",
+      "text_ko": "아, 좋네요. 누나는 무슨 일 해요?",
+      "buildup_chunks": [
+        "your sister do?",
+        "What does your sister do?",
+        "Oh, nice. What does your sister do?"
+      ],
+      "distractors": [
+        "Oh, nice. Where is the restroom?",
+        "Oh, sorry. Are you okay?",
+        "Oh, nice. How much is it?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "She's a nurse. She works at a big hospital.",
+      "text_ko": "간호사예요. 큰 병원에서 일해요.",
+      "buildup_chunks": [
+        "a big hospital.",
+        "She works at a big hospital.",
+        "She's a nurse. She works at a big hospital."
+      ],
+      "distractors": [
+        "She's thirty years old.",
+        "She lives in Busan.",
+        "She likes coffee very much."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "That's a hard job. Is she married?",
+      "text_ko": "힘든 일이네요. 누나는 결혼했어요?",
+      "buildup_chunks": [
+        "Is she married?",
+        "a hard job. Is she married?",
+        "That's a hard job. Is she married?"
+      ],
+      "distractors": [
+        "That's too bad. Is she sick?",
+        "That's a big hospital. Is it open today?",
+        "Good night. See you later."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Yes, she has a husband and two kids.",
+      "text_ko": "네, 남편이랑 아이가 둘 있어요.",
+      "buildup_chunks": [
+        "and two kids.",
+        "a husband and two kids.",
+        "she has a husband and two kids.",
+        "Yes, she has a husband and two kids."
+      ],
+      "distractors": [
+        "Yes, she has a new car.",
+        "No, she works on Mondays.",
+        "Yes, she is a nurse."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "So you're an uncle! How old are they?",
+      "text_ko": "그럼 삼촌이네요! 애들은 몇 살이에요?",
+      "buildup_chunks": [
+        "How old are they?",
+        "an uncle! How old are they?",
+        "So you're an uncle! How old are they?"
+      ],
+      "distractors": [
+        "So you're a nurse! Where do you work?",
+        "That's too bad. Are they sick?",
+        "So you're married! When is the wedding?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "The girl is five, and the boy is three.",
+      "text_ko": "여자아이는 다섯 살이고, 남자아이는 세 살이에요.",
+      "buildup_chunks": [
+        "the boy is three.",
+        "and the boy is three.",
+        "The girl is five, and the boy is three."
+      ],
+      "distractors": [
+        "They live in Busan with their parents.",
+        "They are very cute and smart.",
+        "I'm thirty-two years old."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "How about your parents? Do they live in Seoul?",
+      "text_ko": "부모님은요? 서울에 사세요?",
+      "buildup_chunks": [
+        "in Seoul?",
+        "Do they live in Seoul?",
+        "How about your parents? Do they live in Seoul?"
+      ],
+      "distractors": [
+        "How about your car? Is it new?",
+        "That's too bad. Do they go to the hospital?",
+        "Really? I don't like kids."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "No, they live in Daejeon. My father teaches at a school there.",
+      "text_ko": "아니요, 대전에 사세요. 아버지는 거기 학교에서 가르치세요.",
+      "buildup_chunks": [
+        "at a school there.",
+        "My father teaches at a school there.",
+        "they live in Daejeon. My father teaches at a school there.",
+        "No, they live in Daejeon. My father teaches at a school there."
+      ],
+      "distractors": [
+        "Yes, I live in Seoul with my wife.",
+        "No, they don't like their jobs.",
+        "They are fifty and fifty-five."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "You must miss them. Do you see them often?",
+      "text_ko": "많이 보고 싶겠어요. 자주 만나요?",
+      "buildup_chunks": [
+        "them often?",
+        "Do you see them often?",
+        "You must miss them. Do you see them often?"
+      ],
+      "distractors": [
+        "You must be hungry. Let's eat.",
+        "That's too bad. Is the school closed?",
+        "You must be a teacher, too. What do you teach?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "I visit them every month. We have dinner together.",
+      "text_ko": "매달 찾아뵈어요. 같이 저녁을 먹어요.",
+      "buildup_chunks": [
+        "dinner together.",
+        "We have dinner together.",
+        "every month. We have dinner together.",
+        "I visit them every month. We have dinner together."
+      ],
+      "distractors": [
+        "I see. That's a good idea.",
+        "Yes, my father is a teacher.",
+        "I often eat lunch at my desk."
+      ]
+    }
+  ]
+}

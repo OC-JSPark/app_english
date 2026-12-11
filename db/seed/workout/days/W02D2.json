@@ -1,0 +1,69 @@
+{
+  "code": "W02D2",
+  "week_no": 2,
+  "day_no": 2,
+  "type": "study",
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0451",
+    "w0322",
+    "w0611",
+    "w0697",
+    "w0758",
+    "w0433",
+    "w0429",
+    "w0285",
+    "w0733",
+    "w0703",
+    "w0264",
+    "w0248",
+    "w0501",
+    "w0063",
+    "w0633"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W02P02",
+    "W02P03",
+    "W02P04"
+  ],
+  "ted": {
+    "talk_code": "ted_cutts_30days",
+    "listen_start_ms": 72839,
+    "listen_end_ms": 127958,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "he/she가 주어면 동사에 -s를 꼭 붙여요. works는 [웍스]처럼 무성음 s, lives는 [리브즈]처럼 유성음 z로 끝나요.",
+    "retell_keywords": [
+      "computer nerd",
+      "bikes to work",
+      "Africa",
+      "highest mountain",
+      "adventurous",
+      "badly enough",
+      "write a novel",
+      "every November"
+    ],
+    "retell_guide_ko": "강연자는 예전에 어떤 사람이었고, 30일 도전을 하며 어떤 사람이 됐나요?",
+    "impromptu_topic_en": "Tell a new coworker what your brother or sister does and where they work. (If you don't have one, talk about a cousin or friend.)",
+    "impromptu_topic_ko": "새 동료에게 형제자매가 무슨 일을 하고 어디서 일하는지 말해 보세요. (형제자매가 없으면 사촌이나 친구 이야기)",
+    "writing_prompt_ko": "가족 중 한 명의 직업과 일하는 곳, 그 일이 어떤지 3–5문장으로 소개해 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about one family member's job and workplace."
+  }
+}
