@@ -1,0 +1,21 @@
+# Python(uv) 워크스페이스 루트. 실제 코드는 backend/(API 서버)와 db/(마이그레이션·DB 테스트)에 있다.
+# 가상환경은 루트의 .venv 하나를 모두가 같이 쓴다.  →  uv sync --all-packages
+[project]
+name = "app-factory"
+version = "0.1.0"
+description = "앱 공장 Python 워크스페이스 루트"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff>=0.17.7"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend", "db"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

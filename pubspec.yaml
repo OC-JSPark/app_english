@@ -1,0 +1,109 @@
+name: app_factory
+description: 앱 공장 모노레포 루트 (Dart pub workspace + Melos)
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+# 공장에 속한 Dart/Flutter 패키지 목록. 새 앱/패키지를 만들면 glob으로 자동 포함된다.
+# (glob은 Dart 3.11+ 지원)
+workspace:
+  - apps/*
+  - packages/*
+
+dev_dependencies:
+  melos: ^8.10.2
+
+melos:
+  command:
+    bootstrap:
+      # 워크스페이스 전체 의존성은 루트 pubspec.lock 하나로 고정한다.
+      runPubGetInParallel: true
+
+  scripts:
+    # ── 준비 ─────────────────────────────────────────────
+    setup:
+      description: 처음 한 번. Dart/Flutter 의존성 + Python(uv) 의존성 설치
+      run: melos bootstrap && uv sync --all-packages
+
+    # ── 품질 검사 ────────────────────────────────────────
+    analyze:
+      description: 전체 정적 분석 (Dart/Flutter + Python)
+      steps:
+        - analyze:dart
+        - analyze:python
+
+    analyze:dart:
+      description: 모든 Dart/Flutter 패키지 정적 분석 (info도 실패로 처리)
+      exec:
+        command: dart analyze --fatal-infos .
+        concurrency: 4
+
+    analyze:python:
+      description: backend/, db/ Python 린트 (ruff)
+      run: uv run ruff check backend db
+
+    test:
+      description: 모든 Dart/Flutter 패키지 테스트 + 백엔드 테스트
+      steps:
+        - test:dart
+        - test:flutter
+        - api:test
+
+    test:dart:
+      description: 순수 Dart 패키지 테스트 (packages/core 등)
+      exec:
+        command: dart test
+      packageFilters:
+        flutter: false
+        dirExists: test
+
+    test:flutter:
+      description: Flutter 패키지/앱 테스트
+      exec:
+        command: flutter test
+        # flutter 도구는 동시에 여러 개 돌면 잠금 대기가 생기므로 하나씩 실행
+        concurrency: 1
+      packageFilters:
+        flutter: true
+        dirExists: test
+
+    # ── 앱 실행 ──────────────────────────────────────────
+    workout:run:
+      description: workout 앱 실행 (연결된 기기/에뮬레이터, apps/workout/.env 주입)
+      # PATH 앞에 Android SDK의 CMake를 둔다 (다른 도구의 가짜 cmake가 잡혀 빌드가 깨지는 것 방지)
+      run: cd apps/workout && PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH" flutter run --dart-define-from-file=.env
+
+    emulator:
+      description: 안드로이드 에뮬레이터(factory_pixel) 실행 (소프트웨어 그래픽 — 이 PC의 GPU에서 꺼지는 문제 회피)
+      run: setsid nohup $HOME/Android/Sdk/emulator/emulator -avd factory_pixel -gpu swiftshader_indirect -no-snapshot-save -no-audio >/dev/null 2>&1 < /dev/null &
+
+    # ── DB ───────────────────────────────────────────────
+    db:up:
+      description: 로컬 PostgreSQL 16 컨테이너 시작 (db/.env 사용)
+      run: docker compose --env-file db/.env -f db/docker-compose.yml up -d --wait
+
+    db:down:
+      description: 로컬 PostgreSQL 컨테이너 중지 (데이터는 유지)
+      run: docker compose --env-file db/.env -f db/docker-compose.yml down
+
+    db:migrate:
+      description: DB 마이그레이션을 최신으로 적용 (alembic upgrade head)
+      run: cd db && uv run --package factory-db alembic upgrade head
+
+    db:new:
+      description: '새 마이그레이션 파일 만들기. 예) melos run db:new -- "add workout tables"'
+      run: cd db && uv run --package factory-db python new_migration.py
+
+    db:test:
+      description: DB 보안 테스트 (RLS, 권한, 새 표 자동 잠금)
+      run: cd db && uv run --package factory-db pytest
+
+    # ── API 서버 ─────────────────────────────────────────
+    api:dev:
+      description: FastAPI 개발 서버 실행 (0.0.0.0:8080, 자동 재시작)
+      run: cd backend && uv run --package factory-api fastapi dev app/main.py --host 0.0.0.0 --port 8080
+
+    api:test:
+      description: FastAPI 테스트
+      run: cd backend && uv run --package factory-api pytest

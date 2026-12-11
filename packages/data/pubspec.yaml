@@ -1,0 +1,22 @@
+name: factory_data
+description: 공장 공통 로그인·데이터 (Auth API 연결, Data API 호출, 공통 모델, Riverpod provider)
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  factory_core:
+    path: ../core
+  dio: ^5.11.1
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

@@ -1,0 +1,14 @@
+name: factory_core
+description: 공장 공통 유틸 (환경변수, 에러 처리, 날짜·포맷). Flutter에 의존하지 않는다.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  intl: ^0.20.3
+
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.26.0
