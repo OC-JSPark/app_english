@@ -102,31 +102,31 @@ days/W01D1.json {code, week_no, day_no, type:"study|weekly_check|monthly_assessm
 | PATCH | `/v1/me/profile` | `{display_name}` → `ProfileOut` (DB 함수 경유로 변경) |
 | DELETE | `/v1/me` | 204. 계정과 데이터 영구 삭제. 앱은 토큰을 지우고 웰컴 화면으로 |
 
-**workout 전용 API**
+**workout 전용 API** (`/v1/workout`. 실제 구현 기준 — 요청·응답 예시 전체는 `docs/workout-api.md`)
 
 | 메서드 | 경로 | 응답·설명 |
 |---|---|---|
-| GET/PUT | `/settings` | `{nickname, subtitle_pref, tts_rate, drill_auto, gap_factor, onboarded}` |
-| GET | `/home` | `{current_day:{code,week_no,day_no,type,unit_title,phase_code}, week_checks:[{date,done}], streak:{current,longest}, today:{steps_done,steps_total:14,next_step}, review_due_count, ted:{title,speaker,youtube_id}\|null, today_words:[{id,text,meaning_ko}], last_test:{day_code,score,passed}\|null}` |
-| GET | `/curriculum` | `{phases:[{code,title,target_level,can_do,weeks:[{week_no,unit_title,ted_title,status:"locked\|in_progress\|done",progress_pct,assessment}]}]}` |
-| GET | `/weeks/{week_no}` | `{week_no,unit_title,situation_ko,can_do,days:[{code,day_no,type,status,is_ready,steps_done,test_score}]}` |
-| GET | `/days/{code}` | 하루 콘텐츠 + 진행: `{day, lexemes:[{id,text,ipa,pos,meaning_ko,example:{en,ko}}], dialogue:{...,lines:[{id,seq,speaker,text_en,text_ko,buildup_chunks,is_new,unlocked}]}, patterns:[{id,...,cues:[..]}], ted:{talk,listen_start_ms,listen_end_ms,segments:[{id,seq,start_ms,end_ms,hint_ko}]}, prompts, steps:[{step,state,completed_at,locked}]}`. 잠긴 Day는 403 `DAY_LOCKED` |
-| POST | `/days/{code}/start` | 멱등 |
-| PUT | `/days/{code}/steps/{step}` | `{state, active_sec_delta, client_local_date}` → `{step,completed,completed_at,state}`. 순서 위반은 409 `STEP_LOCKED` |
-| POST | `/days/{code}/speaking-logs` | `{id(uuid), step, ref_type, ref_id, meta, duration_ms, self_rating, self_scores, text_en}`. 멱등 |
-| PUT | `/days/{code}/recall` | `{items:[{step,ref_id,set_no,result:"correct\|close\|wrong"}]}` |
+| GET/PUT | `/settings` | `{nickname, subtitle_pref:"auto\|ko\|en\|off", tts_rate, drill_auto, gap_factor, timezone, onboarded, onboarded_at}`. PUT은 **보낸 필드만** 바뀐다(`onboarded:true`로 온보딩 완료) |
+| GET | `/home` | `{nickname, onboarded, current_day:{code,week_no,day_no,type,is_ready,unit_title,phase_code}\|null, week_checks:[{date,done}×7(월–일)], streak:{current,longest}, today:{day_code,steps_done,steps_total:14,next_step,stages:[{stage,done,total}]}\|null, review_due_count, ted:{title,speaker,youtube_id}\|null, today_words:[{id,text,meaning_ko}], last_test:{day_code,score,passed}\|null, dialogue:{week_no,learned_lines,total_lines}\|null}` |
+| GET | `/curriculum` | `{current_week_no, phases:[{code,title,description,target_level,can_do,week_from,week_to,weeks:[{week_no,unit_title,ted_title,status:"locked\|in_progress\|done",progress_pct,assessment,is_ready}]}]}` |
+| GET | `/weeks/{week_no}` | `{week_no,phase_code,unit_title,situation_ko,can_do,assessment,status,progress_pct,ted, days:[{code,day_no,type,status:"done\|current\|locked\|rest",is_ready,steps_done,test_score,completed_at}], dialogue:{title,situation_ko,total_lines,revealed_lines:[..]}\|null, weekly_check:{..}\|null}` |
+| GET | `/days/{code}[?preview=true]` | `{day:{id,code,week_no,day_no,type,is_ready,status,unit_title,situation_ko,phase_code,subtitle_default,completion_mode,roleplay_text_mode,started_at,completed_at,preview}, lexemes:[{id,code,kind,text,ipa,pos,meaning_ko,is_new,example:{en,ko},self_mark,box}], patterns:[{id,code,template_en,…,source_line,cues:[..]}], dialogue:{id,title,…,total_lines,lines:[{id,seq,speaker,text_en,text_ko,buildup_chunks,is_new}]}, ted:{talk,listen_start_ms,listen_end_ms,segments:[{id,seq,start_ms,end_ms,hint_ko}]}, prompts, steps:[{step,no,stage,state,active_sec,completed_at,locked}], journal, recall:[..], speaking_logs:[..]}`. `dialogue.lines`는 **오늘까지 공개된 줄만**(`unlocked` 필드 없음). 미래 Day 403 `DAY_LOCKED`, 준비 중 403 `NOT_READY` |
+| POST | `/days/{code}/start` | 멱등 → `{day_code,started_at,completed_at}` |
+| PUT | `/days/{code}/steps/{step}` | `{state, active_sec_delta, client_local_date?}` → `{step,completed,completed_at,state,active_sec,unmet:[..]}`. 순서 위반 409 `STEP_LOCKED` |
+| POST | `/days/{code}/speaking-logs` | `{id(uuid), step, ref_type, ref_id, meta, duration_ms, self_rating, self_scores, text_en, recorded_at}` → 201 `{id, created}`. 멱등(같은 id면 판정만 갱신). 주간 점검 Day는 `step: null` |
+| PUT | `/days/{code}/recall` | `{items:[{step,ref_id,set_no,result:"correct\|close\|wrong"}]}` → `{saved}` |
 | PUT | `/days/{code}/journal` | `{body_en,unknown_notes,ted_notes}` → `{sentence_count,used_lexeme_ids}` |
-| POST | `/days/{code}/final-test` | `{quiz_id, items:[{id,item_type,qtype,prompt,audio_text\|null,choices:[4]}]}` |
-| POST | `/quizzes` | `{kind:"srs\|weekly", week_no?}` → 위와 같은 모양 |
-| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{is_correct, correct_index}` |
-| POST | `/quizzes/{id}/finish` | `{total,correct,score,passed}` |
-| POST | `/days/{code}/complete` | 14스텝 미완료면 409 `STEP_INCOMPLETE` |
-| PUT | `/weeks/{week_no}/weekly-check` | `{recitation_rating, roleplay_ratings, quiz_id, can_do_results, next_goal}` |
-| GET | `/lexemes?kind&level&status&q&page` | 목록 |
-| GET | `/lexemes/{id}` | 상세 |
-| PATCH | `/lexemes/{id}/mark` | `{mark:"known\|unknown"}` |
-| GET | `/stats` | `{streak_current, streak_longest, total_active_sec, total_speaking_sec, mastered_words, learned_words, overlearn_total, test_avg, test_pass_rate, completed_dates:[..], recent_tests:[{day_code,score}]}` |
-| GET | `/history?page` | 지난 기록: `{items:[{day_code,week_no,day_no,unit_title,completed_local_date,active_sec,test_score,journal_first_line}], next_page}` |
+| POST | `/days/{code}/final-test` | 201 `{quiz_id, kind:"daily_final", total, items:[{id,seq,item_type,qtype,ref_id,prompt,prompt_ko,audio_text,choices:[4]}]}` (정답 위치 없음) |
+| POST | `/quizzes` | `{kind:"srs\|weekly", week_no?}` → 201, 위와 같은 모양. 복습할 단어 없으면 409 `NOTHING_TO_REVIEW` |
+| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{item_id,is_correct,correct_index,box_before,box_after}` (멱등) |
+| POST | `/quizzes/{id}/finish` | `{quiz_id,total,correct,score,passed}` (멱등) |
+| POST | `/days/{code}/complete` | `{client_local_date}` → `{day_code,completed_at,completed_local_date,newly_completed,next_day_code,streak}`. 14스텝 미완료면 409 `STEP_INCOMPLETE` |
+| PUT | `/weeks/{week_no}/weekly-check` | `{recitation_rating, roleplay_ratings:{A,B}, quiz_id, can_do_results, next_goal, client_local_date}` → `{week_no,day_code,completed_at,newly_completed,streak}`. 조건 미충족 409 `CHECK_INCOMPLETE` |
+| GET | `/lexemes?kind&level&status&q&page&page_size` | status = `new\|learned\|unknown\|mastered\|due` → `{items:[{id,code,kind,text,meaning_ko,pos,level,box,self_mark,next_review_on,status}], total, page, next_page}` |
+| GET | `/lexemes/{id}` | `{…, examples:[{en,ko,is_primary}], state:{box,self_mark,first_learned_on,last_reviewed_on,next_review_on,fully_mastered,correct_count,wrong_count}\|null, dialogue_lines:[..]}` |
+| PATCH | `/lexemes/{id}/mark` | `{mark:"known\|unknown"}` → `{lexeme_id,self_mark}` |
+| GET | `/stats` | `{streak_current, streak_longest, total_active_sec, total_speaking_sec, mastered_words, learned_words, overlearn_total, dialogues_memorized, completed_days, test_avg, test_pass_rate, completed_dates:[..], recent_tests:[{day_code,score}]}` |
+| GET | `/history?page` | `{items:[{day_code,week_no,day_no,type,unit_title,completed_at,completed_local_date,active_sec,test_score,journal_first_line}], page, next_page}` (페이지당 20) |
 
 **step 값**: `word_sound, example_speak, dialogue_mimmem, pattern_drill, ted_shadow, dialogue_roleplay, retell, five_sentences, impromptu, writing, word_sets, pattern_overlearn, ted_recall, final_test`
 

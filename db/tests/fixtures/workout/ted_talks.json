@@ -1,0 +1,96 @@
+[
+ {
+  "code": "fx_talk",
+  "title": "Fixture Talk",
+  "speaker": "Tester",
+  "youtube_id": null,
+  "duration_sec": 120,
+  "level": 1,
+  "segments": [
+   {
+    "seq": 1,
+    "start_ms": 0,
+    "end_ms": 4900,
+    "hint_ko": "힌트 문장 1",
+    "is_benchmark": true
+   },
+   {
+    "seq": 2,
+    "start_ms": 5000,
+    "end_ms": 9900,
+    "hint_ko": "힌트 문장 2",
+    "is_benchmark": false
+   },
+   {
+    "seq": 3,
+    "start_ms": 10000,
+    "end_ms": 14900,
+    "hint_ko": "힌트 문장 3",
+    "is_benchmark": false
+   },
+   {
+    "seq": 4,
+    "start_ms": 15000,
+    "end_ms": 19900,
+    "hint_ko": "힌트 문장 4",
+    "is_benchmark": false
+   },
+   {
+    "seq": 5,
+    "start_ms": 20000,
+    "end_ms": 24900,
+    "hint_ko": "힌트 문장 5",
+    "is_benchmark": false
+   },
+   {
+    "seq": 6,
+    "start_ms": 25000,
+    "end_ms": 29900,
+    "hint_ko": "힌트 문장 6",
+    "is_benchmark": false
+   },
+   {
+    "seq": 7,
+    "start_ms": 30000,
+    "end_ms": 34900,
+    "hint_ko": "힌트 문장 7",
+    "is_benchmark": false
+   },
+   {
+    "seq": 8,
+    "start_ms": 35000,
+    "end_ms": 39900,
+    "hint_ko": "힌트 문장 8",
+    "is_benchmark": false
+   },
+   {
+    "seq": 9,
+    "start_ms": 40000,
+    "end_ms": 44900,
+    "hint_ko": "힌트 문장 9",
+    "is_benchmark": false
+   },
+   {
+    "seq": 10,
+    "start_ms": 45000,
+    "end_ms": 49900,
+    "hint_ko": "힌트 문장 10",
+    "is_benchmark": false
+   },
+   {
+    "seq": 11,
+    "start_ms": 50000,
+    "end_ms": 54900,
+    "hint_ko": "힌트 문장 11",
+    "is_benchmark": false
+   },
+   {
+    "seq": 12,
+    "start_ms": 55000,
+    "end_ms": 59900,
+    "hint_ko": "힌트 문장 12",
+    "is_benchmark": false
+   }
+  ]
+ }
+]

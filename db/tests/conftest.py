@@ -46,3 +46,12 @@ def two_users(admin: psycopg.Connection) -> tuple[uuid.UUID, uuid.UUID]:
         ).fetchone()
         ids.append(row[0])
     return ids[0], ids[1]
+
+
+@pytest.fixture
+def wdb():
+    """workout 테스트용: 픽스처 콘텐츠 + 사용자 2명, API 계정 권한으로 실행, 끝나면 rollback.
+    (tests/workout_support.py 참고)"""
+    from tests.workout_support import open_workout_db
+
+    yield from open_workout_db()

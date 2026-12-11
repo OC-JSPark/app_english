@@ -1,0 +1,131 @@
+{
+ "week_no": 1,
+ "title": "픽스처 대화",
+ "situation_ko": "모임",
+ "role_a_name": "Tom",
+ "role_a_desc_ko": "학생",
+ "role_b_name": "Mina",
+ "role_b_desc_ko": "선생님",
+ "lines": [
+  {
+   "seq": 1,
+   "speaker": "A",
+   "text_en": "Hi, my name is Tom. Nice to meet you.",
+   "text_ko": "한국어 1",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 1-1.",
+    "Wrong answer 1-2.",
+    "Wrong answer 1-3."
+   ]
+  },
+  {
+   "seq": 2,
+   "speaker": "B",
+   "text_en": "Nice to meet you too. I'm Mina.",
+   "text_ko": "한국어 2",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 2-1.",
+    "Wrong answer 2-2.",
+    "Wrong answer 2-3."
+   ]
+  },
+  {
+   "seq": 3,
+   "speaker": "A",
+   "text_en": "Where are you from, Mina?",
+   "text_ko": "한국어 3",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 3-1.",
+    "Wrong answer 3-2.",
+    "Wrong answer 3-3."
+   ]
+  },
+  {
+   "seq": 4,
+   "speaker": "B",
+   "text_en": "I'm from Busan, but I live in Seoul.",
+   "text_ko": "한국어 4",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 4-1.",
+    "Wrong answer 4-2.",
+    "Wrong answer 4-3."
+   ]
+  },
+  {
+   "seq": 5,
+   "speaker": "A",
+   "text_en": "What do you do?",
+   "text_ko": "한국어 5",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 5-1.",
+    "Wrong answer 5-2.",
+    "Wrong answer 5-3."
+   ]
+  },
+  {
+   "seq": 6,
+   "speaker": "B",
+   "text_en": "I'm a teacher. I work at a school.",
+   "text_ko": "한국어 6",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 6-1.",
+    "Wrong answer 6-2.",
+    "Wrong answer 6-3."
+   ]
+  },
+  {
+   "seq": 7,
+   "speaker": "A",
+   "text_en": "Really? I'm a student.",
+   "text_ko": "한국어 7",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 7-1.",
+    "Wrong answer 7-2.",
+    "Wrong answer 7-3."
+   ]
+  },
+  {
+   "seq": 8,
+   "speaker": "B",
+   "text_en": "What do you study?",
+   "text_ko": "한국어 8",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 8-1.",
+    "Wrong answer 8-2.",
+    "Wrong answer 8-3."
+   ]
+  },
+  {
+   "seq": 9,
+   "speaker": "A",
+   "text_en": "I study English. Do you like coffee?",
+   "text_ko": "한국어 9",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 9-1.",
+    "Wrong answer 9-2.",
+    "Wrong answer 9-3."
+   ]
+  },
+  {
+   "seq": 10,
+   "speaker": "B",
+   "text_en": "Yes, I like coffee. Let's be friends.",
+   "text_ko": "한국어 10",
+   "buildup_chunks": null,
+   "distractors": [
+    "Wrong answer 10-1.",
+    "Wrong answer 10-2.",
+    "Wrong answer 10-3."
+   ]
+  }
+ ]
+}

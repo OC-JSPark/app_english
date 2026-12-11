@@ -1,0 +1,140 @@
+[
+ {
+  "code": "FXP01",
+  "template_en": "I'm a {x}.",
+  "meaning_ko": "뜻",
+  "source_week": 1,
+  "source_line_seq": 6,
+  "structure_note_ko": "노트",
+  "model_en": "I'm a teacher.",
+  "model_ko": "모델",
+  "question_en": "Are you a teacher?",
+  "question_ko": "질문",
+  "negative_en": "I'm not a teacher.",
+  "negative_ko": "부정",
+  "cues": [
+   {
+    "cue_en": "teacher",
+    "answer_en": "I'm a teacher.",
+    "answer_ko": "답",
+    "lexeme_code": "fx008"
+   },
+   {
+    "cue_en": "student",
+    "answer_en": "I'm a student.",
+    "answer_ko": "답",
+    "lexeme_code": "fx009"
+   },
+   {
+    "cue_en": "friend",
+    "answer_en": "I'm a friend.",
+    "answer_ko": "답",
+    "lexeme_code": "fx013"
+   },
+   {
+    "cue_en": "doctor",
+    "answer_en": "I'm a doctor.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "cook",
+    "answer_en": "I'm a cook.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   }
+  ]
+ },
+ {
+  "code": "FXP02",
+  "template_en": "I live in {x}.",
+  "meaning_ko": "뜻",
+  "source_week": 1,
+  "source_line_seq": 4,
+  "structure_note_ko": "노트",
+  "model_en": "I live in Seoul.",
+  "model_ko": "모델",
+  "question_en": "Do you live in Seoul?",
+  "question_ko": "질문",
+  "negative_en": "I don't live in Seoul.",
+  "negative_ko": "부정",
+  "cues": [
+   {
+    "cue_en": "Seoul",
+    "answer_en": "I live in Seoul.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "Busan",
+    "answer_en": "I live in Busan.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "a city",
+    "answer_en": "I live in a city.",
+    "answer_ko": "답",
+    "lexeme_code": "fx006"
+   },
+   {
+    "cue_en": "Tokyo",
+    "answer_en": "I live in Tokyo.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "Paris",
+    "answer_en": "I live in Paris.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   }
+  ]
+ },
+ {
+  "code": "FXP03",
+  "template_en": "I like {x}.",
+  "meaning_ko": "뜻",
+  "source_week": 1,
+  "source_line_seq": 10,
+  "structure_note_ko": "노트",
+  "model_en": "I like coffee.",
+  "model_ko": "모델",
+  "question_en": "Do you like coffee?",
+  "question_ko": "질문",
+  "negative_en": "I don't like coffee.",
+  "negative_ko": "부정",
+  "cues": [
+   {
+    "cue_en": "coffee",
+    "answer_en": "I like coffee.",
+    "answer_ko": "답",
+    "lexeme_code": "fx012"
+   },
+   {
+    "cue_en": "books",
+    "answer_en": "I like books.",
+    "answer_ko": "답",
+    "lexeme_code": "fx015"
+   },
+   {
+    "cue_en": "tea",
+    "answer_en": "I like tea.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "music",
+    "answer_en": "I like music.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   },
+   {
+    "cue_en": "dogs",
+    "answer_en": "I like dogs.",
+    "answer_ko": "답",
+    "lexeme_code": null
+   }
+  ]
+ }
+]

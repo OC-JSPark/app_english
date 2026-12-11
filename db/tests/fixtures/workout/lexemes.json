@@ -1,0 +1,272 @@
+[
+ {
+  "code": "fx001",
+  "kind": "word",
+  "text": "name",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "이름",
+  "level": 1,
+  "freq_rank": 1,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word name today.",
+    "sentence_ko": "오늘 이름라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx002",
+  "kind": "word",
+  "text": "nice",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "좋은",
+  "level": 1,
+  "freq_rank": 2,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word nice today.",
+    "sentence_ko": "오늘 좋은라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx003",
+  "kind": "word",
+  "text": "meet",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "만나다",
+  "level": 1,
+  "freq_rank": 3,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word meet today.",
+    "sentence_ko": "오늘 만나다라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx004",
+  "kind": "word",
+  "text": "from",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "~에서",
+  "level": 1,
+  "freq_rank": 4,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word from today.",
+    "sentence_ko": "오늘 ~에서라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx005",
+  "kind": "word",
+  "text": "live",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "살다",
+  "level": 1,
+  "freq_rank": 5,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word live today.",
+    "sentence_ko": "오늘 살다라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx006",
+  "kind": "word",
+  "text": "city",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "도시",
+  "level": 1,
+  "freq_rank": 6,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word city today.",
+    "sentence_ko": "오늘 도시라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx007",
+  "kind": "word",
+  "text": "work",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "일하다",
+  "level": 1,
+  "freq_rank": 7,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word work today.",
+    "sentence_ko": "오늘 일하다라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx008",
+  "kind": "word",
+  "text": "teacher",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "선생님",
+  "level": 1,
+  "freq_rank": 8,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word teacher today.",
+    "sentence_ko": "오늘 선생님라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx009",
+  "kind": "word",
+  "text": "student",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "학생",
+  "level": 1,
+  "freq_rank": 9,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word student today.",
+    "sentence_ko": "오늘 학생라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx010",
+  "kind": "word",
+  "text": "study",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "공부하다",
+  "level": 1,
+  "freq_rank": 10,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word study today.",
+    "sentence_ko": "오늘 공부하다라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx011",
+  "kind": "word",
+  "text": "like",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "좋아하다",
+  "level": 1,
+  "freq_rank": 11,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word like today.",
+    "sentence_ko": "오늘 좋아하다라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx012",
+  "kind": "word",
+  "text": "coffee",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "커피",
+  "level": 1,
+  "freq_rank": 12,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word coffee today.",
+    "sentence_ko": "오늘 커피라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx013",
+  "kind": "word",
+  "text": "friend",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "친구",
+  "level": 1,
+  "freq_rank": 13,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word friend today.",
+    "sentence_ko": "오늘 친구라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx014",
+  "kind": "word",
+  "text": "happy",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "행복한",
+  "level": 1,
+  "freq_rank": 14,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word happy today.",
+    "sentence_ko": "오늘 행복한라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ },
+ {
+  "code": "fx015",
+  "kind": "word",
+  "text": "book",
+  "ipa": null,
+  "pos": null,
+  "meaning_ko": "책",
+  "level": 1,
+  "freq_rank": 15,
+  "topic": null,
+  "examples": [
+   {
+    "sentence_en": "I said the word book today.",
+    "sentence_ko": "오늘 책라는 말을 했다.",
+    "is_primary": true
+   }
+  ]
+ }
+]

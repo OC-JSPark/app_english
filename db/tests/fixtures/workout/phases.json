@@ -1,0 +1,17 @@
+[
+ {
+  "code": "P1",
+  "title": "테스트 페이즈",
+  "description": "픽스처",
+  "week_from": 1,
+  "week_to": 8,
+  "target_level": "A1→A2",
+  "can_do": [
+   "a",
+   "b",
+   "c"
+  ],
+  "rubric_threshold": 2.0,
+  "subtitle_default": "ko"
+ }
+]

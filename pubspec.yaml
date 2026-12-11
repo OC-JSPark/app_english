@@ -95,6 +95,10 @@ melos:
       description: '새 마이그레이션 파일 만들기. 예) melos run db:new -- "add workout tables"'
       run: cd db && uv run --package factory-db python new_migration.py
 
+    db:seed:
+      description: workout 시드(db/seed/workout) 검증 후 적재 (code 기준 upsert, 여러 번 실행해도 같음)
+      run: cd db && uv run --package factory-db python seed_loader.py
+
     db:test:
       description: DB 보안 테스트 (RLS, 권한, 새 표 자동 잠금)
       run: cd db && uv run --package factory-db pytest

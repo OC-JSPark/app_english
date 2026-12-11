@@ -1,0 +1,54 @@
+{
+ "code": "W01D1",
+ "week_no": 1,
+ "day_no": 1,
+ "type": "study",
+ "is_ready": true,
+ "lexeme_codes": [
+  "fx001",
+  "fx002",
+  "fx003"
+ ],
+ "new_line_seqs": [
+  1,
+  2,
+  3
+ ],
+ "pattern_codes": [
+  "FXP01",
+  "FXP02",
+  "FXP03"
+ ],
+ "ted": {
+  "talk_code": "fx_talk",
+  "listen_start_ms": 0,
+  "listen_end_ms": 50000,
+  "segment_seqs": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "prompts": {
+  "pronunciation_tip_ko": "발음",
+  "retell_keywords": [
+   "one",
+   "two",
+   "three",
+   "four",
+   "five"
+  ],
+  "retell_guide_ko": "가이드",
+  "impromptu_topic_en": "Topic",
+  "impromptu_topic_ko": "주제",
+  "writing_prompt_ko": "써 보세요",
+  "writing_prompt_en": null
+ }
+}

@@ -5,7 +5,7 @@
 2. 새로 만든 표는 자동으로 잠긴다 (RLS ON + API 계정 권한 없음).
 3. PUBLIC(모든 계정)에게 열린 표가 없다.
 4. 로그인 없는 요청(app.user_id 없음)은 아무 데이터도 볼 수 없다.
-5. 로그인한 사용자는 자기 데이터만 보고 고칠 수 있다.
+5. 로그인한 사용자는 자기 데이터만 보고, 고칠 때는 DB 함수로만 고친다.
 6. API 계정은 비밀번호 해시·토큰 표를 직접 볼 수 없고, 표를 만들 수 없다.
 """
 
@@ -17,7 +17,7 @@ from psycopg import errors
 
 from tests.conftest import act_as
 
-APP_SCHEMAS = ("auth", "core", "app_security")
+APP_SCHEMAS = ("auth", "core", "app_security", "workout", "workout_admin")
 # alembic이 마이그레이션 기록용으로 쓰는 표 (관리자 전용, public 스키마는 PUBLIC 권한 제거됨)
 IGNORED_TABLES = {("public", "alembic_version")}
 
@@ -87,15 +87,15 @@ def test_user_sees_and_updates_only_own_rows(api, two_users):
     rows = api.execute("SELECT user_id FROM core.profiles").fetchall()
     assert [r[0] for r in rows] == [alice]
 
-    updated = api.execute(
-        "UPDATE core.profiles SET display_name = 'hacked' WHERE user_id = %s", (bob,)
-    ).rowcount
-    assert updated == 0, "다른 사람의 프로필을 고칠 수 있으면 안 됩니다."
-
-    mine = api.execute(
-        "UPDATE core.profiles SET display_name = 'Alice' WHERE user_id = %s", (alice,)
-    ).rowcount
-    assert mine == 1
+    # 직접 UPDATE 권한은 없다(0002). 프로필 변경은 core.update_my_profile 함수로만.
+    with pytest.raises(errors.InsufficientPrivilege):
+        api.execute("UPDATE core.profiles SET display_name = 'hacked' WHERE user_id = %s", (bob,))
+    api.rollback()
+    act_as(api, alice)
+    row = api.execute("SELECT * FROM core.update_my_profile('Alice')").fetchone()
+    assert row == (alice, "Alice")
+    act_as(api, bob)
+    assert api.execute("SELECT display_name FROM core.profiles").fetchone()[0] != "Alice"
 
 
 def test_api_cannot_read_secrets(api, two_users):

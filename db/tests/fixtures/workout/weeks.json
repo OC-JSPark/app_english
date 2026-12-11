@@ -1,0 +1,26 @@
+[
+ {
+  "week_no": 1,
+  "phase_code": "P1",
+  "unit_title": "픽스처 인사",
+  "situation_ko": "처음 만남",
+  "can_do": [
+   "인사할 수 있다",
+   "소개할 수 있다"
+  ],
+  "ted_talk_code": "fx_talk",
+  "assessment": "none"
+ },
+ {
+  "week_no": 2,
+  "phase_code": "P1",
+  "unit_title": "픽스처 가족",
+  "situation_ko": "가족",
+  "can_do": [
+   "x",
+   "y"
+  ],
+  "ted_talk_code": null,
+  "assessment": "none"
+ }
+]

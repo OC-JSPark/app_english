@@ -1,9 +1,32 @@
 """공통 에러 형식: {"error": {"code": "...", "message": "..."}} (앱의 packages/data가 이 형식을 읽는다)"""
 
+import logging
+
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException as StarletteHTTPException
+
+log = logging.getLogger(__name__)
+
+# DB 함수가 core.raise_error(코드, 안내)로 던지는 에러(SQLSTATE P0001, MESSAGE = 코드) → HTTP 상태
+DB_ERROR_STATUS: dict[str, int] = {
+    "UNAUTHENTICATED": 401,
+    "DAY_LOCKED": 403,
+    "NOT_READY": 403,
+    "NOT_FOUND": 404,
+    "STEP_LOCKED": 409,
+    "STEP_INCOMPLETE": 409,
+    "NOT_STUDY_DAY": 409,
+    "NOT_WEEKLY_CHECK": 409,
+    "CHECK_INCOMPLETE": 409,
+    "QUIZ_FINISHED": 409,
+    "NOTHING_TO_REVIEW": 409,
+    "ID_CONFLICT": 409,
+    "INVALID_INPUT": 422,
+    "INVALID_LOCAL_DATE": 422,
+}
 
 
 class ApiError(Exception):
@@ -33,6 +56,17 @@ def install_error_handlers(app: FastAPI) -> None:
         field = ".".join(str(p) for p in first.get("loc", [])[1:])
         message = f"입력값을 확인해 주세요: {field}" if field else "입력값을 확인해 주세요."
         return JSONResponse(_body("VALIDATION_ERROR", message), 422)
+
+    @app.exception_handler(DBAPIError)
+    async def _db_error(_: Request, exc: DBAPIError) -> JSONResponse:
+        orig = exc.orig
+        cause = getattr(orig, "__cause__", None)
+        code = getattr(cause, "message", None)
+        if getattr(orig, "sqlstate", None) == "P0001" and code in DB_ERROR_STATUS:
+            message = getattr(orig, "detail", None) or getattr(cause, "detail", None) or code
+            return JSONResponse(_body(code, message), DB_ERROR_STATUS[code])
+        log.exception("DB 오류", exc_info=exc)
+        return JSONResponse(_body("INTERNAL_ERROR", "서버 오류가 발생했습니다."), 500)
 
     @app.exception_handler(StarletteHTTPException)
     async def _http(_: Request, exc: StarletteHTTPException) -> JSONResponse:
