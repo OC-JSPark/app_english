@@ -23,7 +23,7 @@
 | 409 | `STEP_LOCKED` | 앞 스텝을 끝내지 않고 뒤 스텝을 저장·녹음·출제하려 함 |
 | 409 | `STEP_INCOMPLETE` | 14스텝을 다 끝내지 않고 `/complete` |
 | 409 | `NOT_STUDY_DAY` | 학습일이 아닌 Day에 스텝 저장·완료 요청 |
-| 409 | `NOT_WEEKLY_CHECK` | 주간 점검 Day가 아닌데 주간 점검 저장(★ 월간 평가 주차 포함) |
+| 409 | `NOT_WEEKLY_CHECK` | 그 주 Day 6이 주간 점검·평가일이 아님(임시 규칙: 월간·최종 평가일도 주간 점검으로 완료) |
 | 409 | `CHECK_INCOMPLETE` | 주간 점검 4단계 조건 미충족(녹음·퀴즈) |
 | 409 | `QUIZ_FINISHED` | 이미 끝낸 퀴즈에 답 제출 |
 | 409 | `NOTHING_TO_REVIEW` | 복습할 단어가 없음(srs 퀴즈) |
@@ -345,6 +345,8 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 ---
 
 ## 6. 주간 말하기 점검 (Day 6)
+
+> **임시 규칙 (F22 전까지, 마이그레이션 0006)**: ★ 주차의 월간 평가일(`type: "monthly_assessment"`, 예: W04D6)과 24주차 최종 평가일(`final_assessment`)도 **아래 주간 점검과 똑같은 흐름**(암송·롤플레이 녹음 → `POST /quizzes {"kind":"weekly"}` → `PUT /weeks/{n}/weekly-check`)으로 완료한다. 홈에서 `current_day.type`이 `monthly_assessment`/`final_assessment`여도 주간 점검 화면을 띄우면 된다(모의 인터뷰·루브릭은 아직 없음). 이 Day의 녹음은 서버에 `context: "assessment"`로 저장된다.
 
 순서: ① `GET /days/W01D6`(대화문 전체) → ② 암송·롤플레이 녹음을 `POST /days/W01D6/speaking-logs`(step 없이, 태그 규칙 표 참고) → ③ `POST /quizzes {"kind":"weekly","week_no":1}` → answers → finish → ④ 아래 저장.
 

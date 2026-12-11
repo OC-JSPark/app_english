@@ -3,6 +3,7 @@
 import pytest
 from app.main import app
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 from tests.conftest import today
 
@@ -241,3 +242,28 @@ async def test_profile_and_delete_account(wapi):
     s = await wapi.req("GET", "/workout/settings")
     assert s["nickname"] is None  # 설정도 같이 지워짐
     assert (await wapi.req("GET", "/me/profile", user=wapi.bob))["user_id"] == str(wapi.bob)
+
+
+async def test_monthly_assessment_day_uses_weekly_check(wapi):
+    """임시 규칙(0006): monthly_assessment Day 6도 weekly-check로 완료된다."""
+    role = (await wapi.conn.execute(text("SELECT current_user"))).scalar_one()
+    await wapi.conn.execute(text("RESET ROLE"))
+    await wapi.conn.execute(text("UPDATE workout.days SET type = 'monthly_assessment' WHERE code = 'W01D6'"))
+    await wapi.conn.execute(text(f"SET LOCAL ROLE {role}"))
+    for n in range(1, 6):
+        await wapi.play_day(f"W01D{n}")
+        await wapi.complete(f"W01D{n}")
+    d6 = await wapi.req("GET", "/workout/days/W01D6")
+    assert d6["day"]["type"] == "monthly_assessment"
+    dlg = d6["dialogue"]["id"]
+    await wapi.log("W01D6", None, ref_type="dialogue", ref_id=dlg, meta={"role": "B"})
+    for r in ("A", "B"):
+        await wapi.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": r})
+    quiz = await wapi.req("POST", "/workout/quizzes", {"kind": "weekly", "week_no": 1}, expect=201)
+    await wapi.answer_all(quiz)
+    await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/finish")
+    res = await wapi.req("PUT", "/workout/weeks/1/weekly-check", {
+        "recitation_rating": "smooth", "roleplay_ratings": {"A": "success", "B": "success"},
+        "quiz_id": quiz["quiz_id"], "can_do_results": {"0": True, "1": True}, "client_local_date": today()})
+    assert res["newly_completed"] is True and res["day_code"] == "W01D6"
+    assert (await wapi.req("GET", "/workout/home"))["current_day"]["code"] == "W02D1"

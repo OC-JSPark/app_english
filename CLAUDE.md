@@ -33,11 +33,14 @@ app_english/
 │  └─ data/            factory_data — 로그인(AuthRepository/authControllerProvider), Data API 호출(Dio), 공통 모델
 ├─ backend/            FastAPI 서버 (Auth API + Data API). 모든 앱이 하나의 서버를 같이 쓴다
 │  └─ app/ (main, config, db, deps, security, errors, routers/)
+│     └─ routers/<app>/    앱 전용 Data API 패키지 (/v1/<app>/*). schemas.py = 요청·응답 모델(→ /openapi.json)
 ├─ db/                 DB 설계도
 │  ├─ docker-compose.yml   로컬 PostgreSQL 16
 │  ├─ migrations/versions/ 표·보안 규칙(RLS)·DB 함수 마이그레이션 (SQL)
-│  └─ tests/               DB 보안 테스트
-└─ docs/PRD.md         workout 앱 기획서
+│  ├─ seed/<app>/          앱 콘텐츠 시드(JSON). seed_loader.py가 검증 후 적재
+│  ├─ seed_loader.py       시드 검증·적재기 (melos run db:seed)
+│  └─ tests/               DB 보안·함수 테스트 (fixtures/ = 테스트용 최소 시드)
+└─ docs/               PRD.md(workout 기획서), workout-api.md(API 예시), 개인정보처리방침 등
 ```
 
 ## 3. 절대 규칙
@@ -51,11 +54,19 @@ app_english/
 3. **DB 보안**
    - 모든 표는 RLS가 켜지고 강제된다(FORCE). 이벤트 트리거가 **새 표를 만들면 자동으로 잠근다.**
    - 새 표에는 아무 권한도 없다(`ALTER DEFAULT PRIVILEGES ... REVOKE`). **필요한 권한만 `GRANT`로 직접** 연다.
-   - 사용자 데이터 표 = `user_id uuid` 컬럼 + `USING (user_id = auth.uid())` 정책 + 필요한 최소 GRANT.
+   - 사용자 데이터 표 = `user_id uuid` 컬럼 + `FOR SELECT ... USING (user_id = auth.uid())` 정책 + **`GRANT SELECT`만**.
+     **INSERT/UPDATE/DELETE 권한은 주지 않는다.** 모든 쓰기는 `SECURITY DEFINER` DB 함수로만 한다:
+     `SET search_path = pg_catalog, pg_temp`, 이름은 스키마까지 완전 표기, 첫 줄에서 `core.require_uid()`(로그인 없으면 예외),
+     정의자 권한은 RLS를 우회하므로 SQL에 `WHERE user_id = v_uid`를 직접 쓴다. 입력 검증·규칙 판정도 함수 안에서. API 계정에는 그 함수의 `EXECUTE`만.
+   - 콘텐츠(읽기 전용) 표 = `USING (auth.uid() IS NOT NULL)` 정책 + `GRANT SELECT`. 쓰기는 시드 적재기(관리자 계정)만.
+   - 사용자에게 미리 보이면 안 되는 컬럼(예: 퀴즈 정답)은 컬럼 단위 `GRANT SELECT (...)`에서 뺀다.
+   - DB 함수의 에러는 `core.raise_error('CODE', '한국어 안내')`(SQLSTATE P0001)로 던진다. 서버가 `backend/app/errors.py`의 `DB_ERROR_STATUS`로 HTTP 상태를 정한다(새 코드는 거기에 추가).
+   - 공통 계정 기능도 함수로만: 프로필 변경 `core.update_my_profile(name)`, 계정 삭제 `auth.delete_my_account()`(본인 `auth.users` 삭제 → 앱 표는 `REFERENCES auth.users(id) ON DELETE CASCADE`로 함께 삭제).
    - 서버는 RLS를 우회할 수 없는 `APP_API_DB_USER` 계정으로만 접속한다. 비밀번호 해시·토큰 표는 직접 못 보고 `auth.*` DB 함수로만 다룬다.
    - 마이그레이션을 추가하면 `db/tests/`에 보안 테스트도 추가한다. `melos run db:test`가 통과해야 한다.
 4. **Data API** 라우터는 반드시 `UserDb` 의존성을 쓴다(로그인 필수 + 트랜잭션마다 `app.user_id` 설정 → RLS).
-   로그인 없는 요청은 DB에 가기 전에 401(`{"error":{"code","message"}}`).
+   로그인 없는 요청은 DB에 가기 전에 401(`{"error":{"code","message"}}`). 쓰기는 반드시 DB 함수 호출(`SELECT schema.fn(...)`).
+   응답은 Pydantic 모델로 정확히 정의한다 — `/openapi.json`이 앱과의 계약이다.
 5. 커밋 전: `melos run analyze`, `melos run test`, (DB를 바꿨다면) `melos run db:test`.
 
 ## 4. 명령 (루트에서 실행. melos가 PATH에 없으면 `dart run melos ...`)
@@ -71,11 +82,12 @@ app_english/
 | `melos run db:up` / `db:down` | 로컬 PostgreSQL 켜기/끄기 (포트 54329) |
 | `melos run db:migrate` | 마이그레이션 최신 적용 |
 | `melos run db:new -- "설명"` | 새 마이그레이션 파일 생성 |
-| `melos run db:test` | DB 보안 테스트 (RLS·권한·새 표 자동 잠금) |
+| `melos run db:seed` | 콘텐츠 시드(`db/seed/workout/`) 검증 후 적재. 위반이 있으면 목록 출력 후 실패. 여러 번 실행해도 결과 같음 |
+| `melos run db:test` | DB 보안·함수 테스트 (RLS·권한·새 표 자동 잠금·앱 규칙) |
 | `melos run api:dev` | API 서버 실행 (http://localhost:8080, 문서: /docs) |
 | `melos run api:test` | 서버 테스트 (DB가 떠 있으면 회원가입~로그아웃 전체 흐름까지) |
 
-처음 세팅 순서: `cp db/.env.example db/.env`(비밀번호 수정) → `cp backend/.env.example backend/.env`(`openssl rand -hex 32`로 JWT_SECRET) → `cp apps/workout/.env.example apps/workout/.env` → `melos run setup` → `melos run db:up` → `melos run db:migrate` → `melos run api:dev` → `melos run emulator` → `melos run workout:run`
+처음 세팅 순서: `cp db/.env.example db/.env`(비밀번호 수정) → `cp backend/.env.example backend/.env`(`openssl rand -hex 32`로 JWT_SECRET) → `cp apps/workout/.env.example apps/workout/.env` → `melos run setup` → `melos run db:up` → `melos run db:migrate` → `melos run db:seed` → `melos run api:dev` → `melos run emulator` → `melos run workout:run`
 
 ## 5. 새 앱 추가하는 방법 (예: `diary`)
 
@@ -97,14 +109,16 @@ app_english/
 6. **안드로이드 개발용 http 허용** — `apps/<app>/android/app/src/debug/AndroidManifest.xml`에 `<application android:usesCleartextTraffic="true" />` (workout 것 복사. debug 빌드에만 적용)
 7. **서버에 앱 등록** — `backend/.env`와 `backend/.env.example`의 `ALLOWED_APP_IDS`에 `,<app>` 추가 → 서버 재시작
 8. **melos 실행 명령** — 루트 `pubspec.yaml`의 `scripts:`에 `workout:run`을 복사해 `<app>:run` 추가(경로만 바꿈)
-9. **앱 전용 DB 표가 필요하면** (11번 참고) 스키마 `<app>`를 만드는 마이그레이션 + 보안 테스트
+9. **앱 전용 DB 표·API가 필요하면** (6절 참고) 스키마 `<app>` 마이그레이션(표 + SELECT 권한 + 쓰기 함수) + `db/tests/test_<app>_*.py`
+   + `backend/app/routers/<app>/` 패키지(`schemas.py` + 라우터들, `main.py`에 등록) + `backend/tests/test_<app>_*.py`.
+   콘텐츠가 있으면 `db/seed/<app>/` + 적재 함수(`<app>_admin.load_seed`) + `seed_loader.py`/melos `db:seed` 확장
 10. **확인** — `melos bootstrap` → `melos run analyze` → `melos run test` → `melos run <app>:run`
 11. **Shorebird** — `cd apps/<app> && shorebird init` (로그인 필요: `shorebird login`). 생성된 `shorebird.yaml`은 커밋한다(비밀값 아님)
 
 ## 6. DB 표 추가하는 방법
 
 1. `melos run db:new -- "create diary schema"` → `db/migrations/versions/`에 파일 생성
-2. `upgrade()`에 SQL 작성. 템플릿:
+2. `upgrade()`에 SQL 작성 (Python 문자열 안의 SQL. 예: `db/migrations/versions/*_0003_workout_tables.py`, `*_0004_workout_functions.py`). 템플릿:
    ```sql
    CREATE SCHEMA diary;                       -- 앱 전용 표는 앱 이름 스키마에
    REVOKE ALL ON SCHEMA diary FROM PUBLIC;
@@ -112,18 +126,41 @@ app_english/
 
    CREATE TABLE diary.entries (               -- RLS는 자동으로 켜진다(이벤트 트리거)
      id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-     user_id uuid NOT NULL DEFAULT auth.uid() REFERENCES auth.users(id) ON DELETE CASCADE,
-     body text NOT NULL,
+     user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,   -- 계정 삭제 시 함께 삭제
+     body text NOT NULL CHECK (length(body) <= 5000),
      created_at timestamptz NOT NULL DEFAULT now()
    );
-   CREATE POLICY entries_own ON diary.entries
-     FOR ALL TO {api} USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
-   GRANT SELECT, INSERT, UPDATE, DELETE ON diary.entries TO {api};   -- 필요한 것만
+   CREATE POLICY entries_own ON diary.entries FOR SELECT TO {api} USING (user_id = auth.uid());
+   GRANT SELECT ON diary.entries TO {api};    -- 읽기만. 쓰기 권한은 주지 않는다
+
+   -- 쓰기는 함수로만 (SECURITY DEFINER = 표 소유자 권한으로 실행 → RLS를 우회하므로 user_id 조건을 직접 쓴다)
+   CREATE FUNCTION diary.save_entry(p_body text) RETURNS uuid
+   LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp
+   AS $$
+   DECLARE
+     v_uid uuid := core.require_uid();        -- 로그인 없으면 UNAUTHENTICATED
+     v_id uuid;
+   BEGIN
+     IF length(coalesce(p_body, '')) NOT BETWEEN 1 AND 5000 THEN
+       PERFORM core.raise_error('INVALID_INPUT', '1–5000자로 써 주세요.');   -- → HTTP 422
+     END IF;
+     INSERT INTO diary.entries (user_id, body) VALUES (v_uid, p_body) RETURNING id INTO v_id;
+     RETURN v_id;
+   END;
+   $$;
+   REVOKE ALL ON FUNCTION diary.save_entry(text) FROM PUBLIC;
+   GRANT EXECUTE ON FUNCTION diary.save_entry(text) TO {api};
    ```
-   `downgrade()`에는 되돌리는 SQL(`DROP SCHEMA diary CASCADE`)을 쓴다.
-3. `db/tests/`에 테스트 추가: 남의 행이 안 보이는지, 로그인 없이 0행인지. `test_security.py`의 `APP_SCHEMAS`에 새 스키마 추가
+   - 내부 도우미 함수(이름 `_`로 시작)는 API 계정에 EXECUTE를 주지 않는다.
+   - 콘텐츠 표는 `USING (auth.uid() IS NOT NULL)` + `GRANT SELECT`, 쓰기는 관리자 전용 적재 함수(`<app>_admin` 스키마)로.
+   - 큰 읽기 응답은 SECURITY INVOKER(기본) STABLE 함수가 jsonb 하나로 만들어도 된다(RLS 그대로 적용).
+   `downgrade()`에는 되돌리는 SQL(`DROP SCHEMA diary CASCADE`)을 쓴다. 이미 커밋된 마이그레이션은 고치지 말고 새 번호로 `CREATE OR REPLACE` 한다.
+3. `db/tests/`에 테스트 추가: 남의 행이 안 보이는지, 로그인 없이 0행·함수는 `UNAUTHENTICATED`인지, **API 계정이 INSERT/UPDATE/DELETE를 못 하는지**,
+   함수 규칙이 맞는지. `test_security.py`의 `APP_SCHEMAS`에 새 스키마 추가(`SECURITY DEFINER` search_path 검사는 자동)
 4. `melos run db:migrate && melos run db:test`
-5. Data API: `backend/app/routers/<app>.py`를 `routers/profile.py` 모양대로 만들고(`UserDb` 사용) `main.py`에 등록 → `backend/tests/`에 테스트
+5. Data API: `backend/app/routers/<app>/` 패키지(`__init__.py`에서 `APIRouter(prefix="/<app>")`로 묶기, `schemas.py`에 모델)를 만들고 `main.py`에 등록.
+   모든 라우트는 `UserDb`, 쓰기는 `SELECT diary.save_entry(:body)`처럼 DB 함수 호출. 새 에러 코드는 `errors.py`의 `DB_ERROR_STATUS`에 추가 → `backend/tests/`에 테스트
+   (DB 쓰는 테스트는 `backend/tests/conftest.py`의 `wapi`처럼 한 트랜잭션 안에서 하고 rollback)
 6. 앱: `packages/data`에 공통이면 저장소(Repository)를 추가, 그 앱에서만 쓰면 `apps/<app>/lib/src/data/`에 만든다
 
 ## 7. 동작 구조 (요약)

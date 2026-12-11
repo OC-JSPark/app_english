@@ -264,3 +264,29 @@ def test_stats_after_one_day(wdb):
     assert s["learned_words"] == 3 and s["overlearn_total"] == 60
     assert s["total_active_sec"] == 130 and s["test_avg"] == 100
     assert s["recent_tests"] == [{"day_code": "W01D1", "score": 100}]
+
+
+def test_monthly_assessment_day_completes_like_weekly_check(wdb):
+    """임시 규칙(0006): F22 전까지 월간·최종 평가일도 주간 점검 흐름으로 완료한다."""
+    with wdb.as_admin():
+        wdb.q("UPDATE workout.days SET type = 'monthly_assessment' WHERE code = 'W01D6'")
+    wdb.finish_week1_study()
+    assert wdb.one("SELECT workout.get_home()")["current_day"]["code"] == "W01D6"
+    d6 = wdb.day("W01D6")
+    assert d6["day"]["type"] == "monthly_assessment" and d6["steps"] == []
+    dlg = d6["dialogue"]["id"]
+    quiz = wdb.one("SELECT workout.create_quiz('weekly', 1)")
+    wdb.log("W01D6", None, ref_type="dialogue", ref_id=dlg, meta={"role": "B"})
+    wdb.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": "A"})
+    wdb.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": "B"})
+    wdb.answer_all(quiz, True)
+    wdb.q("SELECT * FROM workout.finish_quiz(%s)", (quiz,))
+    r = wdb.q("SELECT * FROM workout.save_weekly_check(1, 'smooth', %s::jsonb, %s, %s::jsonb, NULL, %s::date)",
+              (json.dumps({"A": "success", "B": "success"}), quiz, json.dumps({"0": True, "1": True}),
+               wdb.today()))[0]
+    assert r[1] == "W01D6" and r[3] is True
+    assert wdb.one("SELECT workout.get_home()")["current_day"]["code"] == "W02D1"
+    # 학습일(Day 1–5)에는 여전히 쓸 수 없다
+    with wdb.as_admin():
+        wdb.q("UPDATE workout.days SET type = 'study' WHERE code = 'W01D6'")
+    assert wdb.error("SELECT workout.create_quiz('weekly', 1)") == "NOT_WEEKLY_CHECK"
