@@ -5,17 +5,21 @@ import '../api/api_errors.dart';
 import '../models/auth_session.dart';
 import 'token_storage.dart';
 
-/// 로그인 API(`AUTH_URL`) 호출 담당.
+/// 로그인 API(`AUTH_URL`) 호출 담당. 계정 삭제(`DELETE {DATA_API_URL}/me`)도 여기서 한다.
 class AuthRepository {
   AuthRepository({
     required Dio authDio,
     required this._storage,
     required this.appId,
+    required this.dataApiUrl,
   }) : _dio = authDio;
 
   final Dio _dio;
   final TokenStorage _storage;
   final String appId;
+
+  /// Data API 주소 (예: `http://10.0.2.2:8080/v1`). 계정 삭제에 쓴다.
+  final String dataApiUrl;
 
   Future<AuthSession> signUp({required String email, required String password}) =>
       _authenticate('/signup', email, password);
@@ -88,5 +92,36 @@ class AuthRepository {
     } catch (_) {
       // 서버 폐기 실패해도 기기에서는 이미 로그아웃됨
     }
+  }
+
+  /// 계정 영구 삭제: `DELETE {DATA_API_URL}/me` (204) → 기기 토큰 삭제.
+  ///
+  /// - access token이 만료돼 401이면 한 번 refresh 후 다시 보낸다.
+  /// - 성공하면 저장소가 비워져 로그아웃 상태가 된다.
+  /// - 실패하면 [AppFailure]를 던지고 토큰은 그대로 둔다(로그인 유지).
+  ///   refresh까지 실패하면 [UnauthorizedFailure] (이때는 refresh가 이미 토큰을 지웠다).
+  Future<void> deleteAccount() async {
+    final current = await _storage.read();
+    if (current == null) throw const UnauthorizedFailure();
+    final url = '${dataApiUrl.replaceFirst(RegExp(r'/+$'), '')}/me';
+
+    Future<void> send(String accessToken) => _dio.delete<void>(
+          url,
+          options: Options(headers: {'Authorization': 'Bearer $accessToken'}),
+        );
+
+    try {
+      try {
+        await send(current.accessToken);
+      } on DioException catch (e) {
+        if (e.response?.statusCode != 401) rethrow;
+        final tokens = await refresh();
+        if (tokens == null) throw const UnauthorizedFailure();
+        await send(tokens.accessToken);
+      }
+    } catch (e) {
+      throw mapDioError(e);
+    }
+    await _storage.clear();
   }
 }

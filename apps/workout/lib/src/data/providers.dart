@@ -1,0 +1,211 @@
+import 'package:factory_data/factory_data.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'models/curriculum.dart';
+import 'models/day_content.dart';
+import 'models/history.dart';
+import 'models/home.dart';
+import 'models/lexeme.dart';
+import 'models/settings.dart';
+import 'models/stats.dart';
+import 'recordings/recording_store.dart';
+import 'recordings/recording_sync.dart';
+import 'repositories/workout_repositories.dart';
+
+// ── Repository ─────────────────────────────────────────────
+// 모두 factory_data의 apiClientProvider(= dataDioProvider: 토큰 자동 첨부·401 refresh)를 쓴다.
+
+final workoutSettingsRepositoryProvider = Provider<WorkoutSettingsRepository>(
+  (ref) => WorkoutSettingsRepository(ref.watch(apiClientProvider)),
+);
+
+final homeRepositoryProvider = Provider<HomeRepository>(
+  (ref) => HomeRepository(ref.watch(apiClientProvider)),
+);
+
+final curriculumRepositoryProvider = Provider<CurriculumRepository>(
+  (ref) => CurriculumRepository(ref.watch(apiClientProvider)),
+);
+
+final dayRepositoryProvider = Provider<DayRepository>(
+  (ref) => DayRepository(ref.watch(apiClientProvider)),
+);
+
+final quizRepositoryProvider = Provider<QuizRepository>(
+  (ref) => QuizRepository(ref.watch(apiClientProvider)),
+);
+
+final weeklyCheckRepositoryProvider = Provider<WeeklyCheckRepository>(
+  (ref) => WeeklyCheckRepository(ref.watch(apiClientProvider)),
+);
+
+final lexemeRepositoryProvider = Provider<LexemeRepository>(
+  (ref) => LexemeRepository(ref.watch(apiClientProvider)),
+);
+
+final statsRepositoryProvider = Provider<StatsRepository>(
+  (ref) => StatsRepository(ref.watch(apiClientProvider)),
+);
+
+// ── 녹음 ───────────────────────────────────────────────────
+
+/// 녹음 메타데이터 로컬 저장소. 기본은 메모리 구현이고,
+/// **화면 담당이 drift 구현으로 main()에서 override 한다** ([RecordingStore] 주석 참고).
+final recordingStoreProvider = Provider<RecordingStore>((ref) => InMemoryRecordingStore());
+
+final recordingSyncProvider = Provider<RecordingSync>(
+  (ref) => RecordingSync(
+    store: ref.watch(recordingStoreProvider),
+    days: ref.watch(dayRepositoryProvider),
+  ),
+);
+
+// ── 화면용 데이터 ──────────────────────────────────────────
+// 로그인한 사용자가 바뀌면(로그아웃·다른 계정) 다시 불러오도록 사용자 id를 watch 한다.
+// 쓰기 뒤 화면을 새로 고치려면 ref.invalidate(homeProvider) 처럼 무효화한다.
+
+String? _watchUserId(Ref ref) => ref.watch(authControllerProvider.select((s) => s.value?.id));
+
+/// 학습 설정. `ref.read(workoutSettingsProvider.notifier).save(s.copyWith(...))`로 저장.
+final workoutSettingsProvider = AsyncNotifierProvider<WorkoutSettingsController, WorkoutSettings>(
+  WorkoutSettingsController.new,
+);
+
+class WorkoutSettingsController extends AsyncNotifier<WorkoutSettings> {
+  @override
+  Future<WorkoutSettings> build() {
+    _watchUserId(ref);
+    return ref.watch(workoutSettingsRepositoryProvider).fetch();
+  }
+
+  /// 서버에 저장하고 상태를 서버 값으로 바꾼다. 실패하면 AppFailure를 던지고 상태는 그대로.
+  Future<WorkoutSettings> save(WorkoutSettings settings) async {
+    final saved = await ref.read(workoutSettingsRepositoryProvider).save(settings);
+    if (ref.mounted) state = AsyncData(saved);
+    return saved;
+  }
+}
+
+final homeProvider = FutureProvider.autoDispose<HomeSummary>((ref) {
+  _watchUserId(ref);
+  return ref.watch(homeRepositoryProvider).fetch();
+});
+
+final curriculumProvider = FutureProvider.autoDispose<Curriculum>((ref) {
+  _watchUserId(ref);
+  return ref.watch(curriculumRepositoryProvider).fetchCurriculum();
+});
+
+/// 주차 상세. `ref.watch(weekDetailProvider(1))`
+final weekDetailProvider = FutureProvider.autoDispose.family<WeekDetail, int>((ref, weekNo) {
+  _watchUserId(ref);
+  return ref.watch(curriculumRepositoryProvider).fetchWeek(weekNo);
+});
+
+/// 하루 콘텐츠 + 스텝 진행. `ref.watch(dayContentProvider('W01D1'))`
+final dayContentProvider = FutureProvider.autoDispose.family<DayContent, String>((ref, code) {
+  _watchUserId(ref);
+  return ref.watch(dayRepositoryProvider).fetch(code);
+});
+
+final statsProvider = FutureProvider.autoDispose<WorkoutStats>((ref) {
+  _watchUserId(ref);
+  return ref.watch(statsRepositoryProvider).fetchStats();
+});
+
+/// 지난 학습 기록 (무한 스크롤). 끝에 닿으면 `ref.read(historyProvider.notifier).loadMore()`.
+final historyProvider =
+    AsyncNotifierProvider.autoDispose<HistoryController, PagedResult<HistoryItem>>(HistoryController.new);
+
+class HistoryController extends AsyncNotifier<PagedResult<HistoryItem>> {
+  bool _loading = false;
+
+  @override
+  Future<PagedResult<HistoryItem>> build() {
+    _watchUserId(ref);
+    return ref.watch(statsRepositoryProvider).fetchHistory();
+  }
+
+  /// 다음 페이지를 이어 붙인다. 더 없거나 불러오는 중이면 아무것도 안 한다.
+  /// 실패하면 AppFailure를 던지고 지금까지 목록은 유지한다.
+  Future<void> loadMore() async {
+    final current = state.value;
+    final next = current?.nextPage;
+    if (current == null || next == null || _loading) return;
+    _loading = true;
+    try {
+      final page = await ref.read(statsRepositoryProvider).fetchHistory(page: next);
+      if (ref.mounted) state = AsyncData(current.append(page));
+    } finally {
+      _loading = false;
+    }
+  }
+}
+
+/// 단어장 목록 (무한 스크롤). 인자의 `page`는 무시하고 1페이지부터 불러온다.
+/// `ref.watch(lexemeListProvider(const LexemeQuery(status: LexemeStatus.learned)))`
+final lexemeListProvider = AsyncNotifierProvider.autoDispose
+    .family<LexemeListController, PagedResult<LexemeItem>, LexemeQuery>(LexemeListController.new);
+
+class LexemeListController extends AsyncNotifier<PagedResult<LexemeItem>> {
+  LexemeListController(this.query);
+
+  final LexemeQuery query;
+  bool _loading = false;
+
+  @override
+  Future<PagedResult<LexemeItem>> build() {
+    _watchUserId(ref);
+    return ref.watch(lexemeRepositoryProvider).list(query.copyWith(page: 1));
+  }
+
+  Future<void> loadMore() async {
+    final current = state.value;
+    final next = current?.nextPage;
+    if (current == null || next == null || _loading) return;
+    _loading = true;
+    try {
+      final page = await ref.read(lexemeRepositoryProvider).list(query.copyWith(page: next));
+      if (ref.mounted) state = AsyncData(current.append(page));
+    } finally {
+      _loading = false;
+    }
+  }
+}
+
+/// 단어 상세. `ref.watch(lexemeDetailProvider(id))`
+final lexemeDetailProvider = FutureProvider.autoDispose.family<LexemeDetail, String>((ref, id) {
+  _watchUserId(ref);
+  return ref.watch(lexemeRepositoryProvider).detail(id);
+});
+
+// ── 계정 ───────────────────────────────────────────────────
+
+/// workout 계정 삭제 = 서버 계정 삭제(factory_data) + 이 기기의 내 녹음 삭제(PRD 6.2).
+final workoutAccountServiceProvider = Provider<WorkoutAccountService>(
+  (ref) => WorkoutAccountService(
+    currentUserId: () => ref.read(authControllerProvider).value?.id,
+    deleteRemoteAccount: () => ref.read(authControllerProvider.notifier).deleteAccount(),
+    recordings: ref.watch(recordingStoreProvider),
+  ),
+);
+
+class WorkoutAccountService {
+  WorkoutAccountService({
+    required this.currentUserId,
+    required this.deleteRemoteAccount,
+    required this.recordings,
+  });
+
+  final String? Function() currentUserId;
+  final Future<void> Function() deleteRemoteAccount;
+  final RecordingStore recordings;
+
+  /// 서버 삭제가 성공한 뒤에만 로컬 녹음을 지운다. 실패하면 AppFailure를 던지고 아무것도 안 지운다.
+  /// 성공하면 authControllerProvider가 null(로그아웃)이 되어 라우터가 웰컴으로 보낸다.
+  Future<void> deleteAccount() async {
+    final userId = currentUserId();
+    await deleteRemoteAccount();
+    if (userId != null) await recordings.deleteAllForUser(userId);
+  }
+}

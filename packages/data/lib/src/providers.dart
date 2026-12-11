@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:factory_core/factory_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'api/api_client.dart';
 import 'api/auth_interceptor.dart';
 import 'auth/auth_repository.dart';
 import 'auth/token_storage.dart';
@@ -36,6 +37,7 @@ final authRepositoryProvider = Provider<AuthRepository>(
     authDio: ref.watch(authDioProvider),
     storage: ref.watch(tokenStorageProvider),
     appId: ref.watch(appEnvProvider).appId,
+    dataApiUrl: ref.watch(appEnvProvider).dataApiUrl,
   ),
 );
 
@@ -52,6 +54,11 @@ final dataDioProvider = Provider<Dio>((ref) {
       ),
     );
 });
+
+/// Data API 호출 래퍼([dataDioProvider] 사용). 앱별 Repository는 이것을 받는다.
+final apiClientProvider = Provider<ApiClient>(
+  (ref) => ApiClient(ref.watch(dataDioProvider)),
+);
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
   (ref) => ProfileRepository(ref.watch(dataDioProvider)),
@@ -84,6 +91,21 @@ class AuthController extends AsyncNotifier<AuthUser?> {
 
   Future<void> signOut() async {
     await _repo.signOut();
+    state = const AsyncData(null);
+  }
+
+  /// 계정 영구 삭제. 성공하면 로그아웃 상태(null)가 된다.
+  ///
+  /// 실패하면 [AppFailure]를 그대로 던지고 상태는 바꾸지 않는다(화면에서 에러 표시).
+  /// 단, 세션 만료([UnauthorizedFailure])면 이미 토큰이 없으므로 로그아웃 상태로 바꾼 뒤 던진다.
+  /// 기기에 남은 앱 데이터(녹음 등) 정리는 앱이 이 호출 성공 뒤에 한다.
+  Future<void> deleteAccount() async {
+    try {
+      await _repo.deleteAccount();
+    } on UnauthorizedFailure {
+      state = const AsyncData(null);
+      rethrow;
+    }
     state = const AsyncData(null);
   }
 

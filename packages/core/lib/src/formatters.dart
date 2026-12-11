@@ -25,4 +25,8 @@ abstract final class Formatters {
 
   /// 사용자 로컬 날짜(시간 제외). 스트릭 등 "하루" 단위 계산에 쓴다.
   static DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+
+  /// 사용자 기기 기준 오늘 날짜 문자열 `YYYY-MM-DD`.
+  /// 서버에 보내는 `client_local_date` 값으로 쓴다. [now]는 테스트용.
+  static String localYmd([DateTime? now]) => ymd(dateOnly(now ?? DateTime.now()));
 }
