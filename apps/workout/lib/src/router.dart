@@ -9,6 +9,7 @@ import 'data/data.dart';
 import 'home/home_page.dart';
 import 'onboarding/onboarding_page.dart';
 import 'profile/profile_pages.dart';
+import 'recordings/recordings_page.dart';
 import 'records/records_page.dart';
 import 'session/session_pages.dart';
 import 'shell/main_shell.dart';
@@ -31,6 +32,7 @@ import 'words/words_pages.dart';
 /// | /week/:weekNo/check | W01 주간 말하기 점검 |
 /// | /review | S31 복습 퀴즈 → S32 결과 |
 /// | /settings, /guide | S51 설정, 학습 방법 다시 보기 |
+/// | /recordings?filter=today | S42 녹음 보관함 (기기 로컬) |
 const _authPaths = {'/welcome', '/signup', '/login'};
 
 /// redirect 판단(테스트용으로 분리)
@@ -163,6 +165,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/review', parentNavigatorKey: _rootKey, builder: (_, _) => const ReviewQuizPage()),
       GoRoute(path: '/settings', parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsPage()),
       GoRoute(path: '/guide', parentNavigatorKey: _rootKey, builder: (_, _) => const GuidePage()),
+      GoRoute(
+        path: '/recordings',
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => RecordingsPage(initialFilter: RecordingFilter.fromWire(s.uri.queryParameters['filter'])),
+      ),
     ],
   );
   ref.onDispose(router.dispose);

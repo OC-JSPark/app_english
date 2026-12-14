@@ -276,6 +276,13 @@ class SessionCompletePage extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xl),
             FilledButton(onPressed: () => context.go('/home'), child: const Text('홈으로')),
             const SizedBox(height: AppSpacing.sm),
+            OutlinedButton.icon(
+              key: const ValueKey('done-recordings'),
+              onPressed: () => context.push('/recordings?filter=today'),
+              icon: const Icon(Icons.headphones),
+              label: const Text('오늘 녹음 다시 듣기'),
+            ),
+            const SizedBox(height: AppSpacing.sm),
             OutlinedButton(onPressed: () => context.go('/records'), child: const Text('기록 보기')),
           ],
         ),

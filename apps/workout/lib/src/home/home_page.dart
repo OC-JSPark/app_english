@@ -1,3 +1,4 @@
+import 'package:factory_core/factory_core.dart';
 import 'package:factory_ui/factory_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,7 +56,7 @@ class _HomeBody extends ConsumerWidget {
     final theme = Theme.of(context);
     final cd = home.currentDay;
     final t = home.today;
-    final doneToday = t != null && t.stepsDone >= t.stepsTotal;
+    final doneToday = isTodayDone(home);
     return ListView(
       padding: const EdgeInsets.only(bottom: AppSpacing.xl),
       children: [
@@ -69,22 +70,36 @@ class _HomeBody extends ConsumerWidget {
               children: [
                 Row(
                   children: [
+                    if (doneToday) ...[
+                      Icon(Icons.check_circle, color: theme.colorScheme.primary),
+                      const SizedBox(width: AppSpacing.sm),
+                    ],
                     Expanded(
                       child: Text(
-                        doneToday ? '오늘 학습 완료' : '오늘 학습했나요?',
+                        doneToday ? '오늘 학습 완료!' : '오늘 학습했나요?',
+                        key: const ValueKey('home-today-title'),
                         style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
                       ),
                     ),
                     Text('🔥 ${home.streak.current}일', style: theme.textTheme.titleMedium),
                   ],
                 ),
+                if (doneToday) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(
+                    _doneSummary(home),
+                    key: const ValueKey('home-done-summary'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.md),
                 if (home.weekChecks.isNotEmpty)
                   WeekCheckStrip(
                     states: weekCheckStates(home.weekChecks),
                     labels: weekCheckLabels(home.weekChecks),
                   ),
-                if (t != null && cd?.type == DayType.study) ...[
+                // 오늘 끝냈으면 진행 바는 숨긴다(current_day가 이미 다음 Day라 0/14로 보이기 때문)
+                if (!doneToday && t != null && cd?.type == DayType.study) ...[
                   const SizedBox(height: AppSpacing.md),
                   SegmentedProgressBar(
                     segments: t.stages.isNotEmpty
@@ -98,7 +113,16 @@ class _HomeBody extends ConsumerWidget {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.md),
-                _mainButton(context, cd, t),
+                if (doneToday) ...[
+                  FilledButton.icon(
+                    key: const ValueKey('home-today-recordings'),
+                    onPressed: () => context.push('/recordings?filter=today'),
+                    icon: const Icon(Icons.headphones),
+                    label: const Text('오늘 녹음 다시 듣기'),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
+                _mainButton(context, cd, t, doneToday: doneToday),
               ],
             ),
           ),
@@ -243,44 +267,87 @@ class _HomeBody extends ConsumerWidget {
         ],
       );
 
-  Widget _mainButton(BuildContext context, CurrentDay? cd, TodayProgress? t) {
+  /// 오늘 끝낸 뒤의 요약 한 줄
+  String _doneSummary(HomeSummary home) {
+    final weekDone = home.weekChecks.where((c) => c.done).length;
+    final streak = home.streak.current;
+    return [
+      if (weekDone > 0) '이번 주 $weekDone일 학습했어요.',
+      '내일도 이어 가면 🔥 ${streak + 1}일 연속이에요.',
+    ].join(' ');
+  }
+
+  /// 주 버튼. [doneToday]면 오늘 몫은 끝났으므로 "다음 Day 미리 하기" 보조 버튼으로 바꾼다
+  /// (PRD 2.4: 하루에 여러 Day를 끝낼 수 있다 — 따라잡기 허용).
+  Widget _mainButton(BuildContext context, CurrentDay? cd, TodayProgress? t, {bool doneToday = false}) {
     if (cd == null) {
-      return const Text('진행할 Day가 없어요. 커리큘럼을 확인해 주세요.', textAlign: TextAlign.center);
+      return Text(
+        doneToday ? '모든 Day를 마쳤어요. 정말 수고했어요!' : '진행할 Day가 없어요. 커리큘럼을 확인해 주세요.',
+        textAlign: TextAlign.center,
+      );
     }
     if (!cd.isReady) {
-      return const FilledButton(onPressed: null, child: Text('준비 중인 Day예요'));
+      return doneToday
+          ? const OutlinedButton(onPressed: null, child: Text('다음 Day는 준비 중이에요'))
+          : const FilledButton(onPressed: null, child: Text('준비 중인 Day예요'));
     }
+    final String label;
+    final VoidCallback? onPressed;
+    IconData? icon;
     switch (cd.type) {
       case DayType.weeklyCheck:
       case DayType.monthlyAssessment:
       case DayType.finalAssessment:
         // MVP: 월간·최종 평가일도 주간 점검 흐름으로 완료한다(docs/workout-api.md 6절)
-        return FilledButton.icon(
-          key: const ValueKey('home-main-cta'),
-          onPressed: () => context.push('/week/${cd.weekNo}/check'),
-          icon: const Icon(Icons.record_voice_over),
-          label: Text(cd.type == DayType.weeklyCheck ? '주간 말하기 점검 시작' : '월간 말하기 점검 시작'),
-        );
+        final name = cd.type == DayType.weeklyCheck ? '주간 말하기 점검' : '월간 말하기 점검';
+        label = doneToday ? '$name 미리 하기' : '$name 시작';
+        icon = Icons.record_voice_over;
+        onPressed = () => context.push('/week/${cd.weekNo}/check');
       case DayType.rest:
-        return const FilledButton(onPressed: null, child: Text('오늘은 휴식일이에요'));
+        return doneToday
+            ? const SizedBox.shrink()
+            : const FilledButton(onPressed: null, child: Text('오늘은 휴식일이에요'));
       case DayType.study:
       case DayType.unknown:
         final done = t?.stepsDone ?? 0;
         final total = t?.stepsTotal ?? 14;
         final next = t?.nextStep;
-        final label = done == 0 ? '오늘 학습 시작' : (done >= total ? '다시 보기' : '이어서 하기 ($done/$total)');
-        return FilledButton(
-          key: const ValueKey('home-main-cta'),
-          onPressed: () {
-            if (done > 0 && next != null) {
-              context.push('/day/${cd.code}');
-              context.push('/day/${cd.code}/step/${next.wire}');
-            } else {
-              context.push('/day/${cd.code}');
-            }
-          },
-          child: Text(label),
-        );
+        if (doneToday) {
+          label = done == 0 || done >= total
+              ? '다음 Day 미리 시작 (Week ${cd.weekNo} · Day ${cd.dayNo})'
+              : '다음 Day 이어서 하기 ($done/$total)';
+        } else {
+          label = done == 0 ? '오늘 학습 시작' : (done >= total ? '다시 보기' : '이어서 하기 ($done/$total)');
+        }
+        onPressed = () {
+          if (done > 0 && next != null) {
+            context.push('/day/${cd.code}');
+            context.push('/day/${cd.code}/step/${next.wire}');
+          } else {
+            context.push('/day/${cd.code}');
+          }
+        };
     }
+    const key = ValueKey('home-main-cta');
+    if (doneToday) {
+      return icon == null
+          ? OutlinedButton(key: key, onPressed: onPressed, child: Text(label))
+          : OutlinedButton.icon(key: key, onPressed: onPressed, icon: Icon(icon), label: Text(label));
+    }
+    return icon == null
+        ? FilledButton(key: key, onPressed: onPressed, child: Text(label))
+        : FilledButton.icon(key: key, onPressed: onPressed, icon: Icon(icon), label: Text(label));
   }
+}
+
+/// 오늘(사용자 로컬 날짜) 학습을 끝냈는가.
+///
+/// 서버 `current_day`는 "아직 끝내지 않은 첫 Day"라서 오늘 Day를 끝내면 곧바로 다음 Day로 바뀐다.
+/// 그래서 `today.steps_done`만 보면 완료 직후에도 "오늘 학습했나요?"로 보인다.
+/// 이번 주 체크(`week_checks`)에서 오늘 날짜가 done인지로 판단한다. [now]는 테스트용.
+bool isTodayDone(HomeSummary home, {DateTime? now}) {
+  final todayYmd = Formatters.localYmd(now);
+  if (home.weekChecks.any((c) => c.date == todayYmd && c.done)) return true;
+  final t = home.today;
+  return t != null && t.stepsTotal > 0 && t.stepsDone >= t.stepsTotal;
 }

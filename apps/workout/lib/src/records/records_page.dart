@@ -2,6 +2,7 @@ import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 import 'package:factory_ui/factory_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/common.dart';
@@ -37,6 +38,32 @@ class RecordsPage extends ConsumerWidget {
                   value: stats,
                   onRetry: () => ref.invalidate(statsProvider),
                   data: (s) => _StatsSection(stats: s),
+                ),
+              ),
+              // S42 녹음 보관함 (기기 로컬)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                  child: AppCard(
+                    key: const ValueKey('records-recordings'),
+                    onTap: () => context.push('/recordings'),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.library_music_outlined),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('녹음 보관함', style: Theme.of(context).textTheme.titleMedium),
+                              Text('이 기기에 저장된 내 녹음 다시 듣기', style: Theme.of(context).textTheme.bodySmall),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               const SliverToBoxAdapter(child: SectionHeader(title: '지난 학습 기록')),
