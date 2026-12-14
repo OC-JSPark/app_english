@@ -3,5 +3,59 @@
   "week_no": 19,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0366",
+    "w0011",
+    "w0700",
+    "w0472",
+    "w0007",
+    "w0170",
+    "w0498",
+    "w0209"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W19P03",
+    "W19P04",
+    "W19P05"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 121030,
+    "listen_end_ms": 226397,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "meeting [미팅], t가 부드럽게 [미링]. right now [라잇나우], t를 끊어요.",
+    "retell_keywords": [
+      "teacher",
+      "project",
+      "without notes",
+      "realized",
+      "21st-century skill",
+      "conversation",
+      "disagree"
+    ],
+    "retell_guide_ko": "한 고등학교 교사는 학생들에게 어떤 과제를 줬나요? 강연자는 21세기에 가장 중요한 능력이 무엇이라고 물었나요?",
+    "impromptu_topic_en": "A caller asks for your coworker, who is on vacation. Explain and offer to help.",
+    "impromptu_topic_ko": "전화한 사람이 휴가 중인 동료를 찾아요. 상황을 설명하고 도움을 제안해 보세요.",
+    "writing_prompt_ko": "오늘(또는 최근) 받은 전화나 메시지 하나를 3–5문장으로 써 보세요. 누가, 왜 연락했는지.",
+    "writing_prompt_en": "Write 3–5 sentences about a call or message you got today (or recently): who and why."
+  }
 }

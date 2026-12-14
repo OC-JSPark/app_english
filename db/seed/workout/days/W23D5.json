@@ -3,5 +3,55 @@
   "week_no": 23,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0322",
+    "w0395",
+    "w0405",
+    "w0431",
+    "w0432",
+    "w0626",
+    "w0652",
+    "w0688"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W23P01",
+    "W23P05",
+    "W23P07"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 32500,
+    "listen_end_ms": 340553,
+    "segment_seqs": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 질문은 밝게 올리고, 맞장구(I know what you mean)는 자연스럽게.",
+    "retell_keywords": [
+      "strangers",
+      "I see you",
+      "old man",
+      "senses",
+      "bias",
+      "fleeting intimacy",
+      "connection"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 낯선 사람과 이야기하는 것이 왜 좋다고 했나요?",
+    "impromptu_topic_en": "Introduce yourself to a group at a meetup and ask one question to each person.",
+    "impromptu_topic_ko": "모임에서 여러 사람에게 자기소개를 하고, 각자에게 질문을 하나씩 해 보세요.",
+    "writing_prompt_ko": "이번 주에 새로 알게 된 사람(또는 알고 싶은 사람)에 대해 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about someone you met this week (or want to meet)."
+  }
 }

@@ -3,5 +3,60 @@
   "week_no": 22,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0179",
+    "w0142",
+    "w0583",
+    "w0518",
+    "w0113",
+    "w0195",
+    "w0600",
+    "w0138"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W22P05",
+    "W22P06",
+    "W22P02"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 594547,
+    "listen_end_ms": 670297,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "eleven [일레븐], twelve [트웰브]. 협상 숫자는 천천히 또박또박.",
+    "retell_keywords": [
+      "satisfied",
+      "age 50",
+      "age 80",
+      "healthiest",
+      "buffer",
+      "mood",
+      "count on",
+      "memories"
+    ],
+    "retell_guide_ko": "50세에 관계에 가장 만족한 사람들은 80세에 어땠나요? 믿고 기댈 수 있는 관계는 무엇을 지켜 주나요?",
+    "impromptu_topic_en": "Your team wants a later deadline from your boss. Make your case and offer something in return.",
+    "impromptu_topic_ko": "팀이 상사에게 마감을 미뤄 달라고 해야 해요. 이유를 말하고 대신 줄 수 있는 것을 제안해 보세요.",
+    "writing_prompt_ko": "If you ~, we could ~ 문형으로 조건 교환 문장 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences using 'If you ~, we could ~' to trade conditions."
+  }
 }

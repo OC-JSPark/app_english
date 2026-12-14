@@ -3,5 +3,59 @@
   "week_no": 24,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0414",
+    "w0377",
+    "w0074",
+    "w0361",
+    "w0282",
+    "w0224",
+    "w0183",
+    "w0220"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W24P05",
+    "W24P04",
+    "W24P06"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 534551,
+    "listen_end_ms": 601496,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Impressive [임프레시브], pres에 강세. simpler [심플러].",
+    "retell_keywords": [
+      "smile",
+      "passing",
+      "third thing",
+      "comment",
+      "shoes",
+      "compliments",
+      "dogs and babies"
+    ],
+    "retell_guide_ko": "강연자가 권한 첫 번째 방법은 무엇인가요? '제3의 것'이나 신발로 어떻게 대화를 시작하나요?",
+    "impromptu_topic_en": "You didn't understand an interview question. Ask the interviewer to repeat or explain it, then answer.",
+    "impromptu_topic_ko": "면접 질문을 못 알아들었어요. 다시 말해 주거나 설명해 달라고 한 뒤 대답해 보세요.",
+    "writing_prompt_ko": "실수나 실패에서 배운 점을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what you learned from a mistake or failure."
+  }
 }

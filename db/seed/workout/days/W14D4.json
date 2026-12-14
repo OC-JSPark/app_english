@@ -3,5 +3,59 @@
   "week_no": 14,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0668",
+    "w0683",
+    "w0012",
+    "w0625",
+    "w0259",
+    "w0427",
+    "w0738",
+    "w0042"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W14P05",
+    "W14P06",
+    "W14P07"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 299430,
+    "listen_end_ms": 361763,
+    "segment_seqs": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Tuesday [투즈데이]와 Thursday [써즈데이]를 구별하세요. advance는 [어드밴스], van에 강세.",
+    "retell_keywords": [
+      "brain",
+      "challenge",
+      "failure",
+      "not permanent",
+      "need more",
+      "test",
+      "gritty"
+    ],
+    "retell_guide_ko": "아이들이 뇌가 변한다는 것을 배우면 실패했을 때 어떻게 되나요? 강연자는 마지막으로 무엇을 해야 한다고 했나요?",
+    "impromptu_topic_en": "You want to cancel a gym membership. Call and explain why.",
+    "impromptu_topic_ko": "헬스장 회원권을 해지하고 싶어요. 전화해서 이유를 설명해 보세요.",
+    "writing_prompt_ko": "끈기 있게 계속하고 있는 일 하나를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about something you keep doing with grit."
+  }
 }

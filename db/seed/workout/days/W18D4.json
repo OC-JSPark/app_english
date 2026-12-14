@@ -3,5 +3,60 @@
   "week_no": 18,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0548",
+    "w0174",
+    "w0172",
+    "w0138",
+    "w0369",
+    "w0361",
+    "w0074",
+    "w0017"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W18P05",
+    "W18P06",
+    "W18P07"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 526942,
+    "listen_end_ms": 589231,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "completely [컴플릿리], ple에 강세. agree [어그리], gree에 강세.",
+    "retell_keywords": [
+      "high",
+      "low",
+      "applause",
+      "in advance",
+      "serious",
+      "designing",
+      "sound",
+      "idea worth spreading"
+    ],
+    "retell_guide_ko": "강연자는 말하기 전에 무엇을 하라고 했나요? 마지막에 제안한 '퍼뜨릴 가치가 있는 생각'은 무엇인가요?",
+    "impromptu_topic_en": "Two coworkers disagree about a deadline. Suggest a compromise that works for both.",
+    "impromptu_topic_ko": "두 동료가 마감일 때문에 의견이 달라요. 둘 다 받아들일 수 있는 절충안을 제안해 보세요.",
+    "writing_prompt_ko": "누군가와 의견이 달랐을 때 어떻게 이야기했는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you disagreed with someone and how you talked about it."
+  }
 }

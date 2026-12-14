@@ -1,0 +1,202 @@
+{
+  "week_no": 20,
+  "title": "회의 일정 조율하고 이메일 설명하기",
+  "situation_ko": "민수와 동료 사라가 다음 주 고객 회의 일정을 잡습니다. 서로 되는 날짜와 시간을 맞추고, 민수는 고객에게서 온 이메일 내용을 사라에게 요약해서 전합니다.",
+  "role_a_name": "Sara",
+  "role_a_desc_ko": "민수의 동료. 다음 주 일정이 빡빡하다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "고객 회의를 준비하는 직원(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "B",
+      "text_en": "Sara, do you have a minute? We need to set up the client meeting.",
+      "text_ko": "사라 씨, 잠깐 시간 있어요? 고객 회의 일정을 잡아야 해요.",
+      "buildup_chunks": [
+        "the client meeting.",
+        "to set up the client meeting.",
+        "We need to set up the client meeting.",
+        "Sara, do you have a minute? We need to set up the client meeting."
+      ],
+      "distractors": [
+        "Sara, do you have a fever? We need a doctor.",
+        "Sara, do you have a jacket in medium?",
+        "Sara, how was your weekend?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "A",
+      "text_en": "Sure. When are you available next week?",
+      "text_ko": "그럼요. 다음 주 언제 시간 돼요?",
+      "buildup_chunks": [
+        "available next week?",
+        "When are you available next week?",
+        "Sure. When are you available next week?"
+      ],
+      "distractors": [
+        "Sure. What size are you next week?",
+        "Sure. Where is the fitting room?",
+        "When did it start?"
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "B",
+      "text_en": "I'm free on Tuesday afternoon. How about two o'clock?",
+      "text_ko": "화요일 오후에 시간 있어요. 두 시 어때요?",
+      "buildup_chunks": [
+        "about two o'clock?",
+        "How about two o'clock?",
+        "I'm free on Tuesday afternoon. How about two o'clock?"
+      ],
+      "distractors": [
+        "I'm free on Tuesday. How about a hamburger?",
+        "I'm sick on Tuesday. I have a cold.",
+        "It begins at two o'clock in the park."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "A",
+      "text_en": "Sorry, I have a training session then. What about Wednesday?",
+      "text_ko": "미안해요, 그때 교육이 있어요. 수요일은요?",
+      "buildup_chunks": [
+        "What about Wednesday?",
+        "Sorry, I have a training session then. What about Wednesday?"
+      ],
+      "distractors": [
+        "Sorry, I have a sore throat. What about soup?",
+        "Sorry, it's on sale. What about pants?",
+        "What about Sunday? Do you have a hobby?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "B",
+      "text_en": "Wednesday works, but only in the morning.",
+      "text_ko": "수요일 괜찮아요, 그런데 오전만 돼요.",
+      "buildup_chunks": [
+        "in the morning.",
+        "works, but only in the morning.",
+        "Wednesday works, but only in the morning."
+      ],
+      "distractors": [
+        "Wednesday is hot, but only in the morning.",
+        "Wednesday is my favorite season.",
+        "It works. Take it three times a day."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "A",
+      "text_en": "Then let's make it Wednesday at ten.",
+      "text_ko": "그럼 수요일 열 시로 해요.",
+      "buildup_chunks": [
+        "Wednesday at ten.",
+        "let's make it Wednesday at ten.",
+        "Then let's make it Wednesday at ten."
+      ],
+      "distractors": [
+        "Then let's eat it on Wednesday at ten.",
+        "Then let's take a trip!",
+        "Then let's meet in front of the station."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "B",
+      "text_en": "Great. I'll send the client an email to confirm.",
+      "text_ko": "좋아요. 고객에게 확인 이메일을 보낼게요.",
+      "buildup_chunks": [
+        "email to confirm.",
+        "the client an email to confirm.",
+        "I'll send the client an email to confirm.",
+        "Great. I'll send the client an email to confirm."
+      ],
+      "distractors": [
+        "Great. I'll send the client a cake to eat.",
+        "Great. I'll give her the message.",
+        "I'll look for one tonight."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "A",
+      "text_en": "By the way, what did the client's last email say?",
+      "text_ko": "그런데 고객이 지난번에 보낸 이메일엔 뭐라고 했어요?",
+      "buildup_chunks": [
+        "last email say?",
+        "did the client's last email say?",
+        "the way, what did the client's last email say?",
+        "By the way, what did the client's last email say?"
+      ],
+      "distractors": [
+        "By the way, what did the doctor say about my fever?",
+        "What does it look like?",
+        "What do you like most about your job?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "B",
+      "text_en": "Basically, they want to change the design.",
+      "text_ko": "요점은, 디자인을 바꾸고 싶대요.",
+      "buildup_chunks": [
+        "change the design.",
+        "they want to change the design.",
+        "Basically, they want to change the design."
+      ],
+      "distractors": [
+        "Basically, they want to change the soup.",
+        "Basically, I have a reservation.",
+        "I think we should launch in March."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "A",
+      "text_en": "Really? What exactly do they want?",
+      "text_ko": "정말요? 정확히 뭘 원한대요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Really? What exactly do they eat?",
+        "Really? Was it your first time?",
+        "What time does it close?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "B",
+      "text_en": "They want a simpler main page and bigger buttons.",
+      "text_ko": "메인 페이지를 더 단순하게, 버튼은 더 크게 해 달래요.",
+      "buildup_chunks": [
+        "and bigger buttons.",
+        "simpler main page and bigger buttons.",
+        "They want a simpler main page and bigger buttons."
+      ],
+      "distractors": [
+        "They want a bigger hamburger and more cheese.",
+        "They want to take bus number nine.",
+        "They want a double room for two nights."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "A",
+      "text_en": "Okay. Let's discuss it at the meeting on Wednesday.",
+      "text_ko": "알겠어요. 수요일 회의에서 이야기해요.",
+      "buildup_chunks": [
+        "meeting on Wednesday.",
+        "it at the meeting on Wednesday.",
+        "Let's discuss it at the meeting on Wednesday.",
+        "Okay. Let's discuss it at the meeting on Wednesday."
+      ],
+      "distractors": [
+        "Okay. Let's eat it at the restaurant on Wednesday.",
+        "Okay. I'll take both.",
+        "Okay. Take this medicine after meals."
+      ]
+    }
+  ]
+}

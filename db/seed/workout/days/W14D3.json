@@ -3,5 +3,59 @@
   "week_no": 14,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0298",
+    "w0209",
+    "w0745",
+    "w0709",
+    "w0010",
+    "w0789",
+    "w0249",
+    "w0647"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W14P05",
+    "W14P04",
+    "W14P06"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 261497,
+    "listen_end_ms": 319397,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "membership은 [멤버쉽], mem에 강세. fifty [피프티]와 fifteen [피프틴]을 구별하세요.",
+    "retell_keywords": [
+      "don't know",
+      "talent",
+      "talented",
+      "follow through",
+      "growth mindset",
+      "Carol Dweck",
+      "effort"
+    ],
+    "retell_guide_ko": "강연자는 그릿을 기르는 법을 아냐는 질문에 어떻게 답했나요? 재능과 그릿은 어떤 관계였나요?",
+    "impromptu_topic_en": "Call a language school and ask about class times, prices, and levels.",
+    "impromptu_topic_ko": "어학원에 전화해서 수업 시간, 가격, 레벨을 문의해 보세요.",
+    "writing_prompt_ko": "다니고 싶은 학원·수업 하나를 3–5문장으로 소개해 보세요. 시간과 가격을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a class you want to take, including times and prices."
+  }
 }

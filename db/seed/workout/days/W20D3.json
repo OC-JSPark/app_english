@@ -3,5 +3,59 @@
   "week_no": 20,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0703",
+    "w0533",
+    "w0548",
+    "w0762",
+    "w0547",
+    "w0518",
+    "w0600",
+    "w0682"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W20P05",
+    "W20P04",
+    "W20P06"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 539130,
+    "listen_end_ms": 614530,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "confirm [컨펌], firm에 강세. make it [메이킷], k와 i를 이어요.",
+    "retell_keywords": [
+      "care about you",
+      "in common",
+      "listen",
+      "Buddha",
+      "mouth open",
+      "distracted",
+      "shouting"
+    ],
+    "retell_guide_ko": "사람들이 정말 관심 있는 것은 무엇이라고 했나요? 우리는 왜 서로의 말을 잘 듣지 않나요?",
+    "impromptu_topic_en": "Summarize an email from your boss to your team in three sentences.",
+    "impromptu_topic_ko": "상사에게 온 이메일을 팀원들에게 세 문장으로 요약해서 전해 보세요.",
+    "writing_prompt_ko": "최근에 받은 이메일이나 메시지 하나를 3–5문장으로 요약해 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences summarizing an email or message you received recently."
+  }
 }

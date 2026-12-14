@@ -3,5 +3,55 @@
   "week_no": 17,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0110",
+    "w0121",
+    "w0143",
+    "w0151",
+    "w0278",
+    "w0283",
+    "w0316",
+    "w0325"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W17P01",
+    "W17P04",
+    "W17P07"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 21093,
+    "listen_end_ms": 294800,
+    "segment_seqs": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 회사·부서·업무 이름은 또박또박, 문장 끝은 자신 있게 내려요.",
+    "retell_keywords": [
+      "voice",
+      "seven deadly sins",
+      "complaining",
+      "HAIL",
+      "honesty",
+      "authenticity",
+      "toolbox"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 피해야 할 말 습관과 대신 가져야 할 네 가지는 무엇인가요?",
+    "impromptu_topic_en": "Talk about your dream job. What would you do and why?",
+    "impromptu_topic_ko": "꿈꾸는 직업에 대해 말해 보세요. 무슨 일을 하고 싶고 그 이유는 무엇인가요?",
+    "writing_prompt_ko": "일에서 좋은 점과 어려운 점을 하나씩 들어 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about one good thing and one difficult thing about your work."
+  }
 }

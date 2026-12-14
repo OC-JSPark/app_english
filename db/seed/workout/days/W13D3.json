@@ -3,5 +3,59 @@
   "week_no": 13,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0621",
+    "w0087",
+    "w0624",
+    "w0756",
+    "w0791",
+    "w0653",
+    "w0226",
+    "w0671"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W13P05",
+    "W13P04",
+    "W13P01"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 91797,
+    "listen_end_ms": 162530,
+    "segment_seqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "serious는 [시리어스], 첫 음절 se에 강세. mouth의 th는 [θ], [마우쓰].",
+    "retell_keywords": [
+      "graduate school",
+      "successful",
+      "West Point",
+      "cadets",
+      "spelling bee",
+      "teachers",
+      "salespeople"
+    ],
+    "retell_guide_ko": "강연자는 어떤 질문을 가지고 연구했나요? 어떤 곳들에서 누가 성공할지 예측해 봤나요?",
+    "impromptu_topic_en": "At a pharmacy, explain that you have a cough and ask for medicine without a prescription.",
+    "impromptu_topic_ko": "약국에서 기침이 난다고 설명하고 처방전 없이 살 수 있는 약을 물어보세요.",
+    "writing_prompt_ko": "병원에 가야 할 때와 집에서 쉬어도 될 때를 3–5문장으로 비교해 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences comparing when to see a doctor and when to rest at home."
+  }
 }

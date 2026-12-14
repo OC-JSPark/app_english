@@ -3,5 +3,61 @@
   "week_no": 10,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0583",
+    "w0321",
+    "w0388",
+    "w0622",
+    "w0632",
+    "w0077",
+    "w0338",
+    "w0127",
+    "w0530",
+    "w0117"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W10P01",
+    "W10P02",
+    "W10P03"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 186260,
+    "listen_end_ms": 225240,
+    "segment_seqs": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "looking for는 [루킹포]가 아니라 [룩킹퍼], for는 약하게. jacket은 [재킷], 앞에 강세.",
+    "retell_keywords": [
+      "shirt",
+      "let it go",
+      "inflow",
+      "think before we buy",
+      "happier",
+      "great stuff",
+      "small is sexy"
+    ],
+    "retell_guide_ko": "안 입는 셔츠는 어떻게 하라고 했나요? 물건을 사기 전에 스스로 어떤 질문을 하라고 했나요?",
+    "impromptu_topic_en": "You bought a shirt online, but it is too small. Ask the store to exchange it.",
+    "impromptu_topic_ko": "온라인으로 셔츠를 샀는데 너무 작아요. 가게에 교환을 요청해 보세요.",
+    "writing_prompt_ko": "최근에 산 물건 하나를 3–5문장으로 써 보세요. 어디서, 얼마에, 왜 샀는지.",
+    "writing_prompt_en": "Write 3–5 sentences about something you bought recently: where, how much, and why."
+  }
 }

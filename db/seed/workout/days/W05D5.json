@@ -3,5 +3,63 @@
   "week_no": 5,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0788",
+    "w0196",
+    "w0109",
+    "w0266",
+    "w0548",
+    "w0660",
+    "w0357",
+    "w0154",
+    "w0685",
+    "w0102",
+    "w0784",
+    "w0099",
+    "w0008",
+    "w0324",
+    "w0330"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W05P01",
+    "W05P04",
+    "W05P07"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 21695,
+    "listen_end_ms": 211651,
+    "segment_seqs": [
+      2,
+      4,
+      7,
+      9,
+      12,
+      14,
+      17,
+      19,
+      22,
+      24
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 질문은 끝을 올리고(Are you free ↗), 제안 Let's ~는 끝을 내려요(↘).",
+    "retell_keywords": [
+      "neighbors",
+      "New Orleans",
+      "lost",
+      "death",
+      "daily life",
+      "chalk",
+      "wall",
+      "wish"
+    ],
+    "retell_guide_ko": "이번 주 강연 내용을 처음부터 정리해 보세요. 강연자는 왜 '죽기 전에 하고 싶은 일' 벽을 만들었나요?",
+    "impromptu_topic_en": "Your friend's birthday party is on the same day as your meeting. Explain the problem and find a time that works.",
+    "impromptu_topic_ko": "친구 생일 파티가 회의와 같은 날이에요. 상황을 설명하고 둘 다 괜찮은 시간을 찾아보세요.",
+    "writing_prompt_ko": "이번 주에 잡은 약속(또는 잡고 싶은 약속) 하나를 3–5문장으로 써 보세요. 날짜, 시간, 장소를 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about an appointment you made this week: date, time, and place."
+  }
 }

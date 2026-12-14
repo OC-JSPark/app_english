@@ -1,0 +1,195 @@
+{
+  "week_no": 17,
+  "title": "내 일과 회사 소개하기",
+  "situation_ko": "업계 세미나 휴식 시간에 민수가 다른 회사 직원 데이비드와 인사합니다. 서로의 회사와 부서, 맡은 업무, 일의 좋은 점과 어려운 점을 이야기합니다.",
+  "role_a_name": "David",
+  "role_a_desc_ko": "IT 회사의 프로젝트 매니저. 금융 업계에 관심이 많다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "은행 디지털 서비스팀에서 일하는 직원(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hi, I'm David. What company are you with?",
+      "text_ko": "안녕하세요, 데이비드예요. 어느 회사에 계세요?",
+      "buildup_chunks": [
+        "are you with?",
+        "What company are you with?",
+        "Hi, I'm David. What company are you with?"
+      ],
+      "distractors": [
+        "Hi, I'm David. What size are you?",
+        "Hi, what seems to be the problem?",
+        "Hi, are you ready to order?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "I'm Minsu. I work for Hana Bank in Seoul.",
+      "text_ko": "민수예요. 서울에 있는 하나은행에서 일해요.",
+      "buildup_chunks": [
+        "Bank in Seoul.",
+        "work for Hana Bank in Seoul.",
+        "I work for Hana Bank in Seoul.",
+        "I'm Minsu. I work for Hana Bank in Seoul."
+      ],
+      "distractors": [
+        "I'm Minsu. I'd like a refund, please.",
+        "I'm Minsu. I have a sore throat.",
+        "I'm Minsu. I'm looking for a jacket."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Nice to meet you. Which department are you in?",
+      "text_ko": "반가워요. 어느 부서에 계세요?",
+      "buildup_chunks": [
+        "are you in?",
+        "Which department are you in?",
+        "Nice to meet you. Which department are you in?"
+      ],
+      "distractors": [
+        "Nice to meet you. Which bus should I take?",
+        "Which size do you need?",
+        "Which hotel are you in?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "I'm in the digital services team.",
+      "text_ko": "디지털 서비스팀에 있어요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "I'm in the fitting room.",
+        "I'm in the hospital with a fever.",
+        "I'm in front of the station."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Interesting. What are you responsible for?",
+      "text_ko": "흥미롭네요. 어떤 일을 담당하세요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Interesting. What are you allergic to?",
+        "What are you looking for?",
+        "What time is check-out?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "I'm responsible for our mobile banking app.",
+      "text_ko": "저희 모바일 뱅킹 앱을 담당하고 있어요.",
+      "buildup_chunks": [
+        "mobile banking app.",
+        "responsible for our mobile banking app.",
+        "I'm responsible for our mobile banking app."
+      ],
+      "distractors": [
+        "I'm responsible for the lost umbrella.",
+        "I'm allergic to cheese.",
+        "I'm calling to ask about your hours."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "That sounds like a big job. What's a typical day like?",
+      "text_ko": "큰일이네요. 보통 하루는 어때요?",
+      "buildup_chunks": [
+        "typical day like?",
+        "What's a typical day like?",
+        "That sounds like a big job. What's a typical day like?"
+      ],
+      "distractors": [
+        "That sounds like a big jacket. What's the price?",
+        "What's the weather like tomorrow?",
+        "That sounds fun! Are you good at it?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "I usually have meetings in the morning and test new features in the afternoon.",
+      "text_ko": "보통 오전에는 회의를 하고 오후에는 새 기능을 테스트해요.",
+      "buildup_chunks": [
+        "in the afternoon.",
+        "test new features in the afternoon.",
+        "the morning and test new features in the afternoon.",
+        "have meetings in the morning and test new features in the afternoon.",
+        "I usually have meetings in the morning and test new features in the afternoon."
+      ],
+      "distractors": [
+        "I usually take medicine in the morning and sleep in the afternoon.",
+        "I usually play soccer on Saturday.",
+        "Take bus number nine in the morning."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "What do you like most about your job?",
+      "text_ko": "일에서 뭐가 제일 좋아요?",
+      "buildup_chunks": [
+        "about your job?",
+        "you like most about your job?",
+        "What do you like most about your job?"
+      ],
+      "distractors": [
+        "What do you like most about the soup?",
+        "What does it look like?",
+        "How do you like the apartment?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "I like solving problems for our customers.",
+      "text_ko": "고객의 문제를 해결하는 게 좋아요.",
+      "buildup_chunks": [
+        "for our customers.",
+        "like solving problems for our customers.",
+        "I like solving problems for our customers."
+      ],
+      "distractors": [
+        "I like eating hamburgers with my customers.",
+        "I'd rather go somewhere quiet.",
+        "I like the gray one. It's on sale."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Is there anything difficult about it?",
+      "text_ko": "어려운 점도 있어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Is there a market near here?",
+        "Is there anything to drink?",
+        "Is breakfast included?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Sometimes the deadlines are tight, but my team is great.",
+      "text_ko": "가끔 마감이 빠듯하지만, 우리 팀이 정말 좋아요.",
+      "buildup_chunks": [
+        "team is great.",
+        "tight, but my team is great.",
+        "the deadlines are tight, but my team is great.",
+        "Sometimes the deadlines are tight, but my team is great."
+      ],
+      "distractors": [
+        "Sometimes the pants are tight, but the price is great.",
+        "Sometimes it snows, but I love winter.",
+        "The team is in the park."
+      ]
+    }
+  ]
+}

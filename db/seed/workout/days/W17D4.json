@@ -3,5 +3,59 @@
   "week_no": 17,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0113",
+    "w0080",
+    "w0202",
+    "w0322",
+    "w0449",
+    "w0483",
+    "w0639",
+    "w0032"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W17P05",
+    "W17P06",
+    "W17P07"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 236074,
+    "listen_end_ms": 303096,
+    "segment_seqs": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "typical [티피컬], ty에 강세. afternoon [애프터눈], noon에 강세.",
+    "retell_keywords": [
+      "absolute honesty",
+      "not necessary",
+      "love",
+      "toolbox",
+      "voice coaches",
+      "chest",
+      "nose"
+    ],
+    "retell_guide_ko": "강연자는 완전한 정직이 왜 늘 좋은 건 아니라고 했나요? 우리에게 있는 '도구 상자'는 무엇인가요?",
+    "impromptu_topic_en": "Describe a typical workday from morning to evening to a foreign visitor.",
+    "impromptu_topic_ko": "외국인 방문객에게 아침부터 저녁까지 보통 하루 일과를 설명해 보세요.",
+    "writing_prompt_ko": "평소 하루 업무 흐름을 3–5문장으로 써 보세요(오전, 점심, 오후).",
+    "writing_prompt_en": "Write 3–5 sentences about your typical workday: morning, lunch, and afternoon."
+  }
 }

@@ -1,0 +1,191 @@
+{
+  "week_no": 8,
+  "title": "지난 주말 이야기하기",
+  "situation_ko": "월요일 아침, 사무실에서 동료 사라가 민수에게 주말을 어떻게 보냈는지 묻습니다. 민수는 가족과 바닷가에 다녀온 이야기를, 사라는 처음 해 본 일 이야기를 합니다.",
+  "role_a_name": "Sara",
+  "role_a_desc_ko": "민수의 동료. 주말마다 새로운 것을 해 보는 걸 좋아한다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "주말에 가족과 바닷가에 다녀온 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Good morning! How was your weekend?",
+      "text_ko": "좋은 아침이에요! 주말 어땠어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Good morning! How old is your weekend?",
+        "Good night! See you tomorrow.",
+        "Good morning! Where is your desk?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "It was great. I went to the beach with my family.",
+      "text_ko": "좋았어요. 가족이랑 바닷가에 갔어요.",
+      "buildup_chunks": [
+        "with my family.",
+        "to the beach with my family.",
+        "I went to the beach with my family.",
+        "It was great. I went to the beach with my family."
+      ],
+      "distractors": [
+        "It is great. I go to the bank every day.",
+        "I'm a bank clerk.",
+        "It was Monday. I'm tired."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "The beach? Wasn't it cold?",
+      "text_ko": "바닷가요? 춥지 않았어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "The beach? Is it your car?",
+        "The bank? Was it closed?",
+        "Wasn't it your birthday cake?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "A little, but the sea was so beautiful.",
+      "text_ko": "조금요, 그래도 바다가 정말 아름다웠어요.",
+      "buildup_chunks": [
+        "was so beautiful.",
+        "but the sea was so beautiful.",
+        "A little, but the sea was so beautiful."
+      ],
+      "distractors": [
+        "A little, but my office is so big.",
+        "No, I don't like fish.",
+        "Yes, it's on the third floor."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "What did you do there?",
+      "text_ko": "거기서 뭐 했어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "What do you do on Monday?",
+        "Where did you buy it?",
+        "What time is it there?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "We walked along the beach and ate fresh fish.",
+      "text_ko": "해변을 따라 걷고 싱싱한 생선을 먹었어요.",
+      "buildup_chunks": [
+        "ate fresh fish.",
+        "the beach and ate fresh fish.",
+        "We walked along the beach and ate fresh fish."
+      ],
+      "distractors": [
+        "We work at the bank and eat lunch at noon.",
+        "We walk to school every day.",
+        "I'll eat fish tomorrow."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Sounds lovely. Did your kids enjoy the trip?",
+      "text_ko": "좋았겠네요. 아이들도 여행을 즐거워했어요?",
+      "buildup_chunks": [
+        "enjoy the trip?",
+        "Did your kids enjoy the trip?",
+        "Sounds lovely. Did your kids enjoy the trip?"
+      ],
+      "distractors": [
+        "Sounds lovely. Did your car break?",
+        "Sounds bad. Did they cry?",
+        "Did your kids go to the bank?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Yes, they loved it. They want to go again next month.",
+      "text_ko": "네, 정말 좋아했어요. 다음 달에 또 가고 싶대요.",
+      "buildup_chunks": [
+        "again next month.",
+        "want to go again next month.",
+        "They want to go again next month.",
+        "Yes, they loved it. They want to go again next month."
+      ],
+      "distractors": [
+        "Yes, they're at school now.",
+        "No, they don't like fish.",
+        "They went to the bank last month."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "I tried something new. I took a cooking course.",
+      "text_ko": "저는 새로운 걸 해 봤어요. 요리 강좌를 들었어요.",
+      "buildup_chunks": [
+        "a cooking course.",
+        "I took a cooking course.",
+        "I tried something new. I took a cooking course."
+      ],
+      "distractors": [
+        "I tried my old shoes. They were small.",
+        "I take the bus every day.",
+        "I'm cooking dinner now."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Really? Was it your first time?",
+      "text_ko": "정말요? 처음이었어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Really? Was it your first car?",
+        "Really? Is it your birthday?",
+        "Was it a big kitchen?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Yes. I was nervous, but it was a lot of fun.",
+      "text_ko": "네. 긴장했지만 정말 재미있었어요.",
+      "buildup_chunks": [
+        "lot of fun.",
+        "it was a lot of fun.",
+        "was nervous, but it was a lot of fun.",
+        "I was nervous, but it was a lot of fun.",
+        "Yes. I was nervous, but it was a lot of fun."
+      ],
+      "distractors": [
+        "Yes. I was hungry, so I ate lunch.",
+        "No. I've never been there.",
+        "Yes. It's on Friday."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "That's great. Next time, bring us some cookies!",
+      "text_ko": "멋지네요. 다음엔 우리한테 쿠키 좀 가져와요!",
+      "buildup_chunks": [
+        "us some cookies!",
+        "Next time, bring us some cookies!",
+        "That's great. Next time, bring us some cookies!"
+      ],
+      "distractors": [
+        "That's great. Next time, bring us your car!",
+        "That's too bad. Don't cook.",
+        "Sorry. I didn't go to the beach."
+      ]
+    }
+  ]
+}

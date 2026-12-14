@@ -3,5 +3,61 @@
   "week_no": 12,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0220",
+    "w0143",
+    "w0567",
+    "w0679",
+    "w0680",
+    "w0194",
+    "w0209",
+    "w0385",
+    "w0173",
+    "w0649"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W12P01",
+    "W12P02",
+    "W12P03"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 246257,
+    "listen_end_ms": 282237,
+    "segment_seqs": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "reservation은 [레저베이션], va에 강세. under는 [언더], 약하게 빨리.",
+    "retell_keywords": [
+      "kindergarteners",
+      "architects",
+      "engineers",
+      "triangles",
+      "executive admin",
+      "facilitation",
+      "manage the process"
+    ],
+    "retell_guide_ko": "비서가 들어간 팀은 왜 더 잘했나요? 어떤 능력이 합쳐져야 크게 성공한다고 했나요?",
+    "impromptu_topic_en": "Call a hotel and ask if they have a room for this weekend. Ask about the price and breakfast.",
+    "impromptu_topic_ko": "호텔에 전화해서 이번 주말에 방이 있는지 물어보세요. 가격과 조식도 물어보세요.",
+    "writing_prompt_ko": "가 보고 싶은 호텔이나 숙소를 3–5문장으로 써 보세요. 위치, 가격, 좋은 점을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a hotel you want to stay at: location, price, and good points."
+  }
 }

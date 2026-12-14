@@ -3,5 +3,55 @@
   "week_no": 13,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0449",
+    "w0477",
+    "w0501",
+    "w0506",
+    "w0536",
+    "w0546",
+    "w0652",
+    "w0688"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W13P01",
+    "W13P06",
+    "W13P07"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 23297,
+    "listen_end_ms": 188663,
+    "segment_seqs": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      29
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 의사(A)의 질문과 내 대답(B)을 바꿔서도 말해 보세요.",
+    "retell_keywords": [
+      "teaching",
+      "IQ",
+      "motivation",
+      "psychologist",
+      "West Point",
+      "grit",
+      "perseverance"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 강연자는 왜 교실을 떠났고, 연구에서 무엇을 발견했나요?",
+    "impromptu_topic_en": "A coworker looks pale and tired. Ask how they feel and give some advice.",
+    "impromptu_topic_ko": "동료의 안색이 창백하고 피곤해 보여요. 어디가 안 좋은지 묻고 조언해 보세요.",
+    "writing_prompt_ko": "이번 주에 내 몸과 마음 상태가 어땠는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about how your body and mind felt this week."
+  }
 }

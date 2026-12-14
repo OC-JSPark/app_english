@@ -3,5 +3,59 @@
   "week_no": 22,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0377",
+    "w0351",
+    "w0682",
+    "w0726",
+    "w0241",
+    "w0273",
+    "w0764",
+    "w0292"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W22P01",
+    "W22P02",
+    "W22P03"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 383006,
+    "listen_end_ms": 477923,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "proposal [프러포절], po에 강세. a little high [어리를하이], t가 부드러워요.",
+    "retell_keywords": [
+      "three lessons",
+      "social connections",
+      "loneliness",
+      "connected",
+      "healthier",
+      "live longer",
+      "toxic"
+    ],
+    "retell_guide_ko": "관계에 대한 첫째 교훈은 무엇인가요? 외로움은 우리에게 어떤 영향을 준다고 했나요?",
+    "impromptu_topic_en": "A supplier's price went up 20%. Call them and ask for a better price.",
+    "impromptu_topic_ko": "거래처 가격이 20% 올랐어요. 전화해서 더 좋은 가격을 요청해 보세요.",
+    "writing_prompt_ko": "최근에 가격이나 조건을 흥정해 본 경험을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you negotiated a price or condition."
+  }
 }

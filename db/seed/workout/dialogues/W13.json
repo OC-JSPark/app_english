@@ -1,0 +1,194 @@
+{
+  "week_no": 13,
+  "title": "병원에서 증상 말하기",
+  "situation_ko": "며칠째 목이 아프고 열이 나는 민수가 동네 병원에 갑니다. 의사에게 증상과 아프기 시작한 때를 말하고, 약 먹는 방법을 확인합니다.",
+  "role_a_name": "Doctor",
+  "role_a_desc_ko": "동네 병원의 차분한 의사.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "사흘째 목이 아프고 열이 나는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hello, Mr. Kim. What seems to be the problem?",
+      "text_ko": "안녕하세요, 김민수 씨. 어디가 불편하세요?",
+      "buildup_chunks": [
+        "be the problem?",
+        "What seems to be the problem?",
+        "Hello, Mr. Kim. What seems to be the problem?"
+      ],
+      "distractors": [
+        "Hello, Mr. Kim. What size do you wear?",
+        "Hello. Are you ready to order?",
+        "Hello. How can I get to the station?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "I have a sore throat and a fever.",
+      "text_ko": "목이 아프고 열이 있어요.",
+      "buildup_chunks": [
+        "and a fever.",
+        "a sore throat and a fever.",
+        "I have a sore throat and a fever."
+      ],
+      "distractors": [
+        "I have a reservation and a key.",
+        "I have two brothers and a sister.",
+        "I have a meeting at three."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "I see. When did it start?",
+      "text_ko": "그렇군요. 언제부터 그랬어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "I see. When does the bus leave?",
+        "I see. How much is it?",
+        "When did you buy the jacket?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "It started three days ago. I also have a headache.",
+      "text_ko": "사흘 전에 시작됐어요. 머리도 아파요.",
+      "buildup_chunks": [
+        "have a headache.",
+        "I also have a headache.",
+        "It started three days ago. I also have a headache."
+      ],
+      "distractors": [
+        "It started at the corner. Turn left.",
+        "It begins at two o'clock in the park.",
+        "Three days ago, I went to the beach."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Let me take a look. Please open your mouth.",
+      "text_ko": "한번 볼게요. 입을 벌려 보세요.",
+      "buildup_chunks": [
+        "open your mouth.",
+        "Please open your mouth.",
+        "Let me take a look. Please open your mouth."
+      ],
+      "distractors": [
+        "Let me check. Please open the window.",
+        "Let me see. Room twelve-oh-five is free.",
+        "Please close your bag."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Is it serious? I have an important meeting this week.",
+      "text_ko": "심각한가요? 이번 주에 중요한 회의가 있어요.",
+      "buildup_chunks": [
+        "meeting this week.",
+        "have an important meeting this week.",
+        "I have an important meeting this week.",
+        "Is it serious? I have an important meeting this week."
+      ],
+      "distractors": [
+        "Is it on sale? I have a lot of cash.",
+        "Is it far? I have to hurry.",
+        "Is breakfast included?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Don't worry. It's just a bad cold.",
+      "text_ko": "걱정 마세요. 그냥 심한 감기예요.",
+      "buildup_chunks": [
+        "a bad cold.",
+        "It's just a bad cold.",
+        "Don't worry. It's just a bad cold."
+      ],
+      "distractors": [
+        "Don't worry. It's just a big jacket.",
+        "Hurry up! The bus is leaving.",
+        "It's just a bottle of water."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "That's good to hear. Do I need any medicine?",
+      "text_ko": "다행이네요. 약이 필요한가요?",
+      "buildup_chunks": [
+        "need any medicine?",
+        "Do I need any medicine?",
+        "That's good to hear. Do I need any medicine?"
+      ],
+      "distractors": [
+        "That's good to hear. Do I need a ticket?",
+        "That's too bad. I'm sorry.",
+        "Do I need a bigger size?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Yes. Take this medicine three times a day after meals.",
+      "text_ko": "네. 이 약을 하루 세 번 식후에 드세요.",
+      "buildup_chunks": [
+        "day after meals.",
+        "three times a day after meals.",
+        "Take this medicine three times a day after meals.",
+        "Yes. Take this medicine three times a day after meals."
+      ],
+      "distractors": [
+        "Yes. Take this bus three times a day after work.",
+        "Yes. Turn left three times.",
+        "No. Don't eat anything for a week."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Should I stay home from work?",
+      "text_ko": "회사에 안 나가고 집에 있어야 할까요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Should I try it on at work?",
+        "Should I take bus number nine?",
+        "Should I pay in cash?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Yes, rest for two days and drink a lot of water.",
+      "text_ko": "네, 이틀 쉬고 물을 많이 마시세요.",
+      "buildup_chunks": [
+        "lot of water.",
+        "and drink a lot of water.",
+        "for two days and drink a lot of water.",
+        "Yes, rest for two days and drink a lot of water."
+      ],
+      "distractors": [
+        "Yes, walk for two hours and eat a lot of cake.",
+        "No, go to the gym every day.",
+        "Yes, it's two dollars."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Okay, I will. Thank you, doctor.",
+      "text_ko": "네, 그럴게요. 고맙습니다, 선생님.",
+      "buildup_chunks": null,
+      "distractors": [
+        "Okay, I'll take both. Can I pay in cash?",
+        "No, thanks. I'm just looking.",
+        "Okay. See you at the beach!"
+      ]
+    }
+  ]
+}

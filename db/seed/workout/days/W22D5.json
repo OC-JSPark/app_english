@@ -3,5 +3,56 @@
   "week_no": 22,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0501",
+    "w0639",
+    "w0688",
+    "w0694",
+    "w0732",
+    "w0200",
+    "w0294",
+    "w0309"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W22P02",
+    "W22P05",
+    "W22P07"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 393506,
+    "listen_end_ms": 753297,
+    "segment_seqs": [
+      43,
+      47,
+      51,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      79
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 조건을 말할 때 if 절 끝에서 쉬고, 숫자는 강하게.",
+    "retell_keywords": [
+      "loneliness",
+      "quality",
+      "relationships",
+      "lean in",
+      "screen time",
+      "people time",
+      "Mark Twain",
+      "good life"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 좋은 삶은 무엇으로 만들어진다고 했고, 지금 무엇을 해 볼 수 있나요?",
+    "impromptu_topic_en": "You are buying a used car. Negotiate the price, a free repair, and the delivery date.",
+    "impromptu_topic_ko": "중고차를 사려고 해요. 가격, 무료 수리, 인도 날짜를 협상해 보세요.",
+    "writing_prompt_ko": "내 삶에서 소중한 관계 하나와 그 관계를 위해 할 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about an important relationship in your life and what you will do for it."
+  }
 }

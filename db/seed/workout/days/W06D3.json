@@ -3,5 +3,66 @@
   "week_no": 6,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0018",
+    "w0177",
+    "w0783",
+    "w0295",
+    "w0464",
+    "w0629",
+    "w0668",
+    "w0281",
+    "w0345",
+    "w0588",
+    "w0650",
+    "w0227",
+    "w0511",
+    "w0695",
+    "w0591"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W06P06",
+    "W06P07",
+    "W06P02"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 240825,
+    "listen_end_ms": 318490,
+    "segment_seqs": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "autumn의 n은 소리 내지 않아요 [오텀]. favorite은 첫 음절 fa에 강세 [페이버릿].",
+    "retell_keywords": [
+      "neglected space",
+      "tough times",
+      "not alone",
+      "neighbors",
+      "reflection",
+      "matters",
+      "grow"
+    ],
+    "retell_guide_ko": "버려진 공간은 어떻게 바뀌었나요? 이 벽은 결국 무엇에 관한 것이라고 했나요?",
+    "impromptu_topic_en": "Your friend says winter is the best season. You disagree. Explain which season you like and why.",
+    "impromptu_topic_ko": "친구가 겨울이 최고의 계절이라고 해요. 생각이 다르다면 내가 좋아하는 계절과 이유를 말해 보세요.",
+    "writing_prompt_ko": "가장 좋아하는 계절과 그 계절에 하는 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your favorite season and what you do in that season."
+  }
 }

@@ -3,5 +3,59 @@
   "week_no": 18,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0626",
+    "w0477",
+    "w0148",
+    "w0214",
+    "w0386",
+    "w0282",
+    "w0313",
+    "w0302"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W18P05",
+    "W18P04",
+    "W18P06"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 467482,
+    "listen_end_ms": 526918,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "because [비코즈], 빠르면 [커즈]. payment feature [페이먼트 피처].",
+    "retell_keywords": [
+      "stand up",
+      "arms up",
+      "breath",
+      "sigh",
+      "lips",
+      "roll an R",
+      "siren"
+    ],
+    "retell_guide_ko": "강연자는 청중에게 어떤 목소리 준비 운동을 시켰나요? 순서대로 말해 보세요.",
+    "impromptu_topic_en": "Your team wants a big party, but you think a small dinner is better. Disagree politely.",
+    "impromptu_topic_ko": "팀은 큰 파티를 원하지만 나는 작은 저녁 식사가 낫다고 생각해요. 정중하게 반대해 보세요.",
+    "writing_prompt_ko": "어떤 주제에 대한 내 의견과 이유 두 가지를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences giving your opinion on a topic with two reasons."
+  }
 }

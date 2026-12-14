@@ -3,5 +3,58 @@
   "week_no": 23,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0330",
+    "w0786",
+    "w0524",
+    "w0658",
+    "w0377",
+    "w0106",
+    "w0128",
+    "w0257"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W23P06",
+    "W23P07",
+    "W23P05"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 253774,
+    "listen_end_ms": 343926,
+    "segment_seqs": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "in common [인카먼], in과 com을 이어요. helpful [헬프풀].",
+    "retell_keywords": [
+      "researcher",
+      "complete stranger",
+      "no connections",
+      "survival strategy",
+      "real person",
+      "fleeting intimacy"
+    ],
+    "retell_guide_ko": "혼자 여행하는 연구자의 생존 전략은 무엇인가요? '스쳐 가는 친밀감'이란 무엇인가요?",
+    "impromptu_topic_en": "You need to leave a conversation politely to catch a train. End it and exchange contacts.",
+    "impromptu_topic_ko": "기차를 타야 해서 대화를 정중하게 끝내야 해요. 마무리하고 연락처를 교환해 보세요.",
+    "writing_prompt_ko": "모임에서 대화를 자연스럽게 마무리하는 문장 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences you can use to end a conversation naturally at an event."
+  }
 }

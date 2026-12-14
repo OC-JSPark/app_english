@@ -3,5 +3,59 @@
   "week_no": 15,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0122",
+    "w0684",
+    "w0123",
+    "w0474",
+    "w0594",
+    "w0623",
+    "w0264",
+    "w0192"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W15P05",
+    "W15P06",
+    "W15P07"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 219311,
+    "listen_end_ms": 288921,
+    "segment_seqs": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "faster [패스터], cheaper [치퍼]. 비교급 -er은 약하게 [어].",
+    "retell_keywords": [
+      "validation",
+      "employers",
+      "award",
+      "bridge to yet",
+      "praise wisely",
+      "process",
+      "reward"
+    ],
+    "retell_guide_ko": "고용주들은 젊은 직원에 대해 무엇이라고 말했나요? 강연자는 어떻게 칭찬하라고 했나요?",
+    "impromptu_topic_en": "Your flight is canceled the day before the trip. Call your travel partner and make a new plan.",
+    "impromptu_topic_ko": "여행 전날 비행기가 취소됐어요. 같이 가는 친구에게 전화해서 새 계획을 세워 보세요.",
+    "writing_prompt_ko": "여행 준비물 목록과 이유를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what you will pack for a trip and why."
+  }
 }

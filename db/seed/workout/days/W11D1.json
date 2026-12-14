@@ -3,5 +3,61 @@
   "week_no": 11,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0725",
+    "w0040",
+    "w0178",
+    "w0676",
+    "w0718",
+    "w0081",
+    "w0717",
+    "w0722",
+    "w0604",
+    "w0019"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W11P01",
+    "W11P02",
+    "W11P03"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 16257,
+    "listen_end_ms": 86237,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "lost는 [로스트], o를 짧고 둥글게. Excuse me는 [익스큐즈미], cuse를 강하게.",
+    "retell_keywords": [
+      "marshmallow challenge",
+      "design",
+      "on top",
+      "collaborate",
+      "workshop",
+      "planning",
+      "spaghetti"
+    ],
+    "retell_guide_ko": "마시멜로 챌린지는 어떤 과제인가요? 사람들은 보통 어떤 순서로 과제를 진행하나요?",
+    "impromptu_topic_en": "A tourist asks you how to get from your office to the nearest subway station. Explain the way.",
+    "impromptu_topic_ko": "관광객이 회사에서 가장 가까운 지하철역 가는 길을 물어요. 길을 설명해 보세요.",
+    "writing_prompt_ko": "우리 집에서 가장 가까운 역이나 정류장까지 가는 길을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences explaining the way from your home to the nearest station or bus stop."
+  }
 }

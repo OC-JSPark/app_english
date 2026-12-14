@@ -3,5 +3,56 @@
   "week_no": 16,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0202",
+    "w0316",
+    "w0431",
+    "w0536",
+    "w0688",
+    "w0706",
+    "w0751",
+    "w0080"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W16P01",
+    "W16P04",
+    "W16P07"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 300313,
+    "listen_end_ms": 608909,
+    "segment_seqs": [
+      43,
+      47,
+      51,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      79
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 불만은 차분하게, I'm sorry to hear that 같은 공감 표현은 부드럽게.",
+    "retell_keywords": [
+      "game",
+      "effort",
+      "yet",
+      "growth mindset",
+      "kindergarten",
+      "Native American",
+      "letter",
+      "human right"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 성장 마인드셋이 학생들을 어떻게 바꿨나요?",
+    "impromptu_topic_en": "Your package didn't arrive, but the website says it was delivered. Call customer service.",
+    "impromptu_topic_ko": "택배가 안 왔는데 웹사이트에는 배송 완료로 나와요. 고객 센터에 전화해 보세요.",
+    "writing_prompt_ko": "P2(9–16주)에서 가장 자신 있어진 상황과 아직 어려운 상황을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the situations from weeks 9–16 you feel confident in and the ones still hard for you."
+  }
 }

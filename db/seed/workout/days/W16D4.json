@@ -3,5 +3,60 @@
   "week_no": 16,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0600",
+    "w0048",
+    "w0479",
+    "w0502",
+    "w0568",
+    "w0588",
+    "w0011",
+    "w0128"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W16P06",
+    "W16P07",
+    "W16P04"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 544209,
+    "listen_end_ms": 614300,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "umbrella [엄브렐러], brel에 강세. look like는 [룩라익], k와 l을 이어요.",
+    "retell_keywords": [
+      "research",
+      "practice",
+      "effort",
+      "family",
+      "improvement",
+      "abilities",
+      "human right",
+      "yet"
+    ],
+    "retell_guide_ko": "열세 살 소년은 편지에서 무엇을 했고 어떤 변화가 있었다고 했나요? 강연자는 모든 아이에게 무엇이 권리라고 했나요?",
+    "impromptu_topic_en": "A restaurant gave you the wrong order and you are in a hurry. Complain politely and ask for a solution.",
+    "impromptu_topic_ko": "식당에서 주문이 잘못 나왔는데 바빠요. 정중하게 불만을 말하고 해결책을 요청해 보세요.",
+    "writing_prompt_ko": "물건을 묘사하는 문장 3–5개를 써 보세요(크기, 색, 특징).",
+    "writing_prompt_en": "Write 3–5 sentences describing an item: size, color, and special features."
+  }
 }

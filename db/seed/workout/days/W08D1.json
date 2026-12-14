@@ -3,5 +3,67 @@
   "week_no": 8,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0063",
+    "w0719",
+    "w0527",
+    "w0122",
+    "w0451",
+    "w0418",
+    "w0580",
+    "w0434",
+    "w0327",
+    "w0289",
+    "w0224",
+    "w0637",
+    "w0743",
+    "w0090",
+    "w0123"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W08P01",
+    "W08P02",
+    "W08P03"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 211853,
+    "listen_end_ms": 262027,
+    "segment_seqs": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "weekend는 앞 week에 강세 [위켄드]. went to는 t가 겹쳐 [웬투]처럼 한 번만 발음.",
+    "retell_keywords": [
+      "miss you",
+      "walks away",
+      "dating",
+      "wedding",
+      "invitation",
+      "don't remember",
+      "memory",
+      "lollipop moment"
+    ],
+    "retell_guide_ko": "그녀는 떠나면서 어떤 말을 덧붙였나요? 강연자는 그 일을 기억했나요?",
+    "impromptu_topic_en": "Your friend asks about your last vacation. Tell them where you went and what you did.",
+    "impromptu_topic_ko": "친구가 지난 휴가에 대해 물어요. 어디에 가서 무엇을 했는지 말해 보세요.",
+    "writing_prompt_ko": "지난 주말에 한 일을 3–5문장으로 써 보세요(과거형으로).",
+    "writing_prompt_en": "Write 3–5 sentences about what you did last weekend (use the past tense)."
+  }
 }

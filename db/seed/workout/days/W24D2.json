@@ -3,5 +3,59 @@
   "week_no": 24,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0553",
+    "w0533",
+    "w0302",
+    "w0313",
+    "w0678",
+    "w0390",
+    "w0170",
+    "w0660"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W24P03",
+    "W24P04",
+    "W24P02"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 427271,
+    "listen_end_ms": 532393,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "achievement [어치브먼트], chieve에 강세. doubled [더블드].",
+    "retell_keywords": [
+      "unwritten rules",
+      "culture",
+      "walking",
+      "glance",
+      "look away",
+      "excuse me",
+      "breaking the rules"
+    ],
+    "retell_guide_ko": "낯선 사람과 마주칠 때 어떤 보이지 않는 규칙이 있나요? 문화마다 어떻게 다른가요?",
+    "impromptu_topic_en": "The interviewer asks about your biggest achievement. Explain what you did and the result.",
+    "impromptu_topic_ko": "면접관이 가장 큰 성과를 물어요. 무엇을 했고 결과가 어땠는지 설명해 보세요.",
+    "writing_prompt_ko": "내가 자랑스러운 성과 하나를 3–5문장으로 써 보세요(상황, 행동, 결과).",
+    "writing_prompt_en": "Write 3–5 sentences about an achievement you're proud of: situation, action, and result."
+  }
 }

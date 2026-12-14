@@ -3,5 +3,61 @@
   "week_no": 9,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0682",
+    "w0129",
+    "w0082",
+    "w0144",
+    "w0587",
+    "w0147",
+    "w0531",
+    "w0070",
+    "w0145",
+    "w0447"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W09P06",
+    "W09P07",
+    "W09P04"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 152260,
+    "listen_end_ms": 199240,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "for here or to go는 or에서 올렸다가 to go에서 내려요(↗↘). bill의 l은 혀끝을 윗니 뒤에.",
+    "retell_keywords": [
+      "save",
+      "utilities",
+      "live little",
+      "edit",
+      "shirt",
+      "let it go",
+      "think before we buy"
+    ],
+    "retell_guide_ko": "작은 공간을 사서 무엇을 아꼈나요? 작게 살려면 어떻게 해야 한다고 했나요?",
+    "impromptu_topic_en": "Your food is cold and late. Talk to the server and ask for a solution.",
+    "impromptu_topic_ko": "음식이 식었고 늦게 나왔어요. 직원에게 말하고 해결책을 요청해 보세요.",
+    "writing_prompt_ko": "식당에서 주문할 때 쓸 수 있는 문장 3–5개를 써 보세요(메뉴, 옵션, 계산).",
+    "writing_prompt_en": "Write 3–5 sentences you can use when ordering at a restaurant (menu, options, paying)."
+  }
 }

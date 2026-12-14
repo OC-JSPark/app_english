@@ -1,0 +1,201 @@
+{
+  "week_no": 12,
+  "title": "호텔 체크인과 식당 예약",
+  "situation_ko": "출장으로 부산에 간 민수가 호텔에 체크인합니다. 예약을 확인하고 조식·체크아웃 시간을 물은 뒤, 방을 바꾸고 다음 날 저녁 식당 자리도 예약합니다.",
+  "role_a_name": "Receptionist",
+  "role_a_desc_ko": "호텔 프런트 직원. 친절하고 빠르다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "이틀 동안 출장 온 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Good evening. Welcome to the Ocean Hotel.",
+      "text_ko": "안녕하세요. 오션 호텔에 오신 걸 환영합니다.",
+      "buildup_chunks": [
+        "the Ocean Hotel.",
+        "Welcome to the Ocean Hotel.",
+        "Good evening. Welcome to the Ocean Hotel."
+      ],
+      "distractors": [
+        "Good evening. Welcome to the bank.",
+        "Good morning. Are you ready to order?",
+        "Goodbye. Have a nice trip."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Hi. I have a reservation under Kim Minsu.",
+      "text_ko": "안녕하세요. 김민수 이름으로 예약했어요.",
+      "buildup_chunks": [
+        "under Kim Minsu.",
+        "have a reservation under Kim Minsu.",
+        "I have a reservation under Kim Minsu.",
+        "Hi. I have a reservation under Kim Minsu."
+      ],
+      "distractors": [
+        "Hi. I have a brother named Kim Minsu.",
+        "Hi. I'm looking for a jacket.",
+        "I have a meeting at the bank."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Let me check. Yes, a double room for two nights.",
+      "text_ko": "확인해 볼게요. 네, 더블룸 2박이네요.",
+      "buildup_chunks": [
+        "for two nights.",
+        "a double room for two nights.",
+        "Yes, a double room for two nights.",
+        "Let me check. Yes, a double room for two nights."
+      ],
+      "distractors": [
+        "Let me cook. Yes, a hamburger for two.",
+        "Let me see. It's on sale today.",
+        "Yes, the bus comes in two minutes."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "That's right. Is breakfast included?",
+      "text_ko": "맞아요. 조식 포함인가요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "That's right. Is the soup hot?",
+        "That's wrong. I'm a teacher.",
+        "Is the museum far from here?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Yes. Breakfast is from seven to ten on the second floor.",
+      "text_ko": "네. 조식은 2층에서 7시부터 10시까지예요.",
+      "buildup_chunks": [
+        "the second floor.",
+        "to ten on the second floor.",
+        "is from seven to ten on the second floor.",
+        "Breakfast is from seven to ten on the second floor.",
+        "Yes. Breakfast is from seven to ten on the second floor."
+      ],
+      "distractors": [
+        "Yes. The bus is from seven to ten on the bridge.",
+        "No. Breakfast is in my bag.",
+        "Yes. It's eighty dollars."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Great. And what time is check-out?",
+      "text_ko": "좋네요. 체크아웃은 몇 시예요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Great. And what size is check-out?",
+        "Great. How much is the jacket?",
+        "What time is your birthday?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "It's at eleven. Here is your room key.",
+      "text_ko": "11시예요. 여기 방 열쇠입니다.",
+      "buildup_chunks": [
+        "your room key.",
+        "Here is your room key.",
+        "It's at eleven. Here is your room key."
+      ],
+      "distractors": [
+        "It's at eleven. Here is your soup.",
+        "It's eleven dollars. Cash only.",
+        "It's on the corner. Turn left."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Thanks. Could I get a room on a higher floor?",
+      "text_ko": "고마워요. 더 높은 층 방으로 받을 수 있을까요?",
+      "buildup_chunks": [
+        "a higher floor?",
+        "a room on a higher floor?",
+        "Could I get a room on a higher floor?",
+        "Thanks. Could I get a room on a higher floor?"
+      ],
+      "distractors": [
+        "Thanks. Could I get a hamburger with cheese?",
+        "Thanks. Could I try it on?",
+        "Could I get off at the bridge?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Let me see. Room twelve-oh-five is free.",
+      "text_ko": "확인해 볼게요. 1205호가 비어 있어요.",
+      "buildup_chunks": [
+        "twelve-oh-five is free.",
+        "Room twelve-oh-five is free.",
+        "Let me see. Room twelve-oh-five is free."
+      ],
+      "distractors": [
+        "Let me see. The soup is free today.",
+        "Let me see. The bus is late.",
+        "Room twelve is my office."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Perfect. Can you also book a table for dinner tomorrow?",
+      "text_ko": "좋아요. 내일 저녁 식당 자리도 예약해 줄 수 있어요?",
+      "buildup_chunks": [
+        "for dinner tomorrow?",
+        "book a table for dinner tomorrow?",
+        "Can you also book a table for dinner tomorrow?",
+        "Perfect. Can you also book a table for dinner tomorrow?"
+      ],
+      "distractors": [
+        "Perfect. Can you also book a bus for my dog?",
+        "Perfect. Can you cook dinner for me?",
+        "I'll take both. Can I pay in cash?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Sure. For how many people, and what time?",
+      "text_ko": "물론이죠. 몇 분이고, 몇 시로 할까요?",
+      "buildup_chunks": [
+        "and what time?",
+        "how many people, and what time?",
+        "For how many people, and what time?",
+        "Sure. For how many people, and what time?"
+      ],
+      "distractors": [
+        "Sure. How many stops is it?",
+        "Sure. What size do you wear?",
+        "How many brothers do you have?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "For two people at seven, please. Thank you!",
+      "text_ko": "두 명, 일곱 시로 부탁해요. 고마워요!",
+      "buildup_chunks": [
+        "Thank you!",
+        "For two people at seven, please. Thank you!"
+      ],
+      "distractors": [
+        "For two stops at the bridge, please.",
+        "Two hamburgers, no cheese, please.",
+        "Medium, please. Where is the fitting room?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "week_no": 21,
+  "title": "짧은 발표와 질의응답",
+  "situation_ko": "민수가 팀 주간 회의에서 새 모바일 앱 기능을 5분 동안 발표합니다. 발표 순서를 안내하고 핵심을 설명한 뒤, 팀장 그레이스의 질문에 답합니다.",
+  "role_a_name": "Grace",
+  "role_a_desc_ko": "디지털 서비스팀 팀장. 발표를 듣고 질문한다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "새 기능을 발표하는 담당자(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "B",
+      "text_en": "Good morning, everyone. Thank you for coming.",
+      "text_ko": "안녕하세요, 여러분. 와 주셔서 감사합니다.",
+      "buildup_chunks": [
+        "you for coming.",
+        "Thank you for coming.",
+        "Good morning, everyone. Thank you for coming."
+      ],
+      "distractors": [
+        "Good morning, everyone. Thank you for the soup.",
+        "Good night. See you tomorrow.",
+        "Good morning. Are you ready to order?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Today I'd like to talk about our new savings feature.",
+      "text_ko": "오늘은 새 저축 기능에 대해 말씀드리려고 해요.",
+      "buildup_chunks": [
+        "new savings feature.",
+        "talk about our new savings feature.",
+        "I'd like to talk about our new savings feature.",
+        "Today I'd like to talk about our new savings feature."
+      ],
+      "distractors": [
+        "Today I'd like to talk about my sore throat.",
+        "Today I'd like a hamburger and a salad.",
+        "Today we have tomato soup."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Great. How long will it take?",
+      "text_ko": "좋아요. 얼마나 걸릴까요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Great. How long is your hair?",
+        "Great. How much is it?",
+        "How far is the station?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "About five minutes. First, I'll explain the problem.",
+      "text_ko": "5분 정도요. 먼저 문제를 설명할게요.",
+      "buildup_chunks": [
+        "explain the problem.",
+        "First, I'll explain the problem.",
+        "About five minutes. First, I'll explain the problem."
+      ],
+      "distractors": [
+        "About five dollars. First, I'll pay in cash.",
+        "About thirty minutes on foot.",
+        "Five stops. Get off at the bridge."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "B",
+      "text_en": "Many young customers find it hard to save money.",
+      "text_ko": "많은 젊은 고객이 돈을 모으기 어려워해요.",
+      "buildup_chunks": [
+        "to save money.",
+        "find it hard to save money.",
+        "Many young customers find it hard to save money."
+      ],
+      "distractors": [
+        "Many young customers find it hard to eat soup.",
+        "Many customers lost their umbrellas.",
+        "My team is great."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Next, let me show you how the feature works.",
+      "text_ko": "다음으로, 기능이 어떻게 작동하는지 보여 드릴게요.",
+      "buildup_chunks": [
+        "the feature works.",
+        "show you how the feature works.",
+        "Next, let me show you how the feature works."
+      ],
+      "distractors": [
+        "Next, let me show you how the soup tastes.",
+        "Next, turn left at the corner.",
+        "Let me check. Yes, a double room."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "B",
+      "text_en": "Every time you pay, the app saves a little money.",
+      "text_ko": "결제할 때마다 앱이 돈을 조금씩 모아 줘요.",
+      "buildup_chunks": [
+        "a little money.",
+        "the app saves a little money.",
+        "time you pay, the app saves a little money.",
+        "Every time you pay, the app saves a little money."
+      ],
+      "distractors": [
+        "Every time you eat, the app cooks a little soup.",
+        "Every Tuesday and Thursday at seven.",
+        "Every weekend I play soccer."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "A",
+      "text_en": "Interesting. Do users need to set it up?",
+      "text_ko": "흥미롭네요. 사용자가 설정해야 하나요?",
+      "buildup_chunks": [
+        "set it up?",
+        "users need to set it up?",
+        "Do users need to set it up?",
+        "Interesting. Do users need to set it up?"
+      ],
+      "distractors": [
+        "Interesting. Do users need to try it on?",
+        "Do I need any medicine?",
+        "Do I need to sign up in advance?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "B",
+      "text_en": "Yes, but it only takes one minute.",
+      "text_ko": "네, 그런데 1분밖에 안 걸려요.",
+      "buildup_chunks": [
+        "takes one minute.",
+        "but it only takes one minute.",
+        "Yes, but it only takes one minute."
+      ],
+      "distractors": [
+        "Yes, but it only takes one bus.",
+        "Yes, it's about thirty minutes on foot.",
+        "No, I don't have a minute."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "To sum up, it's simple, and it helps people save.",
+      "text_ko": "요약하면, 간단하고 사람들이 저축하도록 도와줘요.",
+      "buildup_chunks": [
+        "helps people save.",
+        "simple, and it helps people save.",
+        "sum up, it's simple, and it helps people save.",
+        "To sum up, it's simple, and it helps people save."
+      ],
+      "distractors": [
+        "To sum up, it's spicy, and everyone loves it.",
+        "To sum up, I lost my umbrella.",
+        "Basically, they want to change the design."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Thanks, Minsu. When can we launch it?",
+      "text_ko": "고마워요, 민수 씨. 언제 출시할 수 있어요?",
+      "buildup_chunks": [
+        "we launch it?",
+        "When can we launch it?",
+        "Thanks, Minsu. When can we launch it?"
+      ],
+      "distractors": [
+        "Thanks, Minsu. When can we eat it?",
+        "When did it start?",
+        "When will she be back?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "If testing goes well, we can launch it next month.",
+      "text_ko": "테스트가 잘되면 다음 달에 출시할 수 있어요.",
+      "buildup_chunks": [
+        "it next month.",
+        "we can launch it next month.",
+        "testing goes well, we can launch it next month.",
+        "If testing goes well, we can launch it next month."
+      ],
+      "distractors": [
+        "If the weather is good, let's go skiing.",
+        "If you are hungry, we can eat next month.",
+        "Next month is my birthday."
+      ]
+    }
+  ]
+}

@@ -3,5 +3,59 @@
   "week_no": 22,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0277",
+    "w0521",
+    "w0006",
+    "w0208",
+    "w0537",
+    "w0599",
+    "w0016",
+    "w0172"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W22P03",
+    "W22P04",
+    "W22P05"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 485714,
+    "listen_end_ms": 585964,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "thousand [싸우전드], th는 혀를 이 사이에. budget [버짓], bud에 강세.",
+    "retell_keywords": [
+      "quality",
+      "close relationships",
+      "conflict",
+      "marriages",
+      "divorce",
+      "warm relationships",
+      "protective"
+    ],
+    "retell_guide_ko": "관계에서 중요한 것은 수인가요, 질인가요? 갈등이 많은 관계는 건강에 어떤 영향을 주나요?",
+    "impromptu_topic_en": "Your friend wants to sell you a used bike. Ask questions and agree on a price.",
+    "impromptu_topic_ko": "친구가 중고 자전거를 팔려고 해요. 질문을 하고 가격을 합의해 보세요.",
+    "writing_prompt_ko": "회사나 가게에 제안하고 싶은 조건 하나를 이유와 함께 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences proposing a condition to a company or shop, with reasons."
+  }
 }

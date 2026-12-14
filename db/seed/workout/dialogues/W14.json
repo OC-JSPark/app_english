@@ -1,0 +1,207 @@
+{
+  "week_no": 14,
+  "title": "전화로 문의하기",
+  "situation_ko": "민수가 동네 헬스장에 전화해 운영 시간과 회원권 가격, 수업 신청 방법을 문의합니다. 잘 못 알아들은 부분은 다시 말해 달라고 합니다.",
+  "role_a_name": "Staff",
+  "role_a_desc_ko": "헬스장 안내 직원. 말이 조금 빠르다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "퇴근 후 운동을 시작하려는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Thank you for calling City Gym. How can I help you?",
+      "text_ko": "시티 헬스장입니다. 무엇을 도와드릴까요?",
+      "buildup_chunks": [
+        "I help you?",
+        "How can I help you?",
+        "Thank you for calling City Gym. How can I help you?"
+      ],
+      "distractors": [
+        "Thank you for calling. Are you ready to order?",
+        "Hello, what seems to be the problem?",
+        "Welcome to the Ocean Hotel."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Hi. I'm calling to ask about your hours.",
+      "text_ko": "안녕하세요. 운영 시간을 여쭤보려고 전화했어요.",
+      "buildup_chunks": [
+        "about your hours.",
+        "calling to ask about your hours.",
+        "I'm calling to ask about your hours.",
+        "Hi. I'm calling to ask about your hours."
+      ],
+      "distractors": [
+        "Hi. I'm calling to order a hamburger.",
+        "Hi. I have a sore throat.",
+        "Hi. I'm looking for a jacket."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "We're open from six a.m. to eleven p.m.",
+      "text_ko": "오전 6시부터 오후 11시까지 열어요.",
+      "buildup_chunks": [
+        "to eleven p.m.",
+        "We're open from six a.m. to eleven p.m."
+      ],
+      "distractors": [
+        "We're closed on the second floor.",
+        "It's about thirty minutes on foot.",
+        "Take this medicine twice a day."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Sorry, could you say that again, please?",
+      "text_ko": "죄송한데, 다시 한번 말씀해 주시겠어요?",
+      "buildup_chunks": [
+        "that again, please?",
+        "could you say that again, please?",
+        "Sorry, could you say that again, please?"
+      ],
+      "distractors": [
+        "Sorry, could you cook that again, please?",
+        "Sorry, I'll take both.",
+        "Could I get a room on a higher floor?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Sure. Six in the morning to eleven at night.",
+      "text_ko": "네. 아침 6시부터 밤 11시까지요.",
+      "buildup_chunks": [
+        "eleven at night.",
+        "the morning to eleven at night.",
+        "Six in the morning to eleven at night.",
+        "Sure. Six in the morning to eleven at night."
+      ],
+      "distractors": [
+        "Sure. Six people at eleven, please.",
+        "Sure. Turn left at the corner.",
+        "Sure. It's on sale."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Thanks. How much is a monthly membership?",
+      "text_ko": "고마워요. 한 달 회원권은 얼마예요?",
+      "buildup_chunks": [
+        "a monthly membership?",
+        "How much is a monthly membership?",
+        "Thanks. How much is a monthly membership?"
+      ],
+      "distractors": [
+        "Thanks. How many stops is it?",
+        "Thanks. What size do you wear?",
+        "How much is a bottle of water?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "It's fifty dollars a month, or five hundred for a year.",
+      "text_ko": "한 달에 50달러, 1년은 500달러예요.",
+      "buildup_chunks": [
+        "for a year.",
+        "or five hundred for a year.",
+        "dollars a month, or five hundred for a year.",
+        "It's fifty dollars a month, or five hundred for a year."
+      ],
+      "distractors": [
+        "It's fifty minutes by bus.",
+        "It's eighty dollars. It was one hundred.",
+        "It started three days ago."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Do you have any yoga classes for beginners?",
+      "text_ko": "초보자를 위한 요가 수업이 있어요?",
+      "buildup_chunks": [
+        "classes for beginners?",
+        "have any yoga classes for beginners?",
+        "Do you have any yoga classes for beginners?"
+      ],
+      "distractors": [
+        "Do you have any jackets for winter?",
+        "Do you have a reservation?",
+        "Do I need any medicine?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Yes, every Tuesday and Thursday evening at seven.",
+      "text_ko": "네, 매주 화요일과 목요일 저녁 7시에 있어요.",
+      "buildup_chunks": [
+        "evening at seven.",
+        "Tuesday and Thursday evening at seven.",
+        "Yes, every Tuesday and Thursday evening at seven."
+      ],
+      "distractors": [
+        "Yes, every bus stops at the bridge.",
+        "Yes, breakfast is from seven to ten.",
+        "No, I don't like yoga."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Great. Do I need to sign up in advance?",
+      "text_ko": "좋아요. 미리 신청해야 하나요?",
+      "buildup_chunks": [
+        "up in advance?",
+        "need to sign up in advance?",
+        "Do I need to sign up in advance?",
+        "Great. Do I need to sign up in advance?"
+      ],
+      "distractors": [
+        "Great. Do I need to pay in cash?",
+        "Great. Should I stay home from work?",
+        "Do I need a bigger size?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Yes. You can sign up online or at the front desk.",
+      "text_ko": "네. 온라인이나 안내 데스크에서 신청할 수 있어요.",
+      "buildup_chunks": [
+        "the front desk.",
+        "online or at the front desk.",
+        "can sign up online or at the front desk.",
+        "You can sign up online or at the front desk.",
+        "Yes. You can sign up online or at the front desk."
+      ],
+      "distractors": [
+        "Yes. You can get off at City Hall.",
+        "Yes. You can try it on over there.",
+        "No. You can't sit here."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Perfect. I'll visit tomorrow after work. Thanks!",
+      "text_ko": "좋아요. 내일 퇴근 후에 갈게요. 고마워요!",
+      "buildup_chunks": [
+        "Thanks!",
+        "Perfect. I'll visit tomorrow after work. Thanks!"
+      ],
+      "distractors": [
+        "Perfect. I'll take the medicine tomorrow.",
+        "Perfect. For two people at seven.",
+        "No thanks. I'm just looking."
+      ]
+    }
+  ]
+}

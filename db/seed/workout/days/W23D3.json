@@ -3,5 +3,60 @@
   "week_no": 23,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0346",
+    "w0192",
+    "w0181",
+    "w0719",
+    "w0356",
+    "w0161",
+    "w0519",
+    "w0450"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W23P05",
+    "W23P04",
+    "W23P06"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 172862,
+    "listen_end_ms": 251921,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "What brings you [왓브링쥬], s와 y가 [쥬]로 이어져요.",
+    "retell_keywords": [
+      "daughter",
+      "friendly",
+      "intentions",
+      "senses",
+      "fears",
+      "liberates",
+      "categories",
+      "bias"
+    ],
+    "retell_guide_ko": "강연자는 왜 길에서 사람들에게 인사하나요? 두려움 대신 감각을 쓰면 어떤 점이 좋은가요?",
+    "impromptu_topic_en": "At a networking event, find something in common with someone and keep the conversation going.",
+    "impromptu_topic_ko": "네트워킹 행사에서 공통점을 찾아 대화를 이어 가 보세요.",
+    "writing_prompt_ko": "나를 소개할 때 상대가 흥미를 느낄 만한 이야기 3–5가지를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about yourself that might interest someone you just met."
+  }
 }

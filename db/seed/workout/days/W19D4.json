@@ -3,5 +3,58 @@
   "week_no": 19,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0491",
+    "w0418",
+    "w0437",
+    "w0599",
+    "w0143",
+    "w0038",
+    "w0088",
+    "w0157"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W19P06",
+    "W19P07",
+    "W19P02"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 314730,
+    "listen_end_ms": 374897,
+    "segment_seqs": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "숫자를 끊어 읽기: 010 / 2345 / 6789. zero는 [제로] 또는 [오우].",
+    "retell_keywords": [
+      "something to learn",
+      "opinion",
+      "expert",
+      "journalists",
+      "who what when",
+      "simple question"
+    ],
+    "retell_guide_ko": "모든 대화에 어떤 마음으로 들어가라고 했나요? 질문은 어떻게 시작하라고 했나요?",
+    "impromptu_topic_en": "You can't hear the caller well because of noise. Ask them to repeat and check the details.",
+    "impromptu_topic_ko": "주변이 시끄러워 상대 말을 잘 못 들었어요. 다시 말해 달라고 하고 내용을 확인해 보세요.",
+    "writing_prompt_ko": "전화 통화에서 어려운 점과 해결 방법을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what is hard for you on the phone and how you handle it."
+  }
 }

@@ -3,5 +3,63 @@
   "week_no": 7,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0172",
+    "w0035",
+    "w0363",
+    "w0611",
+    "w0258",
+    "w0278",
+    "w0174",
+    "w0037",
+    "w0397",
+    "w0437",
+    "w0052",
+    "w0508",
+    "w0009",
+    "w0097",
+    "w0766"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W07P01",
+    "W07P05",
+    "W07P07"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 28140,
+    "listen_end_ms": 215726,
+    "segment_seqs": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      16,
+      19,
+      22,
+      25,
+      28
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. Is there ~ ↗ 질문과 There's ~ ↘ 대답의 억양 차이를 살려 보세요.",
+    "retell_keywords": [
+      "leader",
+      "university",
+      "girl",
+      "lollipop",
+      "registration",
+      "embarrassed",
+      "home",
+      "four years"
+    ],
+    "retell_guide_ko": "이번 주 강연 이야기를 처음부터 다시 말해 보세요. 막대사탕 하나가 그녀에게 어떤 의미였나요?",
+    "impromptu_topic_en": "Describe your dream neighborhood. What places are near your home?",
+    "impromptu_topic_ko": "꿈꾸는 동네를 설명해 보세요. 집 근처에 어떤 장소들이 있나요?",
+    "writing_prompt_ko": "이번 주에 동네에서 한 일 3–5가지를 써 보세요(장소 포함).",
+    "writing_prompt_en": "Write 3–5 sentences about what you did in your neighborhood this week, including places."
+  }
 }

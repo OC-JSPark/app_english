@@ -3,5 +3,5 @@
   "week_no": 12,
   "day_no": 7,
   "type": "rest",
-  "is_ready": false
+  "is_ready": true
 }

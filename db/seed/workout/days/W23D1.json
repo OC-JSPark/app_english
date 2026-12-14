@@ -3,5 +3,60 @@
   "week_no": 23,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0275",
+    "w0703",
+    "w0767",
+    "w0283",
+    "w0663",
+    "w0208",
+    "w0055",
+    "w0672"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W23P01",
+    "W23P02",
+    "W23P03"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 19530,
+    "listen_end_ms": 73454,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "first time [퍼스타임], t가 하나로 이어져요. conference [칸퍼런스], con에 강세.",
+    "retell_keywords": [
+      "hello",
+      "how are you",
+      "meaningless",
+      "I see you",
+      "strangers",
+      "eye contact",
+      "stories",
+      "profound"
+    ],
+    "retell_guide_ko": "'안녕하세요, 잘 지내요?' 같은 말은 사실 무슨 뜻이라고 했나요? 강연자는 낯선 사람과 무엇을 하나요?",
+    "impromptu_topic_en": "You are at a friend's wedding and don't know anyone at your table. Start a conversation.",
+    "impromptu_topic_ko": "친구 결혼식 테이블에 아는 사람이 없어요. 옆 사람에게 대화를 시작해 보세요.",
+    "writing_prompt_ko": "처음 만난 사람에게 할 수 있는 질문 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 questions you can ask someone you just met."
+  }
 }

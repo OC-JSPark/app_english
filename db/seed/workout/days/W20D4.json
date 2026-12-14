@@ -3,5 +3,59 @@
   "week_no": 20,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0322",
+    "w0438",
+    "w0449",
+    "w0477",
+    "w0482",
+    "w0501",
+    "w0589",
+    "w0601"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W20P06",
+    "W20P07",
+    "W20P05"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 618997,
+    "listen_end_ms": 674397,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Basically [베이시클리], ba에 강세, cal은 거의 안 들려요. exactly [이그잭틀리].",
+    "retell_keywords": [
+      "understand",
+      "reply",
+      "be brief",
+      "hidden amazing thing",
+      "host",
+      "mouth shut",
+      "amazed"
+    ],
+    "retell_guide_ko": "우리 대부분은 어떤 의도로 듣는다고 했나요? 강연자는 모든 사람에 대해 어떻게 생각하며 자랐나요?",
+    "impromptu_topic_en": "A client sent a long email with many requests. Explain the three most important points to a coworker.",
+    "impromptu_topic_ko": "고객이 요청이 많은 긴 이메일을 보냈어요. 동료에게 가장 중요한 세 가지를 설명해 보세요.",
+    "writing_prompt_ko": "누군가에게 일정을 제안하는 짧은 이메일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write a short 3–5 sentence email proposing a meeting time to someone."
+  }
 }

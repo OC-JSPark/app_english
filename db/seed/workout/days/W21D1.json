@@ -3,5 +3,59 @@
   "week_no": 21,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0462",
+    "w0688",
+    "w0672",
+    "w0479",
+    "w0588",
+    "w0458",
+    "w0275",
+    "w0546"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W21P01",
+    "W21P02",
+    "W21P03"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 12756,
+    "listen_end_ms": 104048,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "I'd like to는 [아이드라익투], d를 약하게. feature [피처], fea에 강세.",
+    "retell_keywords": [
+      "healthy",
+      "happy",
+      "life goals",
+      "get rich",
+      "work harder",
+      "remember the past",
+      "forget"
+    ],
+    "retell_guide_ko": "젊은 세대는 인생의 큰 목표가 무엇이라고 답했나요? 과거를 기억해서 얻은 정보는 왜 정확하지 않나요?",
+    "impromptu_topic_en": "Give a one-minute presentation about your hometown: start, main points, and ending.",
+    "impromptu_topic_ko": "고향에 대한 1분 발표를 해 보세요. 시작, 핵심 내용, 마무리를 넣어 보세요.",
+    "writing_prompt_ko": "발표를 시작할 때 쓸 문장 3–5개를 써 보세요(인사, 주제, 순서).",
+    "writing_prompt_en": "Write 3–5 sentences to start a presentation: greeting, topic, and order."
+  }
 }

@@ -3,5 +3,67 @@
   "week_no": 5,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0533",
+    "w0516",
+    "w0264",
+    "w0200",
+    "w0710",
+    "w0273",
+    "w0358",
+    "w0763",
+    "w0239",
+    "w0731",
+    "w0490",
+    "w0520",
+    "w0245",
+    "w0568",
+    "w0653"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W05P01",
+    "W05P02",
+    "W05P03"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 16220,
+    "listen_end_ms": 90555,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "free는 [f] 소리예요. 윗니를 아랫입술에 살짝 대고 바람을 내보내세요. 'Saturday'는 첫 음절 Sat에 강세.",
+    "retell_keywords": [
+      "people",
+      "neighbors",
+      "lives",
+      "wisdom",
+      "public spaces",
+      "questions",
+      "share",
+      "New Orleans"
+    ],
+    "retell_guide_ko": "강연자는 이웃과 공공장소에 대해 어떤 질문을 했나요? 그녀가 사는 도시는 어디이고, 어떤 느낌인가요?",
+    "impromptu_topic_en": "A friend asks you to go to a concert on Friday night, but you have plans. Say no politely and suggest another day.",
+    "impromptu_topic_ko": "친구가 금요일 밤 콘서트에 가자고 하는데 선약이 있어요. 정중하게 거절하고 다른 날을 제안해 보세요.",
+    "writing_prompt_ko": "이번 주말 계획을 3–5문장으로 써 보세요. 언제, 어디서, 누구와 무엇을 하는지 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your plans for this weekend: when, where, with whom, and what."
+  }
 }

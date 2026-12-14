@@ -3,5 +3,59 @@
   "week_no": 13,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0488",
+    "w0233",
+    "w0250",
+    "w0712",
+    "w0476",
+    "w0037",
+    "w0416",
+    "w0272"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W13P03",
+    "W13P04",
+    "W13P02"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 50330,
+    "listen_end_ms": 121330,
+    "segment_seqs": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "headache는 [헤데익], ache는 [에익]. three days ago는 [쓰리데이저고우]처럼 이어요.",
+    "retell_keywords": [
+      "smartest kids",
+      "not impossible",
+      "work hard",
+      "motivation",
+      "psychology",
+      "IQ",
+      "psychologist"
+    ],
+    "retell_guide_ko": "강연자는 학생들이 무엇을 하면 배울 수 있다고 믿었나요? 교육에 필요한 것은 무엇이라고 결론 내렸나요?",
+    "impromptu_topic_en": "Call a clinic to make an appointment. Explain your symptoms and ask for the earliest time.",
+    "impromptu_topic_ko": "병원에 전화해 진료 예약을 해요. 증상을 말하고 가장 빠른 시간을 물어보세요.",
+    "writing_prompt_ko": "건강을 위해 하는 일 3–5가지를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about things you do to stay healthy."
+  }
 }

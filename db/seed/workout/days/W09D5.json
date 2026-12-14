@@ -3,5 +3,58 @@
   "week_no": 9,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0454",
+    "w0664",
+    "w0675",
+    "w0627",
+    "w0207",
+    "w0195",
+    "w0600",
+    "w0268",
+    "w0331",
+    "w0413"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W09P02",
+    "W09P05",
+    "W09P07"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 22260,
+    "listen_end_ms": 197240,
+    "segment_seqs": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17,
+      20,
+      23,
+      26,
+      29
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. Can I ~? 요청은 끝을 올리고, please는 부드럽게 붙여요.",
+    "retell_keywords": [
+      "box",
+      "space",
+      "stuff",
+      "storage",
+      "happiness",
+      "less",
+      "freedom",
+      "apartment"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 강연자는 왜 '적은 것이 더 많을 수 있다'고 말하나요?",
+    "impromptu_topic_en": "You and a friend want to share one dessert. Discuss and order something you both like.",
+    "impromptu_topic_ko": "친구와 디저트 하나를 나눠 먹으려 해요. 의논해서 둘 다 좋아하는 것을 주문해 보세요.",
+    "writing_prompt_ko": "최근에 먹은 맛있는 음식 하나를 3–5문장으로 써 보세요. 어디서, 누구와, 맛이 어땠는지.",
+    "writing_prompt_en": "Write 3–5 sentences about a delicious meal you had recently: where, with whom, and how it tasted."
+  }
 }

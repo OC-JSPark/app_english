@@ -3,5 +3,55 @@
   "week_no": 20,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0638",
+    "w0718",
+    "w0732",
+    "w0751",
+    "w0758",
+    "w0789",
+    "w0006",
+    "w0031"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W20P02",
+    "W20P04",
+    "W20P06"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 400763,
+    "listen_end_ms": 667597,
+    "segment_seqs": [
+      43,
+      47,
+      51,
+      55,
+      59,
+      63,
+      67,
+      71,
+      75,
+      79
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 요일과 시간(Tuesday at two, Wednesday at ten)을 정확하게.",
+    "retell_keywords": [
+      "multitask",
+      "learn",
+      "questions",
+      "flow",
+      "experience",
+      "listen",
+      "be brief"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 더 좋은 대화를 위한 10가지 방법 중 가장 중요한 것은 무엇인가요?",
+    "impromptu_topic_en": "Explain your schedule for next week to your boss, including one meeting you need to move.",
+    "impromptu_topic_ko": "다음 주 일정을 상사에게 설명하고, 옮겨야 하는 회의 하나도 말해 보세요.",
+    "writing_prompt_ko": "지난 한 달 동안 영어로 말하기가 어떻게 달라졌는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about how your English speaking changed over the last month."
+  }
 }

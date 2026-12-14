@@ -3,5 +3,60 @@
   "week_no": 23,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0462",
+    "w0016",
+    "w0482",
+    "w0483",
+    "w0129",
+    "w0714",
+    "w0296",
+    "w0628"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W23P03",
+    "W23P04",
+    "W23P01"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 91667,
+    "listen_end_ms": 160279,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "so far [쏘파], far는 r을 살짝. crowded [크라우디드], crow에 강세.",
+    "retell_keywords": [
+      "street",
+      "old man",
+      "disappear",
+      "sidewalk",
+      "smiled",
+      "weird",
+      "wonderful",
+      "saved"
+    ],
+    "retell_guide_ko": "길에서 노인은 강연자에게 뭐라고 했나요? 강연자는 그 경험을 어떻게 느꼈나요?",
+    "impromptu_topic_en": "A new coworker from another country joins your team. Make small talk during lunch.",
+    "impromptu_topic_ko": "다른 나라에서 온 동료가 팀에 왔어요. 점심시간에 가볍게 대화해 보세요.",
+    "writing_prompt_ko": "최근에 낯선 사람과 나눈 짧은 대화를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a short conversation you had with a stranger recently."
+  }
 }

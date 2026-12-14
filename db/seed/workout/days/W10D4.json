@@ -3,5 +3,62 @@
   "week_no": 10,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0134",
+    "w0727",
+    "w0513",
+    "w0673",
+    "w0065",
+    "w0379",
+    "w0457",
+    "w0545",
+    "w0534",
+    "w0098"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W10P05",
+    "W10P06",
+    "W10P07"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 283260,
+    "listen_end_ms": 335240,
+    "segment_seqs": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "eighty는 [에이리]처럼 t가 부드러워요. twenty percent는 [트웨니 퍼센트].",
+    "retell_keywords": [
+      "420 sq. ft.",
+      "edited life",
+      "freedom",
+      "time",
+      "box",
+      "don't need",
+      "less",
+      "good stuff"
+    ],
+    "retell_guide_ko": "강연자는 모두 작은 집에 살라고 했나요? 상자 안에 무엇이 있는지는 왜 중요하지 않나요?",
+    "impromptu_topic_en": "You see a price that seems wrong at the register. Ask the clerk to check the price and the discount.",
+    "impromptu_topic_ko": "계산대에서 가격이 이상해요. 점원에게 가격과 할인을 확인해 달라고 해 보세요.",
+    "writing_prompt_ko": "세일 때 산 물건이나 사고 싶은 물건을 3–5문장으로 써 보세요. 원래 가격과 할인 가격을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about something on sale: the original price and the sale price."
+  }
 }

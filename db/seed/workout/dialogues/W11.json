@@ -1,0 +1,202 @@
+{
+  "week_no": 11,
+  "title": "길 묻고 버스 타기",
+  "situation_ko": "주말에 미술관에 가던 민수가 길을 잃었습니다. 길에서 만난 여성에게 가는 길을 묻고, 어떤 버스를 타서 어디서 내려야 하는지 확인합니다.",
+  "role_a_name": "Woman",
+  "role_a_desc_ko": "동네를 잘 아는 친절한 행인.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "처음 가 보는 미술관을 찾는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Excuse me, you look lost. Can I help you?",
+      "text_ko": "실례지만 길을 잃으신 것 같네요. 도와드릴까요?",
+      "buildup_chunks": [
+        "I help you?",
+        "Can I help you?",
+        "Excuse me, you look lost. Can I help you?"
+      ],
+      "distractors": [
+        "Excuse me, you look hungry. Can I cook for you?",
+        "Excuse me, is this your bag?",
+        "Hello, are you ready to order?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes, please. How can I get to the art museum?",
+      "text_ko": "네, 부탁해요. 미술관에 어떻게 가요?",
+      "buildup_chunks": [
+        "the art museum?",
+        "I get to the art museum?",
+        "How can I get to the art museum?",
+        "Yes, please. How can I get to the art museum?"
+      ],
+      "distractors": [
+        "Yes, please. How can I get a hamburger?",
+        "No, thanks. I'm a bank clerk.",
+        "Yes, I'm looking for a jacket."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Go straight and turn left at the corner.",
+      "text_ko": "쭉 가서 모퉁이에서 왼쪽으로 도세요.",
+      "buildup_chunks": [
+        "at the corner.",
+        "and turn left at the corner.",
+        "Go straight and turn left at the corner."
+      ],
+      "distractors": [
+        "Go to bed and turn off the light.",
+        "Go straight to the kitchen and cook.",
+        "Turn on the TV at the corner."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Is it far from here? Can I walk there?",
+      "text_ko": "여기서 멀어요? 걸어갈 수 있어요?",
+      "buildup_chunks": [
+        "I walk there?",
+        "Can I walk there?",
+        "Is it far from here? Can I walk there?"
+      ],
+      "distractors": [
+        "Is it cold in here? Can I close the window?",
+        "Is it your car? Can I drive it?",
+        "Is it on sale? Can I try it on?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "It's about thirty minutes on foot. Take the bus instead.",
+      "text_ko": "걸어서 30분쯤 걸려요. 대신 버스를 타세요.",
+      "buildup_chunks": [
+        "the bus instead.",
+        "Take the bus instead.",
+        "It's about thirty minutes on foot. Take the bus instead."
+      ],
+      "distractors": [
+        "It's about thirty dollars. Pay in cash instead.",
+        "It's on the third floor. Take the stairs.",
+        "It's thirty years old."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Which bus should I take?",
+      "text_ko": "어느 버스를 타야 해요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Which jacket should I buy?",
+        "Which soup do you have?",
+        "Which bus is your favorite?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Take bus number nine across the street.",
+      "text_ko": "길 건너에서 9번 버스를 타세요.",
+      "buildup_chunks": [
+        "across the street.",
+        "bus number nine across the street.",
+        "Take bus number nine across the street."
+      ],
+      "distractors": [
+        "Take a bottle of water from the table.",
+        "Take your umbrella. It's raining.",
+        "Bus number nine is my brother."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "How many stops is it from here?",
+      "text_ko": "여기서 몇 정거장이에요?",
+      "buildup_chunks": [
+        "it from here?",
+        "many stops is it from here?",
+        "How many stops is it from here?"
+      ],
+      "distractors": [
+        "How many brothers do you have?",
+        "How much is it from here?",
+        "How many tickets do you want?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Five stops. Get off at the bridge, and cross the road.",
+      "text_ko": "다섯 정거장이요. 다리에서 내려서 길을 건너세요.",
+      "buildup_chunks": [
+        "cross the road.",
+        "the bridge, and cross the road.",
+        "Get off at the bridge, and cross the road.",
+        "Five stops. Get off at the bridge, and cross the road."
+      ],
+      "distractors": [
+        "Five dollars. Pay at the counter, please.",
+        "Five o'clock. Don't be late.",
+        "Get on at the bridge and sleep."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Thanks. I have to hurry. It closes at six.",
+      "text_ko": "고마워요. 서둘러야겠어요. 여섯 시에 닫거든요.",
+      "buildup_chunks": [
+        "closes at six.",
+        "It closes at six.",
+        "Thanks. I have to hurry. It closes at six."
+      ],
+      "distractors": [
+        "Thanks. I have to eat. I'm hungry.",
+        "Thanks. It opens on Monday.",
+        "Sorry. I don't have a car."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Don't worry. You'll arrive there before five.",
+      "text_ko": "걱정 마세요. 다섯 시 전에 도착할 거예요.",
+      "buildup_chunks": [
+        "there before five.",
+        "You'll arrive there before five.",
+        "Don't worry. You'll arrive there before five."
+      ],
+      "distractors": [
+        "Don't worry. You'll finish the soup before five.",
+        "Hurry up! The bus left yesterday.",
+        "You'll arrive in Busan next year."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "That's a relief. Thank you so much for your help!",
+      "text_ko": "다행이네요. 도와주셔서 정말 고마워요!",
+      "buildup_chunks": [
+        "for your help!",
+        "you so much for your help!",
+        "Thank you so much for your help!",
+        "That's a relief. Thank you so much for your help!"
+      ],
+      "distractors": [
+        "That's a jacket. Thank you for the soup!",
+        "That's too bad. I'm sorry.",
+        "You're welcome. See you at the bank."
+      ]
+    }
+  ]
+}

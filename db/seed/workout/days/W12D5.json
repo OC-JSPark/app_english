@@ -3,5 +3,58 @@
   "week_no": 12,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0058",
+    "w0459",
+    "w0124",
+    "w0557",
+    "w0372",
+    "w0171",
+    "w0563",
+    "w0592",
+    "w0188",
+    "w0410"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W12P01",
+    "W12P04",
+    "W12P07"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 248257,
+    "listen_end_ms": 400237,
+    "segment_seqs": [
+      37,
+      41,
+      45,
+      48,
+      52,
+      56,
+      60,
+      63,
+      67,
+      71
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 숫자와 시간(seven to ten, eleven, twelve-oh-five)을 정확하게.",
+    "retell_keywords": [
+      "marshmallow",
+      "prototype",
+      "team",
+      "prize",
+      "stakes",
+      "assumptions",
+      "design",
+      "ta-da"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 마시멜로 챌린지에서 얻을 수 있는 교훈은 무엇인가요?",
+    "impromptu_topic_en": "You are organizing a dinner for six coworkers. Call a restaurant and make all the arrangements.",
+    "impromptu_topic_ko": "동료 여섯 명과의 저녁 자리를 준비해요. 식당에 전화해서 예약을 모두 정해 보세요.",
+    "writing_prompt_ko": "지난 한 달 동안 배운 생활 표현 중 가장 쓸모 있는 것과 그 이유를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the most useful expression you learned this month and why."
+  }
 }

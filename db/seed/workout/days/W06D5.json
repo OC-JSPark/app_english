@@ -3,5 +3,63 @@
   "week_no": 6,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0110",
+    "w0013",
+    "w0243",
+    "w0792",
+    "w0250",
+    "w0108",
+    "w0559",
+    "w0166",
+    "w0228",
+    "w0554",
+    "w0598",
+    "w0153",
+    "w0017",
+    "w0256",
+    "w0214"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W06P02",
+    "W06P06",
+    "W06P07"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 182746,
+    "listen_end_ms": 359077,
+    "segment_seqs": [
+      21,
+      23,
+      26,
+      28,
+      31,
+      33,
+      36,
+      38,
+      41,
+      43
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. Does it snow ↗ 질문은 끝을 올리고, If ~, let's ~ 문장은 if 절 끝에서 살짝 쉬세요.",
+    "retell_keywords": [
+      "wall",
+      "wrote",
+      "hopes",
+      "neighbors",
+      "countries",
+      "time",
+      "relationships",
+      "better lives"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 'Before I die' 벽은 사람들과 동네에 어떤 변화를 줬나요?",
+    "impromptu_topic_en": "A tourist asks you about the best season to visit your city. Recommend a season and things to do.",
+    "impromptu_topic_ko": "여행객이 우리 도시에 오기 좋은 계절을 물어요. 계절 하나를 추천하고 할 일을 말해 보세요.",
+    "writing_prompt_ko": "다음 계절에 하고 싶은 일 3–5가지를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what you want to do next season."
+  }
 }

@@ -3,5 +3,58 @@
   "week_no": 10,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0051",
+    "w0204",
+    "w0020",
+    "w0156",
+    "w0556",
+    "w0426",
+    "w0050",
+    "w0712",
+    "w0169",
+    "w0448"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W10P01",
+    "W10P06",
+    "W10P07"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 189260,
+    "listen_end_ms": 331240,
+    "segment_seqs": [
+      28,
+      31,
+      34,
+      37,
+      40,
+      43,
+      46,
+      49,
+      52,
+      55
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 숫자(eighty, one hundred, twenty)를 또박또박 말해 보세요.",
+    "retell_keywords": [
+      "edit",
+      "shirt",
+      "buy",
+      "small",
+      "stack",
+      "table",
+      "freedom",
+      "good stuff"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. '편집된 삶'은 어떤 삶이고, 어떤 좋은 점이 있나요?",
+    "impromptu_topic_en": "You have 100 dollars to buy clothes for a trip. Tell a friend what you will buy and why.",
+    "impromptu_topic_ko": "여행용 옷을 살 돈이 100달러 있어요. 무엇을 왜 살지 친구에게 말해 보세요.",
+    "writing_prompt_ko": "꼭 필요하지 않은데 산 물건 하나와 그 이유를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about something you bought that you didn't really need, and why."
+  }
 }

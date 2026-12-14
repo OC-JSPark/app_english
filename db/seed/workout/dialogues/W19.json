@@ -1,0 +1,201 @@
+{
+  "week_no": 19,
+  "title": "업무 전화 받고 메시지 남기기",
+  "situation_ko": "민수가 팀장 그레이스의 자리에서 걸려 온 전화를 대신 받습니다. 거래처 직원 톰의 용건을 확인하고, 메시지를 받아 적은 뒤 다시 읽어 확인합니다.",
+  "role_a_name": "Tom",
+  "role_a_desc_ko": "협력 업체의 영업 담당자. 계약서 건으로 급히 연락했다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "팀장 대신 전화를 받은 직원(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "B",
+      "text_en": "Digital services, Minsu speaking. How may I help you?",
+      "text_ko": "디지털 서비스팀 민수입니다. 무엇을 도와드릴까요?",
+      "buildup_chunks": [
+        "I help you?",
+        "How may I help you?",
+        "Digital services, Minsu speaking. How may I help you?"
+      ],
+      "distractors": [
+        "Digital services, Minsu eating. How may I cook?",
+        "Hello, are you ready to order?",
+        "Good morning! How was your weekend?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "A",
+      "text_en": "Hi, this is Tom from Blue Systems. Is Grace there?",
+      "text_ko": "안녕하세요, 블루시스템즈의 톰입니다. 그레이스 씨 계세요?",
+      "buildup_chunks": [
+        "Is Grace there?",
+        "Hi, this is Tom from Blue Systems. Is Grace there?"
+      ],
+      "distractors": [
+        "Hi, this is Tom. Is the soup hot?",
+        "Hi, I'm looking for a warm jacket.",
+        "Hi, I have a reservation under Tom."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "B",
+      "text_en": "I'm sorry, she's in a meeting right now.",
+      "text_ko": "죄송하지만 지금 회의 중이세요.",
+      "buildup_chunks": [
+        "meeting right now.",
+        "she's in a meeting right now.",
+        "I'm sorry, she's in a meeting right now."
+      ],
+      "distractors": [
+        "I'm sorry, she's in the fitting room now.",
+        "I'm sorry, the bus left already.",
+        "She's my favorite season."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "A",
+      "text_en": "I see. When will she be back?",
+      "text_ko": "그렇군요. 언제 돌아오세요?",
+      "buildup_chunks": [
+        "she be back?",
+        "When will she be back?",
+        "I see. When will she be back?"
+      ],
+      "distractors": [
+        "I see. When did it start?",
+        "When does the festival begin?",
+        "How long should we stay?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "B",
+      "text_en": "Around three o'clock. Would you like to leave a message?",
+      "text_ko": "세 시쯤이요. 메시지 남기시겠어요?",
+      "buildup_chunks": [
+        "leave a message?",
+        "you like to leave a message?",
+        "Would you like to leave a message?",
+        "Around three o'clock. Would you like to leave a message?"
+      ],
+      "distractors": [
+        "Around three o'clock. Would you like some soup?",
+        "Around the corner. Turn left.",
+        "Three times a day after meals."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "A",
+      "text_en": "Yes, please. Could you ask her to call me back?",
+      "text_ko": "네. 저한테 다시 전화해 달라고 전해 주시겠어요?",
+      "buildup_chunks": [
+        "call me back?",
+        "ask her to call me back?",
+        "Could you ask her to call me back?",
+        "Yes, please. Could you ask her to call me back?"
+      ],
+      "distractors": [
+        "Yes, please. Could you ask her to cook for me?",
+        "Yes. Could I try it on?",
+        "Could you say that again, please?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "B",
+      "text_en": "Sure. Can I have your number, please?",
+      "text_ko": "그럼요. 전화번호를 알려 주시겠어요?",
+      "buildup_chunks": [
+        "your number, please?",
+        "Can I have your number, please?",
+        "Sure. Can I have your number, please?"
+      ],
+      "distractors": [
+        "Sure. Can I have your jacket, please?",
+        "Sure. Can I get a hamburger?",
+        "Can I pay by card?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "A",
+      "text_en": "It's 010-2345-6789. It's about the new contract.",
+      "text_ko": "010-2345-6789예요. 새 계약 건이에요.",
+      "buildup_chunks": [
+        "the new contract.",
+        "It's about the new contract.",
+        "It's 010-2345-6789. It's about the new contract."
+      ],
+      "distractors": [
+        "It's ten dollars. It's about the new jacket.",
+        "It's on the second floor.",
+        "It's about thirty minutes by bus."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "B",
+      "text_en": "Let me read that back. 010-2345-6789, about the contract.",
+      "text_ko": "다시 읽어 드릴게요. 010-2345-6789, 계약 건이요.",
+      "buildup_chunks": [
+        "about the contract.",
+        "010-2345-6789, about the contract.",
+        "Let me read that back. 010-2345-6789, about the contract."
+      ],
+      "distractors": [
+        "Let me read a book. It's about a cat.",
+        "Let me check. Yes, a double room.",
+        "Let me take a look. Open your mouth."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "A",
+      "text_en": "That's right. It's a little urgent.",
+      "text_ko": "맞아요. 조금 급한 일이에요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "That's right. It's a little spicy.",
+        "That's wrong. It's on sale.",
+        "That's a relief. Thank you."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "B",
+      "text_en": "I understand. I'll give her the message as soon as possible.",
+      "text_ko": "알겠습니다. 최대한 빨리 메시지를 전해 드릴게요.",
+      "buildup_chunks": [
+        "soon as possible.",
+        "the message as soon as possible.",
+        "I'll give her the message as soon as possible.",
+        "I understand. I'll give her the message as soon as possible."
+      ],
+      "distractors": [
+        "I understand. I'll give her the soup as soon as possible.",
+        "I'll look for one tonight.",
+        "I'll take both."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "A",
+      "text_en": "Thanks for your help. Have a good day.",
+      "text_ko": "도와주셔서 고마워요. 좋은 하루 보내세요.",
+      "buildup_chunks": [
+        "a good day.",
+        "Have a good day.",
+        "Thanks for your help. Have a good day."
+      ],
+      "distractors": [
+        "Thanks for the soup. Have a good meal.",
+        "Sorry. I lost my umbrella.",
+        "Thank you, doctor."
+      ]
+    }
+  ]
+}

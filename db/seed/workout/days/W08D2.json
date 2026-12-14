@@ -3,5 +3,66 @@
   "week_no": 8,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0024",
+    "w0594",
+    "w0276",
+    "w0651",
+    "w0461",
+    "w0393",
+    "w0633",
+    "w0628",
+    "w0165",
+    "w0269",
+    "w0360",
+    "w0087",
+    "w0314",
+    "w0558",
+    "w0578"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W08P04",
+    "W08P05",
+    "W08P01"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 233869,
+    "listen_end_ms": 285459,
+    "segment_seqs": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "beautiful의 t는 부드럽게 [뷰리풀]. wasn't it은 이어서 [워즌잇].",
+    "retell_keywords": [
+      "memory",
+      "eye-opening",
+      "impact",
+      "lollipop moment",
+      "told",
+      "birthdays",
+      "catalyst"
+    ],
+    "retell_guide_ko": "강연자가 그 순간을 기억하지 못한다는 건 어떤 의미인가요? '막대사탕 순간'이란 무엇인가요?",
+    "impromptu_topic_en": "You went to a restaurant last weekend, but the food was bad. Tell a coworker what happened.",
+    "impromptu_topic_ko": "지난 주말 식당에 갔는데 음식이 별로였어요. 동료에게 무슨 일이 있었는지 말해 보세요.",
+    "writing_prompt_ko": "최근에 간 곳 한 곳을 3–5문장으로 써 보세요. 날씨와 기분도 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a place you went recently, including the weather and how you felt."
+  }
 }

@@ -3,5 +3,58 @@
   "week_no": 20,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0195",
+    "w0764",
+    "w0294",
+    "w0011",
+    "w0462",
+    "w0505",
+    "w0599",
+    "w0411"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W20P01",
+    "W20P02",
+    "W20P03"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 385863,
+    "listen_end_ms": 464197,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "available [어베일러블], vai에 강세. next week [넥스윅], t가 거의 안 들려요.",
+    "retell_keywords": [
+      "describe",
+      "What was that like?",
+      "go with the flow",
+      "let them go",
+      "don't know",
+      "caution"
+    ],
+    "retell_guide_ko": "상대가 설명하게 하려면 어떤 질문을 하라고 했나요? 넷째, 다섯째 규칙은 무엇인가요?",
+    "impromptu_topic_en": "Your client wants to move a meeting to tomorrow, but you are busy. Suggest two other times.",
+    "impromptu_topic_ko": "고객이 회의를 내일로 옮기고 싶어 하는데 나는 바빠요. 다른 시간 두 개를 제안해 보세요.",
+    "writing_prompt_ko": "다음 주 일정 중 비어 있는 시간과 바쁜 시간을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about when you are free and busy next week."
+  }
 }

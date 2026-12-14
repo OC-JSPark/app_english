@@ -3,5 +3,59 @@
   "week_no": 13,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0612",
+    "w0164",
+    "w0216",
+    "w0364",
+    "w0495",
+    "w0091",
+    "w0342",
+    "w0466"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W13P01",
+    "W13P02",
+    "W13P03"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 12863,
+    "listen_end_ms": 74063,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "throat의 th는 혀를 이 사이에 [쓰로웃]. fever는 [피버], f 소리를 확실히.",
+    "retell_keywords": [
+      "teaching",
+      "seventh grade",
+      "math",
+      "quizzes",
+      "grades",
+      "IQ",
+      "best and worst students"
+    ],
+    "retell_guide_ko": "강연자는 어떤 일을 그만두고 무엇을 시작했나요? 가장 잘하는 학생과 못하는 학생의 차이는 무엇이었나요?",
+    "impromptu_topic_en": "You feel sick at work. Tell your team leader your symptoms and ask to leave early.",
+    "impromptu_topic_ko": "회사에서 몸이 안 좋아요. 팀장에게 증상을 말하고 일찍 퇴근해도 되는지 물어보세요.",
+    "writing_prompt_ko": "최근에 아팠던 경험을 3–5문장으로 써 보세요. 어디가 아팠고 어떻게 나았는지.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you were sick: what hurt and how you got better."
+  }
 }

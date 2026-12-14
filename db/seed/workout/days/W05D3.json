@@ -3,5 +3,67 @@
   "week_no": 5,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0298",
+    "w0701",
+    "w0212",
+    "w0453",
+    "w0006",
+    "w0232",
+    "w0148",
+    "w0023",
+    "w0541",
+    "w0354",
+    "w0382",
+    "w0133",
+    "w0252",
+    "w0537",
+    "w0543"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W05P06",
+    "W05P02",
+    "W05P03"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 111566,
+    "listen_end_ms": 180992,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "station은 [스테이션]의 tei를 길고 강하게. Let's meet은 t가 약해져 [렛츠밋]처럼 이어져요.",
+    "retell_keywords": [
+      "death",
+      "gratitude",
+      "time",
+      "meaningful",
+      "daily life",
+      "forget",
+      "matters",
+      "chalk"
+    ],
+    "retell_guide_ko": "강연자는 죽음에 대해 생각하면서 무엇을 느꼈나요? 일상에서는 왜 그 생각을 지키기 어렵나요?",
+    "impromptu_topic_en": "You are going to be 30 minutes late for a meeting with a friend. Call and explain, then suggest a new place to meet.",
+    "impromptu_topic_ko": "친구와의 약속에 30분 늦게 생겼어요. 전화해서 이유를 말하고 새로운 만날 장소를 제안해 보세요.",
+    "writing_prompt_ko": "친구를 만날 때 자주 가는 장소를 3–5문장으로 소개해 보세요. 왜 그곳에서 만나는지도 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a place where you often meet friends and why."
+  }
 }

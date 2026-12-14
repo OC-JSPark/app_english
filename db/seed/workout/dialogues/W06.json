@@ -1,0 +1,198 @@
+{
+  "week_no": 6,
+  "title": "날씨와 계절 이야기하기",
+  "situation_ko": "비 오는 월요일 아침, 회사 엘리베이터 앞에서 동료 제이크와 민수가 날씨 이야기를 시작합니다. 내일 날씨와 좋아하는 계절, 계절에 하는 일을 이야기합니다.",
+  "role_a_name": "Jake",
+  "role_a_desc_ko": "민수의 동료. 따뜻한 나라에서 와서 한국의 겨울이 처음이다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "등산을 좋아하는 직장인. 가을을 가장 좋아한다(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "It's raining again. I forgot my umbrella.",
+      "text_ko": "또 비가 오네요. 우산을 깜빡했어요.",
+      "buildup_chunks": [
+        "forgot my umbrella.",
+        "I forgot my umbrella.",
+        "It's raining again. I forgot my umbrella."
+      ],
+      "distractors": [
+        "It's my birthday again. I bought a cake.",
+        "It's sunny again. I love the beach.",
+        "It's Monday. I work at a bank."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Oh no. You can share mine after work.",
+      "text_ko": "저런. 퇴근 후에 제 우산 같이 써요.",
+      "buildup_chunks": [
+        "mine after work.",
+        "You can share mine after work.",
+        "Oh no. You can share mine after work."
+      ],
+      "distractors": [
+        "Oh no. You can eat my lunch.",
+        "Yes, I have two umbrellas at home.",
+        "Great. It's very hot today."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Thanks! What's the weather like tomorrow?",
+      "text_ko": "고마워요! 내일 날씨는 어때요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Thanks! What's your umbrella like?",
+        "Thanks! What time is it now?",
+        "Sorry! Where is the weather?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "It will be sunny but cold. Wear a warm coat.",
+      "text_ko": "맑지만 추울 거예요. 따뜻한 코트 입으세요.",
+      "buildup_chunks": [
+        "a warm coat.",
+        "Wear a warm coat.",
+        "It will be sunny but cold. Wear a warm coat."
+      ],
+      "distractors": [
+        "It will be my birthday. Buy a cake.",
+        "It was rainy yesterday.",
+        "It's a big coat. It's red."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Cold again? I miss the hot summer.",
+      "text_ko": "또 추워요? 더운 여름이 그리워요.",
+      "buildup_chunks": [
+        "the hot summer.",
+        "I miss the hot summer.",
+        "Cold again? I miss the hot summer."
+      ],
+      "distractors": [
+        "Hot again? I like the snow.",
+        "Summer is my favorite month.",
+        "Cold? I don't have a sister."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Really? I don't like the heat. Autumn is my favorite season.",
+      "text_ko": "그래요? 저는 더위가 싫어요. 가을을 제일 좋아해요.",
+      "buildup_chunks": [
+        "my favorite season.",
+        "Autumn is my favorite season.",
+        "Really? I don't like the heat. Autumn is my favorite season."
+      ],
+      "distractors": [
+        "Really? I don't like my job. I'm a teacher.",
+        "Yes, it's very hot in my kitchen.",
+        "Autumn is a long word."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Why do you like autumn?",
+      "text_ko": "왜 가을을 좋아해요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Why do you like my umbrella?",
+        "When does summer begin?",
+        "How do you go to work?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "The air is cool and fresh. I go hiking in the mountains.",
+      "text_ko": "공기가 시원하고 상쾌해요. 산으로 하이킹을 가요.",
+      "buildup_chunks": [
+        "in the mountains.",
+        "I go hiking in the mountains.",
+        "The air is cool and fresh. I go hiking in the mountains."
+      ],
+      "distractors": [
+        "The water is hot. I take a bath.",
+        "Because I don't have a car.",
+        "I go to the bank on Monday."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "That sounds nice. Does it snow a lot here in winter?",
+      "text_ko": "좋네요. 여기 겨울엔 눈이 많이 와요?",
+      "buildup_chunks": [
+        "here in winter?",
+        "snow a lot here in winter?",
+        "Does it snow a lot here in winter?",
+        "That sounds nice. Does it snow a lot here in winter?"
+      ],
+      "distractors": [
+        "That sounds nice. Does it rain in the kitchen?",
+        "That's too bad. Is it your car?",
+        "Does it snow in your office?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Yes, sometimes. The city looks beautiful in the snow.",
+      "text_ko": "네, 가끔요. 눈이 오면 도시가 아름다워요.",
+      "buildup_chunks": [
+        "in the snow.",
+        "city looks beautiful in the snow.",
+        "The city looks beautiful in the snow.",
+        "Yes, sometimes. The city looks beautiful in the snow."
+      ],
+      "distractors": [
+        "Yes, I have a snow cat.",
+        "No, I don't like hiking.",
+        "Sometimes I eat lunch at noon."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "I want to see that. Can we go skiing together?",
+      "text_ko": "그거 보고 싶어요. 같이 스키 타러 갈 수 있을까요?",
+      "buildup_chunks": [
+        "go skiing together?",
+        "Can we go skiing together?",
+        "I want to see that. Can we go skiing together?"
+      ],
+      "distractors": [
+        "I want to sleep. Can we go home?",
+        "I want to see your bank account.",
+        "Can we eat ice cream in the snow?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Sure! If the weather is good, let's go in January.",
+      "text_ko": "그럼요! 날씨가 좋으면 1월에 가요.",
+      "buildup_chunks": [
+        "go in January.",
+        "is good, let's go in January.",
+        "If the weather is good, let's go in January.",
+        "Sure! If the weather is good, let's go in January."
+      ],
+      "distractors": [
+        "Sure! If you are hungry, let's eat now.",
+        "No, January is too hot.",
+        "Sure! My birthday is in May."
+      ]
+    }
+  ]
+}

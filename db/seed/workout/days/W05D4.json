@@ -3,5 +3,67 @@
   "week_no": 5,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0599",
+    "w0791",
+    "w0355",
+    "w0786",
+    "w0302",
+    "w0433",
+    "w0608",
+    "w0564",
+    "w0343",
+    "w0274",
+    "w0601",
+    "w0094",
+    "w0248",
+    "w0733",
+    "w0140"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W05P07",
+    "W05P05",
+    "W05P06"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 139502,
+    "listen_end_ms": 216730,
+    "segment_seqs": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "tomorrow는 가운데 mor에 강세 [터마로우]. message는 앞 mes에 강세 [메시지], 끝은 [-쥐].",
+    "retell_keywords": [
+      "chalk",
+      "wall",
+      "public space",
+      "experiment",
+      "next day",
+      "filled",
+      "people wrote",
+      "sing"
+    ],
+    "retell_guide_ko": "벽 앞을 지나가는 사람들은 무엇을 할 수 있나요? 다음 날 벽은 어떻게 됐나요? 기억나는 소원을 말해 보세요.",
+    "impromptu_topic_en": "A coworker wants to have a team dinner next week. Ask about the day, time, and place, then agree on a plan.",
+    "impromptu_topic_ko": "동료가 다음 주에 팀 회식을 하자고 해요. 요일, 시간, 장소를 묻고 계획을 정해 보세요.",
+    "writing_prompt_ko": "다음 달에 하고 싶은 일 3–5가지를 날짜와 함께 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about things you want to do next month, with dates."
+  }
 }

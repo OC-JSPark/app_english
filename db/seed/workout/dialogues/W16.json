@@ -1,0 +1,201 @@
+{
+  "week_no": 16,
+  "title": "분실물 찾기와 환불 요청",
+  "situation_ko": "민수가 백화점에서 산 블루투스 이어폰 한쪽이 작동하지 않습니다. 고객 센터에 가서 문제를 설명하고 환불을 요청하다가, 쇼핑 중 잃어버린 우산도 찾습니다.",
+  "role_a_name": "Clerk",
+  "role_a_desc_ko": "백화점 고객 센터 직원. 규정을 잘 안다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "어제 산 이어폰이 고장 난 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Good afternoon. How can I help you today?",
+      "text_ko": "안녕하세요. 오늘 무엇을 도와드릴까요?",
+      "buildup_chunks": [
+        "help you today?",
+        "How can I help you today?",
+        "Good afternoon. How can I help you today?"
+      ],
+      "distractors": [
+        "Good afternoon. Are you ready to order?",
+        "Good evening. Welcome to the Ocean Hotel.",
+        "What seems to be the problem, doctor?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "I bought these earphones yesterday, but one side doesn't work.",
+      "text_ko": "어제 이 이어폰을 샀는데 한쪽이 안 돼요.",
+      "buildup_chunks": [
+        "side doesn't work.",
+        "yesterday, but one side doesn't work.",
+        "bought these earphones yesterday, but one side doesn't work.",
+        "I bought these earphones yesterday, but one side doesn't work."
+      ],
+      "distractors": [
+        "I bought these shoes yesterday, and they fit well.",
+        "I have a sore throat and a fever.",
+        "I'm calling to ask about your hours."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "I'm sorry to hear that. Do you have the receipt?",
+      "text_ko": "불편을 드려 죄송합니다. 영수증 있으세요?",
+      "buildup_chunks": [
+        "have the receipt?",
+        "Do you have the receipt?",
+        "I'm sorry to hear that. Do you have the receipt?"
+      ],
+      "distractors": [
+        "I'm happy to hear that. Do you have a dog?",
+        "Do you have a reservation?",
+        "Do you have any yoga classes?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Yes, here it is. I'd like a refund, please.",
+      "text_ko": "네, 여기 있어요. 환불받고 싶어요.",
+      "buildup_chunks": [
+        "a refund, please.",
+        "I'd like a refund, please.",
+        "Yes, here it is. I'd like a refund, please."
+      ],
+      "distractors": [
+        "Yes, here it is. I'd like a hamburger, please.",
+        "No, I lost my key.",
+        "Yes, I'll take both."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Would you like an exchange instead? We have new ones.",
+      "text_ko": "대신 교환하시겠어요? 새 제품이 있어요.",
+      "buildup_chunks": [
+        "have new ones.",
+        "We have new ones.",
+        "Would you like an exchange instead? We have new ones."
+      ],
+      "distractors": [
+        "Would you like soup instead? We have tomato.",
+        "Would you like to sign up online?",
+        "Would you like a bigger room?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "No, thanks. I want my money back.",
+      "text_ko": "아니요, 괜찮아요. 돈으로 돌려받고 싶어요.",
+      "buildup_chunks": [
+        "my money back.",
+        "I want my money back.",
+        "No, thanks. I want my money back."
+      ],
+      "distractors": [
+        "No, thanks. I want my soup hot.",
+        "Yes, please. I'm just looking.",
+        "No, I don't have a fever."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "No problem. The money will go back to your card.",
+      "text_ko": "알겠습니다. 카드로 환불될 거예요.",
+      "buildup_chunks": [
+        "to your card.",
+        "will go back to your card.",
+        "The money will go back to your card.",
+        "No problem. The money will go back to your card."
+      ],
+      "distractors": [
+        "No problem. The bus will go back to the bridge.",
+        "The medicine will be ready tomorrow.",
+        "Your card is on the table."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Thank you. Oh, and I lost my umbrella here this morning.",
+      "text_ko": "고마워요. 아, 그리고 오늘 아침에 여기서 우산을 잃어버렸어요.",
+      "buildup_chunks": [
+        "here this morning.",
+        "lost my umbrella here this morning.",
+        "Oh, and I lost my umbrella here this morning.",
+        "Thank you. Oh, and I lost my umbrella here this morning."
+      ],
+      "distractors": [
+        "Thank you. Oh, and I found a cat here this morning.",
+        "I lost three kilos this month.",
+        "Thank you. I'll look for a hotel tonight."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "What does it look like?",
+      "text_ko": "어떻게 생겼어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "What does it taste like?",
+        "What time does it start?",
+        "What size do you usually wear?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "It's long and black with a wooden handle.",
+      "text_ko": "길고 검은색이고 손잡이가 나무예요.",
+      "buildup_chunks": [
+        "a wooden handle.",
+        "and black with a wooden handle.",
+        "It's long and black with a wooden handle."
+      ],
+      "distractors": [
+        "It's long and hot with a lot of cheese.",
+        "It's about thirty minutes on foot.",
+        "It started three days ago."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Let me check the lost and found. Is this yours?",
+      "text_ko": "분실물 보관함을 확인해 볼게요. 이거 맞아요?",
+      "buildup_chunks": [
+        "Is this yours?",
+        "Let me check the lost and found. Is this yours?"
+      ],
+      "distractors": [
+        "Let me check the menu. Is this soup?",
+        "Let me see. Room twelve is free.",
+        "Is this your first time?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Yes, that's mine! You saved my day.",
+      "text_ko": "네, 제 거예요! 덕분에 살았어요.",
+      "buildup_chunks": [
+        "saved my day.",
+        "You saved my day.",
+        "Yes, that's mine! You saved my day."
+      ],
+      "distractors": [
+        "Yes, that's my soup! It's delicious.",
+        "No, I'd rather go somewhere quiet.",
+        "Yes, I'll visit tomorrow after work."
+      ]
+    }
+  ]
+}

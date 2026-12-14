@@ -3,5 +3,61 @@
   "week_no": 12,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0602",
+    "w0279",
+    "w0450",
+    "w0518",
+    "w0697",
+    "w0728",
+    "w0729",
+    "w0730",
+    "w0401",
+    "w0552"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W12P03",
+    "W12P04",
+    "W12P02"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 279257,
+    "listen_end_ms": 317237,
+    "segment_seqs": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "included는 [인클루디드], clu에 강세. breakfast는 [브렉퍼스트], 앞 break에 강세.",
+    "retell_keywords": [
+      "prize",
+      "design students",
+      "not one team",
+      "standing structure",
+      "high stakes",
+      "again",
+      "prototyping"
+    ],
+    "retell_guide_ko": "만 달러 상금을 걸자 어떤 일이 일어났나요? 같은 학생들과 다시 했을 때는 어땠나요?",
+    "impromptu_topic_en": "Your hotel room is too noisy and the air conditioner doesn't work. Call the front desk.",
+    "impromptu_topic_ko": "호텔 방이 너무 시끄럽고 에어컨이 안 돼요. 프런트에 전화해 보세요.",
+    "writing_prompt_ko": "숙소를 고를 때 중요하게 생각하는 것 3–5가지를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what is important to you when choosing a place to stay."
+  }
 }

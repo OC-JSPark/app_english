@@ -3,5 +3,61 @@
   "week_no": 11,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0158",
+    "w0617",
+    "w0039",
+    "w0373",
+    "w0625",
+    "w0259",
+    "w0684",
+    "w0549",
+    "w0060",
+    "w0436"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W11P06",
+    "W11P07",
+    "W11P04"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 196257,
+    "listen_end_ms": 250237,
+    "segment_seqs": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Which bus는 [위치버스], ch와 b를 이어요. stops의 -ps는 [ㅍㅅ]로 분명하게.",
+    "retell_keywords": [
+      "architects",
+      "engineers",
+      "triangles",
+      "stable",
+      "CEOs",
+      "executive admin",
+      "team"
+    ],
+    "retell_guide_ko": "가장 높은 구조물을 만든 사람들은 누구였고, 그 이유는 무엇인가요? 비서가 팀에 들어가면 어떻게 되나요?",
+    "impromptu_topic_en": "You missed the last train home. Ask a station worker about other ways to get home.",
+    "impromptu_topic_ko": "집에 가는 막차를 놓쳤어요. 역무원에게 집에 갈 다른 방법을 물어보세요.",
+    "writing_prompt_ko": "길을 잃었던 경험을 3–5문장으로 써 보세요. 어떻게 길을 찾았는지도 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you got lost and how you found your way."
+  }
 }

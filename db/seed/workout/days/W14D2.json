@@ -3,5 +3,58 @@
   "week_no": 14,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0460",
+    "w0794",
+    "w0371",
+    "w0152",
+    "w0072",
+    "w0417",
+    "w0382",
+    "w0762"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W14P03",
+    "W14P04",
+    "W14P01"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 221530,
+    "listen_end_ms": 275497,
+    "segment_seqs": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "could you는 [쿠쥬]로 이어요. again은 [어겐], 뒤 gain에 강세.",
+    "retell_keywords": [
+      "family income",
+      "dropping out",
+      "how little we know",
+      "parents",
+      "work ethic",
+      "motivated"
+    ],
+    "retell_guide_ko": "그릿은 어떤 학생들에게 특히 중요했나요? 부모와 교사들은 강연자에게 무엇을 묻나요?",
+    "impromptu_topic_en": "The person on the phone speaks too fast. Politely ask them to repeat and slow down.",
+    "impromptu_topic_ko": "통화 상대가 너무 빨리 말해요. 정중하게 다시, 천천히 말해 달라고 해 보세요.",
+    "writing_prompt_ko": "전화 영어에서 쓸 수 있는 부탁 표현 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 polite request sentences you can use on the phone."
+  }
 }

@@ -3,5 +3,67 @@
   "week_no": 7,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0073",
+    "w0217",
+    "w0419",
+    "w0642",
+    "w0570",
+    "w0361",
+    "w0714",
+    "w0326",
+    "w0616",
+    "w0132",
+    "w0138",
+    "w0547",
+    "w0612",
+    "w0136",
+    "w0267"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W07P05",
+    "W07P06",
+    "W07P02"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 141061,
+    "listen_end_ms": 193324,
+    "segment_seqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "behind는 뒤 hind에 강세 [비하인드]. library는 [라이브러리], 가운데 brar를 뭉개지 않게.",
+    "retell_keywords": [
+      "lollipop",
+      "stopped",
+      "stared",
+      "embarrassed",
+      "red",
+      "candy",
+      "stranger",
+      "howl"
+    ],
+    "retell_guide_ko": "강연자는 그녀 앞에서 어떻게 행동했나요? 그녀는 왜 사탕을 받았고, 주변 사람들은 어떻게 반응했나요?",
+    "impromptu_topic_en": "A tourist asks you how to get to a famous place in your town. Give simple directions.",
+    "impromptu_topic_ko": "관광객이 우리 동네의 유명한 장소에 가는 방법을 물어요. 간단히 길을 알려 주세요.",
+    "writing_prompt_ko": "우리 동네의 좋은 점과 불편한 점을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the good and bad points of your neighborhood."
+  }
 }

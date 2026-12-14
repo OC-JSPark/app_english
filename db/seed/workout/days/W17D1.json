@@ -3,5 +3,59 @@
   "week_no": 17,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0170",
+    "w0055",
+    "w0789",
+    "w0390",
+    "w0498",
+    "w0678",
+    "w0450",
+    "w0649"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W17P01",
+    "W17P02",
+    "W17P03"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 13960,
+    "listen_end_ms": 93451,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "company [컴퍼니], com에 강세, o는 [어]. work for는 [웍퍼], for를 약하게.",
+    "retell_keywords": [
+      "human voice",
+      "instrument",
+      "powerful sound",
+      "listen",
+      "speak powerfully",
+      "seven deadly sins",
+      "negative"
+    ],
+    "retell_guide_ko": "강연자는 사람의 목소리를 무엇에 비유했나요? 말하기의 일곱 가지 큰 죄 중 처음 나온 것은 무엇이었나요?",
+    "impromptu_topic_en": "You meet a new client at a business event. Introduce your company and your role in one minute.",
+    "impromptu_topic_ko": "업무 행사에서 새 고객을 만났어요. 1분 동안 회사와 내 역할을 소개해 보세요.",
+    "writing_prompt_ko": "내 회사(또는 학교)와 하는 일을 3–5문장으로 소개해 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences introducing your company (or school) and what you do."
+  }
 }

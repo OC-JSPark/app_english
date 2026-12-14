@@ -3,5 +3,66 @@
   "week_no": 6,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0620",
+    "w0193",
+    "w0339",
+    "w0539",
+    "w0332",
+    "w0526",
+    "w0514",
+    "w0746",
+    "w0313",
+    "w0003",
+    "w0427",
+    "w0762",
+    "w0206",
+    "w0282",
+    "w0053"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W06P07",
+    "W06P03",
+    "W06P04"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 277419,
+    "listen_end_ms": 361172,
+    "segment_seqs": [
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "snow의 ow는 [오우]. beautiful은 첫 음절 beau에 강세 [뷰티풀], t는 부드럽게 [뷰리풀]처럼 돼요.",
+    "retell_keywords": [
+      "time",
+      "relationships",
+      "distractions",
+      "life is brief",
+      "death",
+      "shared spaces",
+      "better lives"
+    ],
+    "retell_guide_ko": "강연자는 우리가 가진 가장 소중한 두 가지가 무엇이라고 했나요? 함께 쓰는 공간은 무엇을 도울 수 있나요?",
+    "impromptu_topic_en": "It suddenly starts snowing heavily on your way to work. Call your team leader and explain the situation.",
+    "impromptu_topic_ko": "출근길에 갑자기 폭설이 내려요. 팀장에게 전화해서 상황을 설명해 보세요.",
+    "writing_prompt_ko": "날씨 때문에 계획을 바꾼 경험을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you changed your plans because of the weather."
+  }
 }

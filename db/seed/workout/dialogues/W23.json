@@ -1,0 +1,206 @@
+{
+  "week_no": 23,
+  "title": "행사에서 처음 만난 사람과 대화하기",
+  "situation_ko": "핀테크 콘퍼런스의 커피 브레이크 시간. 민수가 혼자 서 있는 참가자 아나에게 말을 걸고, 공통 관심사를 찾아 대화를 이어 간 뒤 연락처를 주고받으며 자연스럽게 마무리합니다.",
+  "role_a_name": "Ana",
+  "role_a_desc_ko": "스페인에서 온 스타트업 디자이너. 한국 출장이 처음이다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "콘퍼런스에 참석한 은행 직원(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "B",
+      "text_en": "Hi, is this your first time at this conference?",
+      "text_ko": "안녕하세요, 이 콘퍼런스는 처음이세요?",
+      "buildup_chunks": [
+        "at this conference?",
+        "your first time at this conference?",
+        "Hi, is this your first time at this conference?"
+      ],
+      "distractors": [
+        "Hi, is this your first time at the dentist?",
+        "Hi, are you ready to order?",
+        "Hi, what seems to be the problem?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "A",
+      "text_en": "Yes, it is. I just flew in from Madrid.",
+      "text_ko": "네, 처음이에요. 마드리드에서 막 날아왔어요.",
+      "buildup_chunks": [
+        "in from Madrid.",
+        "I just flew in from Madrid.",
+        "Yes, it is. I just flew in from Madrid."
+      ],
+      "distractors": [
+        "Yes, it is. I just ate a hamburger.",
+        "No, I have a sore throat.",
+        "Yes, I'm in the sales team."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "B",
+      "text_en": "Welcome to Seoul! How do you like it so far?",
+      "text_ko": "서울에 오신 걸 환영해요! 지금까지 어때요?",
+      "buildup_chunks": [
+        "it so far?",
+        "do you like it so far?",
+        "How do you like it so far?",
+        "Welcome to Seoul! How do you like it so far?"
+      ],
+      "distractors": [
+        "Welcome to Seoul! What size do you wear?",
+        "Welcome! Is breakfast included?",
+        "How long should we stay?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "A",
+      "text_en": "I love it. The food is amazing, but the subway is so crowded.",
+      "text_ko": "정말 좋아요. 음식은 최고인데 지하철이 너무 붐벼요.",
+      "buildup_chunks": [
+        "is so crowded.",
+        "but the subway is so crowded.",
+        "food is amazing, but the subway is so crowded.",
+        "The food is amazing, but the subway is so crowded.",
+        "I love it. The food is amazing, but the subway is so crowded."
+      ],
+      "distractors": [
+        "I love it. The soup is cold, but the jacket is cheap.",
+        "I lost my umbrella this morning.",
+        "It's about thirty minutes on foot."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "B",
+      "text_en": "I know what you mean. What brings you to the conference?",
+      "text_ko": "무슨 말인지 알아요. 어떻게 콘퍼런스에 오셨어요?",
+      "buildup_chunks": [
+        "to the conference?",
+        "What brings you to the conference?",
+        "I know what you mean. What brings you to the conference?"
+      ],
+      "distractors": [
+        "I know what you mean. What brings you to the hospital?",
+        "What does it look like?",
+        "When will she be back?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "A",
+      "text_en": "I design apps for a small startup.",
+      "text_ko": "작은 스타트업에서 앱을 디자인해요.",
+      "buildup_chunks": [
+        "a small startup.",
+        "design apps for a small startup.",
+        "I design apps for a small startup."
+      ],
+      "distractors": [
+        "I cook soup for a small restaurant.",
+        "I'd like a refund, please.",
+        "I'm calling to ask about your hours."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "B",
+      "text_en": "Really? I work on a banking app. We have a lot in common.",
+      "text_ko": "정말요? 저는 뱅킹 앱 일을 해요. 공통점이 많네요.",
+      "buildup_chunks": [
+        "lot in common.",
+        "We have a lot in common.",
+        "Really? I work on a banking app. We have a lot in common."
+      ],
+      "distractors": [
+        "Really? I eat a lot of apples. We have a lot of fruit.",
+        "Really? I have a fever.",
+        "I see his point, but I don't agree."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "A",
+      "text_en": "That's great. What do you think of the talks so far?",
+      "text_ko": "잘됐네요. 지금까지 강연은 어땠어요?",
+      "buildup_chunks": [
+        "talks so far?",
+        "think of the talks so far?",
+        "What do you think of the talks so far?",
+        "That's great. What do you think of the talks so far?"
+      ],
+      "distractors": [
+        "That's great. What do you think of the soup?",
+        "What time does it begin?",
+        "How much is a monthly membership?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "B",
+      "text_en": "The morning talk on design was really helpful.",
+      "text_ko": "디자인에 관한 오전 강연이 정말 도움이 됐어요.",
+      "buildup_chunks": [
+        "was really helpful.",
+        "talk on design was really helpful.",
+        "The morning talk on design was really helpful."
+      ],
+      "distractors": [
+        "The morning soup was really delicious.",
+        "The bus was really late this morning.",
+        "It started three days ago."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "A",
+      "text_en": "I agree. Oh, it looks like the next session is starting.",
+      "text_ko": "동의해요. 아, 다음 세션이 시작하는 것 같네요.",
+      "buildup_chunks": [
+        "session is starting.",
+        "like the next session is starting.",
+        "Oh, it looks like the next session is starting.",
+        "I agree. Oh, it looks like the next session is starting."
+      ],
+      "distractors": [
+        "I agree. Oh, it looks like the soup is ready.",
+        "I'm sorry, she's in a meeting.",
+        "Oh no. I forgot my umbrella."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "B",
+      "text_en": "It was really nice talking to you. Here's my card.",
+      "text_ko": "이야기 나눠서 정말 즐거웠어요. 제 명함이에요.",
+      "buildup_chunks": [
+        "Here's my card.",
+        "It was really nice talking to you. Here's my card."
+      ],
+      "distractors": [
+        "It was really nice eating with you. Here's the bill.",
+        "Here's your room key.",
+        "I'll take both. Here's my cash."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "A",
+      "text_en": "Thanks! Let's keep in touch. I'll email you.",
+      "text_ko": "고마워요! 계속 연락해요. 이메일 보낼게요.",
+      "buildup_chunks": [
+        "I'll email you.",
+        "Thanks! Let's keep in touch. I'll email you."
+      ],
+      "distractors": [
+        "Thanks! Let's keep in touch with the soup.",
+        "Thanks! I'll take this medicine.",
+        "No thanks. I'm just looking."
+      ]
+    }
+  ]
+}

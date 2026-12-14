@@ -1,0 +1,198 @@
+{
+  "week_no": 10,
+  "title": "옷 가게에서 쇼핑하기",
+  "situation_ko": "민수가 겨울 재킷을 사러 옷 가게에 갑니다. 점원에게 사이즈와 색을 묻고, 입어 본 뒤 가격과 할인을 확인하고 계산합니다.",
+  "role_a_name": "Clerk",
+  "role_a_desc_ko": "옷 가게 점원. 세일 중인 상품을 잘 안다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "겨울 재킷을 찾는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hello! Can I help you find something?",
+      "text_ko": "안녕하세요! 찾으시는 거 도와드릴까요?",
+      "buildup_chunks": [
+        "you find something?",
+        "Can I help you find something?",
+        "Hello! Can I help you find something?"
+      ],
+      "distractors": [
+        "Hello! Can I help you cook something?",
+        "Hello! Are you ready to order?",
+        "Goodbye! See you tomorrow."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes, I'm looking for a warm jacket.",
+      "text_ko": "네, 따뜻한 재킷을 찾고 있어요.",
+      "buildup_chunks": [
+        "a warm jacket.",
+        "I'm looking for a warm jacket.",
+        "Yes, I'm looking for a warm jacket."
+      ],
+      "distractors": [
+        "Yes, I'm looking for my car key.",
+        "No, I'm a bank clerk.",
+        "Yes, it's a warm day."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "How about this gray one? It's on sale.",
+      "text_ko": "이 회색 재킷은 어떠세요? 세일 중이에요.",
+      "buildup_chunks": [
+        "It's on sale.",
+        "How about this gray one? It's on sale."
+      ],
+      "distractors": [
+        "How about this soup? It's very hot.",
+        "How about Saturday at three?",
+        "This gray cat is mine."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "I like the style. Can I try it on?",
+      "text_ko": "스타일이 마음에 들어요. 입어 봐도 돼요?",
+      "buildup_chunks": [
+        "try it on?",
+        "Can I try it on?",
+        "I like the style. Can I try it on?"
+      ],
+      "distractors": [
+        "I like the soup. Can I eat it here?",
+        "I like my job. Can I go home?",
+        "I don't like gray. It's sad."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Of course. What size do you usually wear?",
+      "text_ko": "물론이죠. 보통 어떤 사이즈 입으세요?",
+      "buildup_chunks": [
+        "you usually wear?",
+        "What size do you usually wear?",
+        "Of course. What size do you usually wear?"
+      ],
+      "distractors": [
+        "Of course. What time do you usually wake up?",
+        "Of course. What color is your car?",
+        "What size is your house?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Medium. Where is the fitting room?",
+      "text_ko": "미디엄이요. 탈의실은 어디예요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Medium. Where is the bus stop?",
+        "Medium, please. Not too spicy.",
+        "I'm fine. Where are you from?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "It's over there, next to the shoes.",
+      "text_ko": "저쪽, 신발 옆에 있어요.",
+      "buildup_chunks": [
+        "to the shoes.",
+        "over there, next to the shoes.",
+        "It's over there, next to the shoes."
+      ],
+      "distractors": [
+        "It's over there, next to the station.",
+        "It's twenty dollars.",
+        "They are my shoes."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "It fits well. How much is it?",
+      "text_ko": "잘 맞네요. 얼마예요?",
+      "buildup_chunks": [
+        "much is it?",
+        "How much is it?",
+        "It fits well. How much is it?"
+      ],
+      "distractors": [
+        "It fits well. How old is it?",
+        "It's too big. I don't like it.",
+        "How many shoes do you have?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "It's eighty dollars. It was one hundred.",
+      "text_ko": "80달러예요. 원래 100달러였어요.",
+      "buildup_chunks": [
+        "was one hundred.",
+        "It was one hundred.",
+        "It's eighty dollars. It was one hundred."
+      ],
+      "distractors": [
+        "It's eight o'clock. It was seven.",
+        "It's my jacket. It was a gift.",
+        "It's on the second floor."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "That's a good price. Do you have pants to match?",
+      "text_ko": "좋은 가격이네요. 어울리는 바지도 있어요?",
+      "buildup_chunks": [
+        "pants to match?",
+        "Do you have pants to match?",
+        "That's a good price. Do you have pants to match?"
+      ],
+      "distractors": [
+        "That's a good idea. Do you have a dog?",
+        "That's too expensive. Bye.",
+        "Do you have a table for two?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Yes, these pants are twenty percent off today.",
+      "text_ko": "네, 이 바지는 오늘 20퍼센트 할인이에요.",
+      "buildup_chunks": [
+        "percent off today.",
+        "pants are twenty percent off today.",
+        "Yes, these pants are twenty percent off today."
+      ],
+      "distractors": [
+        "Yes, these pants are twenty years old.",
+        "No, we don't have a fitting room.",
+        "Yes, the shoes are in the box."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Great. I'll take both. Can I pay in cash?",
+      "text_ko": "좋아요. 둘 다 살게요. 현금으로 계산해도 돼요?",
+      "buildup_chunks": [
+        "pay in cash?",
+        "Can I pay in cash?",
+        "Great. I'll take both. Can I pay in cash?"
+      ],
+      "distractors": [
+        "Great. I'll take the bus. Is it far?",
+        "Great. I'll have the soup.",
+        "No thanks. I'm just looking."
+      ]
+    }
+  ]
+}

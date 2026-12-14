@@ -3,5 +3,67 @@
   "week_no": 6,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0665",
+    "w0456",
+    "w0365",
+    "w0164",
+    "w0760",
+    "w0344",
+    "w0753",
+    "w0162",
+    "w0045",
+    "w0323",
+    "w0088",
+    "w0795",
+    "w0160",
+    "w0199",
+    "w0422"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W06P04",
+    "W06P05",
+    "W06P01"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 213468,
+    "listen_end_ms": 275839,
+    "segment_seqs": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "weather의 th는 혀를 이 사이에 살짝 넣고 [ð] 소리. whether와 발음이 같아요. like는 [라익]으로 짧게.",
+    "retell_keywords": [
+      "sing",
+      "plant a tree",
+      "myself",
+      "neglected space",
+      "hopes",
+      "dreams",
+      "laugh",
+      "not alone"
+    ],
+    "retell_guide_ko": "'온전히 나 자신으로' 같은 소원을 보며 강연자는 어떤 기분이었나요? 그 글들은 강연자에게 어떤 영향을 줬나요?",
+    "impromptu_topic_en": "A friend from a hot country is visiting Korea in winter. Tell them what the weather is like and what to bring.",
+    "impromptu_topic_ko": "더운 나라에 사는 친구가 겨울에 한국에 와요. 날씨가 어떤지, 무엇을 챙겨 와야 하는지 알려 주세요.",
+    "writing_prompt_ko": "내가 사는 곳의 날씨를 계절별로 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the weather in your city in each season."
+  }
 }

@@ -3,5 +3,61 @@
   "week_no": 11,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0285",
+    "w0076",
+    "w0078",
+    "w0150",
+    "w0408",
+    "w0265",
+    "w0655",
+    "w0576",
+    "w0305",
+    "w0198"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W11P03",
+    "W11P04",
+    "W11P01"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 81257,
+    "listen_end_ms": 155237,
+    "segment_seqs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "straight는 [스트레잇], t를 짧게 끊어요. turn left는 [턴레프트], n과 l을 이어요.",
+    "retell_keywords": [
+      "assembling",
+      "run out of time",
+      "ta-da",
+      "kindergarten",
+      "tallest",
+      "CEO",
+      "power"
+    ],
+    "retell_guide_ko": "사람들은 시간이 거의 끝날 때 무엇을 하나요? 가장 잘하는 팀은 누구였고, 그들은 무엇을 하지 않았나요?",
+    "impromptu_topic_en": "You are on the wrong bus. Ask the driver where to get off and how to go back.",
+    "impromptu_topic_ko": "버스를 잘못 탔어요. 기사님께 어디서 내려서 어떻게 돌아가야 하는지 물어보세요.",
+    "writing_prompt_ko": "출퇴근(또는 등하교) 길을 교통수단과 걸리는 시간과 함께 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your commute: transportation and how long it takes."
+  }
 }

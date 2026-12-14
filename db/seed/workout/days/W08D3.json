@@ -3,5 +3,67 @@
   "week_no": 8,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0183",
+    "w0460",
+    "w0721",
+    "w0089",
+    "w0005",
+    "w0370",
+    "w0621",
+    "w0186",
+    "w0260",
+    "w0416",
+    "w0752",
+    "w0083",
+    "w0476",
+    "w0100",
+    "w0253"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W08P05",
+    "W08P06",
+    "W08P02"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 276254,
+    "listen_end_ms": 328682,
+    "segment_seqs": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "walked는 [웍트], ed가 [t]로 끝나요. ate는 [에잇].",
+    "retell_keywords": [
+      "life better",
+      "hands",
+      "told",
+      "scary",
+      "powerful",
+      "fear",
+      "light",
+      "call to action"
+    ],
+    "retell_guide_ko": "손을 들지 않은 사람들은 어떤 사람이라고 했나요? 우리는 무엇을 두려워한다고 했나요?",
+    "impromptu_topic_en": "Tell a story about a time someone helped you and made your day better.",
+    "impromptu_topic_ko": "누군가 나를 도와줘서 하루가 좋아졌던 경험을 이야기해 보세요.",
+    "writing_prompt_ko": "누군가가 나에게 해 준 고마운 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about something kind someone did for you."
+  }
 }

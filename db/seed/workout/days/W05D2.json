@@ -3,5 +3,67 @@
   "week_no": 5,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0639",
+    "w0072",
+    "w0157",
+    "w0745",
+    "w0441",
+    "w0391",
+    "w0542",
+    "w0120",
+    "w0161",
+    "w0683",
+    "w0016",
+    "w0074",
+    "w0022",
+    "w0205",
+    "w0026"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W05P04",
+    "W05P05",
+    "W05P01"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 59811,
+    "listen_end_ms": 138892,
+    "segment_seqs": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "o'clock은 [어클락]처럼 앞을 약하게. 'two o'clock'은 이어서 [투어클락]. begin은 뒤 음절 gin에 강세.",
+    "retell_keywords": [
+      "New Orleans",
+      "music",
+      "parade",
+      "lost",
+      "Joan",
+      "mother",
+      "death",
+      "sudden"
+    ],
+    "retell_guide_ko": "강연자는 어떤 도시를 사랑하나요? 2009년에 어떤 일이 있었고, 그 사람은 강연자에게 어떤 존재였나요?",
+    "impromptu_topic_en": "Your favorite restaurant opens at a new time. Call a friend and tell them the new time and when to meet.",
+    "impromptu_topic_ko": "단골 식당의 영업시간이 바뀌었어요. 친구에게 바뀐 시간과 몇 시에 만날지 말해 보세요.",
+    "writing_prompt_ko": "하루 중 중요한 일정 3–5개를 시간과 함께 써 보세요(예: 회의, 점심, 운동).",
+    "writing_prompt_en": "Write 3–5 sentences about your schedule today with times (meeting, lunch, exercise, etc.)."
+  }
 }

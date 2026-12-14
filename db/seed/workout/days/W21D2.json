@@ -3,5 +3,60 @@
   "week_no": 21,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0799",
+    "w0195",
+    "w0337",
+    "w0482",
+    "w0610",
+    "w0789",
+    "w0247",
+    "w0703"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W21P03",
+    "W21P04",
+    "W21P01"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 110839,
+    "listen_end_ms": 205006,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "explain [익스플레인], plain에 강세. First, I'll ~에서 쉼표 뒤에 잠깐 쉬어요.",
+    "retell_keywords": [
+      "Harvard Study",
+      "75 years",
+      "724 men",
+      "rare",
+      "alive",
+      "90s",
+      "children",
+      "director"
+    ],
+    "retell_guide_ko": "하버드 성인 발달 연구는 몇 년 동안 몇 명의 삶을 추적했나요? 지금 연구는 누구까지 넓어졌나요?",
+    "impromptu_topic_en": "Explain a problem in your company or school in one minute and suggest one solution.",
+    "impromptu_topic_ko": "회사나 학교의 문제 하나를 1분 동안 설명하고 해결책을 하나 제안해 보세요.",
+    "writing_prompt_ko": "내가 해결하고 싶은 문제 하나를 3–5문장으로 설명해 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences explaining a problem you want to solve."
+  }
 }

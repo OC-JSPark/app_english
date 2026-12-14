@@ -3,5 +3,59 @@
   "week_no": 24,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0316",
+    "w0411",
+    "w0456",
+    "w0638",
+    "w0681",
+    "w0688",
+    "w0703",
+    "w0023"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W24P06",
+    "W24P07",
+    "W24P05"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 606057,
+    "listen_end_ms": 699784,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "repeat [리핏], peat에 강세. deadline [데드라인], dead에 강세.",
+    "retell_keywords": [
+      "disclosure",
+      "vulnerable",
+      "rewarding",
+      "understood",
+      "loss",
+      "missing out",
+      "teaching ourselves"
+    ],
+    "retell_guide_ko": "강연자가 마지막으로 도전해 보라고 한 것은 무엇인가요? 낯선 사람과 이야기하지 않으면 무엇을 놓친다고 했나요?",
+    "impromptu_topic_en": "The interviewer asks where you see yourself in five years. Talk about your plans and why.",
+    "impromptu_topic_ko": "면접관이 5년 후의 모습을 물어요. 계획과 이유를 말해 보세요.",
+    "writing_prompt_ko": "5년 후 나의 모습과 그것을 위해 할 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about where you see yourself in five years and what you'll do to get there."
+  }
 }

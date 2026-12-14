@@ -3,5 +3,60 @@
   "week_no": 22,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0369",
+    "w0205",
+    "w0214",
+    "w0038",
+    "w0322",
+    "w0337",
+    "w0449",
+    "w0455"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W22P06",
+    "W22P07",
+    "W22P04"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 683089,
+    "listen_end_ms": 759131,
+    "segment_seqs": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "fair [페어], confirm [컨펌]. Exactly [이그잭틀리]는 확신 있게 내려요.",
+    "retell_keywords": [
+      "not smooth",
+      "arguments",
+      "wisdom",
+      "old as the hills",
+      "messy",
+      "complicated",
+      "lifelong",
+      "retirement"
+    ],
+    "retell_guide_ko": "좋은 관계가 늘 순탄해야 하나요? 이 지혜를 실천하기 어려운 이유는 무엇인가요?",
+    "impromptu_topic_en": "You and a coworker both want the same vacation week. Negotiate a fair solution.",
+    "impromptu_topic_ko": "동료와 내가 같은 주에 휴가를 가고 싶어 해요. 공정한 해결책을 협상해 보세요.",
+    "writing_prompt_ko": "협상(또는 의논) 결과를 정리하는 문장 3–5개를 써 보세요(가격, 날짜, 다음 단계).",
+    "writing_prompt_en": "Write 3–5 sentences summarizing the result of a negotiation: price, date, and next steps."
+  }
 }

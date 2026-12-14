@@ -3,5 +3,60 @@
   "week_no": 18,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0685",
+    "w0533",
+    "w0200",
+    "w0195",
+    "w0278",
+    "w0546",
+    "w0071",
+    "w0275"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W18P03",
+    "W18P04",
+    "W18P01"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 398561,
+    "listen_end_ms": 465580,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "I think we should는 [아이씽크위슈드], should를 약하게. March [마치], r을 살짝.",
+    "retell_keywords": [
+      "ums and ahs",
+      "keys",
+      "meaning",
+      "volume",
+      "quiet",
+      "stage",
+      "wedding speech",
+      "warmed up"
+    ],
+    "retell_guide_ko": "같은 문장도 어떻게 말하느냐에 따라 의미가 어떻게 달라지나요? 말하기 전에 무엇이 필요하다고 했나요?",
+    "impromptu_topic_en": "Your coworker suggests working on Saturday to finish a project. Give your opinion with a reason.",
+    "impromptu_topic_ko": "동료가 프로젝트를 끝내려고 토요일에 일하자고 해요. 이유를 들어 의견을 말해 보세요.",
+    "writing_prompt_ko": "회사(또는 학교)에서 바꾸고 싶은 점 하나와 이유를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about one thing you want to change at work (or school) and why."
+  }
 }

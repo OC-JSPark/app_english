@@ -3,5 +3,67 @@
   "week_no": 6,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0761",
+    "w0560",
+    "w0735",
+    "w0780",
+    "w0648",
+    "w0254",
+    "w0666",
+    "w0623",
+    "w0376",
+    "w0230",
+    "w0573",
+    "w0407",
+    "w0474",
+    "w0288",
+    "w0720"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W06P01",
+    "W06P02",
+    "W06P03"
+  ],
+  "ted": {
+    "talk_code": "ted_chang_before_i_die",
+    "listen_start_ms": 173723,
+    "listen_end_ms": 238619,
+    "segment_seqs": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "raining의 r은 혀끝을 입천장에 닿지 않게 둥글게 말아요. umbrella는 가운데 brel에 강세 [엄브렐러].",
+    "retell_keywords": [
+      "chalk",
+      "experiment",
+      "wall",
+      "filled",
+      "wrote",
+      "sing",
+      "plant a tree",
+      "hold her"
+    ],
+    "retell_guide_ko": "벽은 하루 만에 어떻게 됐나요? 사람들이 쓴 소원 중 기억나는 것을 말해 보세요.",
+    "impromptu_topic_en": "You are planning a picnic, but the forecast says rain. Tell your friend and suggest an indoor plan.",
+    "impromptu_topic_ko": "소풍을 계획했는데 비 예보가 있어요. 친구에게 알리고 실내 계획을 제안해 보세요.",
+    "writing_prompt_ko": "오늘 날씨와 그 날씨에 맞게 입은 옷을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about today's weather and what you are wearing for it."
+  }
 }

@@ -3,5 +3,59 @@
   "week_no": 20,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0208",
+    "w0141",
+    "w0511",
+    "w0117",
+    "w0080",
+    "w0214",
+    "w0200",
+    "w0157"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W20P03",
+    "W20P04",
+    "W20P02"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 464230,
+    "listen_end_ms": 539097,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Wednesday [웬즈데이], 가운데 d는 소리 내지 않아요. training session [트레이닝 세션].",
+    "retell_keywords": [
+      "talk not cheap",
+      "experience",
+      "not about you",
+      "promotional",
+      "repeat",
+      "weeds",
+      "details"
+    ],
+    "retell_guide_ko": "다른 사람의 경험을 내 경험과 같다고 하면 왜 안 되나요? 세부 사항에 빠지면 왜 안 되나요?",
+    "impromptu_topic_en": "Three team members are free at different times. Find one time that works for everyone.",
+    "impromptu_topic_ko": "팀원 세 명의 시간이 다 달라요. 모두가 되는 시간 하나를 찾아 제안해 보세요.",
+    "writing_prompt_ko": "약속이나 회의 일정을 바꿨던 경험을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you rescheduled a meeting or appointment."
+  }
 }

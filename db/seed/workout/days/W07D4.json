@@ -3,5 +3,66 @@
   "week_no": 7,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0715",
+    "w0581",
+    "w0555",
+    "w0420",
+    "w0192",
+    "w0466",
+    "w0593",
+    "w0057",
+    "w0369",
+    "w0550",
+    "w0030",
+    "w0223",
+    "w0386",
+    "w0135",
+    "w0787"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W07P06",
+    "W07P07",
+    "W07P04"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 170282,
+    "listen_end_ms": 222305,
+    "segment_seqs": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "quiet [콰이엇]과 quite [콰잇]을 구별하세요. weekends는 앞 week에 강세.",
+    "retell_keywords": [
+      "lollipop",
+      "took",
+      "home",
+      "four years",
+      "important person",
+      "miss you",
+      "dating"
+    ],
+    "retell_guide_ko": "그녀는 그날 어떤 기분이 들었나요? 4년 뒤 그녀는 강연자에게 무슨 말을 하러 왔나요?",
+    "impromptu_topic_en": "Your neighbor plays loud music late at night. Talk to them politely about the problem.",
+    "impromptu_topic_ko": "이웃이 밤늦게 음악을 크게 틀어요. 정중하게 문제를 이야기해 보세요.",
+    "writing_prompt_ko": "이 동네에 처음 온 사람에게 추천하고 싶은 장소를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences recommending places to a newcomer in your neighborhood."
+  }
 }

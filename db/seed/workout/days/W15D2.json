@@ -3,5 +3,59 @@
   "week_no": 15,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0604",
+    "w0090",
+    "w0281",
+    "w0653",
+    "w0460",
+    "w0765",
+    "w0484",
+    "w0377"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W15P03",
+    "W15P04",
+    "W15P01"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 83751,
+    "listen_end_ms": 160227,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "I'd rather는 [아이드래더], d가 살짝 들려요. quiet [콰이엇].",
+    "retell_keywords": [
+      "abilities",
+      "growth mindset",
+      "fixed mindset",
+      "tragic",
+      "judgment",
+      "cheat",
+      "run from difficulty"
+    ],
+    "retell_guide_ko": "어려운 문제를 받았을 때 두 그룹의 아이들은 어떻게 달랐나요? 고정 마인드셋 아이들은 다음에 무엇을 하겠다고 했나요?",
+    "impromptu_topic_en": "Your friend wants to go to a busy city, but you want to relax in nature. Suggest a compromise.",
+    "impromptu_topic_ko": "친구는 번화한 도시에 가고 싶고 나는 자연에서 쉬고 싶어요. 둘 다 좋은 방안을 제안해 보세요.",
+    "writing_prompt_ko": "여행할 때 도시와 자연 중 어디를 더 좋아하는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about whether you prefer cities or nature when you travel."
+  }
 }

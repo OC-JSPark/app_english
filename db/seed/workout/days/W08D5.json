@@ -3,5 +3,63 @@
   "week_no": 8,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0417",
+    "w0184",
+    "w0445",
+    "w0586",
+    "w0233",
+    "w0280",
+    "w0092",
+    "w0203",
+    "w0320",
+    "w0286",
+    "w0670",
+    "w0465",
+    "w0399",
+    "w0211",
+    "w0056"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W08P02",
+    "W08P06",
+    "W08P07"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 213676,
+    "listen_end_ms": 365741,
+    "segment_seqs": [
+      28,
+      31,
+      34,
+      37,
+      40,
+      42,
+      45,
+      48,
+      51,
+      54
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 과거형 -ed 소리([t], [d], [id])를 하나씩 살려 말해 보세요.",
+    "retell_keywords": [
+      "girl",
+      "lollipop",
+      "wedding",
+      "memory",
+      "leadership",
+      "change",
+      "powerful",
+      "thank"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 강연자는 리더십을 어떻게 다시 정의했나요?",
+    "impromptu_topic_en": "Talk about the best weekend you had this year. Where were you and who were you with?",
+    "impromptu_topic_ko": "올해 가장 좋았던 주말을 이야기해 보세요. 어디에서 누구와 있었나요?",
+    "writing_prompt_ko": "올해 가장 기억에 남는 경험을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your most memorable experience this year."
+  }
 }

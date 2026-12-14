@@ -1,0 +1,207 @@
+{
+  "week_no": 7,
+  "title": "새 이웃에게 동네 소개하기",
+  "situation_ko": "민수의 아파트에 새 이웃 리사가 이사 왔습니다. 엘리베이터에서 만난 두 사람은 집 구조와 동네의 가게·공원·지하철역 위치를 이야기합니다.",
+  "role_a_name": "Lisa",
+  "role_a_desc_ko": "어제 민수의 옆집으로 이사 온 디자이너. 동네를 전혀 모른다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "이 동네에서 5년째 사는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hi, I just moved in next door yesterday.",
+      "text_ko": "안녕하세요, 어제 옆집으로 막 이사 왔어요.",
+      "buildup_chunks": [
+        "next door yesterday.",
+        "just moved in next door yesterday.",
+        "Hi, I just moved in next door yesterday."
+      ],
+      "distractors": [
+        "Hi, I just ate lunch at home yesterday.",
+        "Hi, I work at a bank next door.",
+        "Bye, see you next year."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Welcome! How do you like the apartment?",
+      "text_ko": "환영해요! 집은 마음에 들어요?",
+      "buildup_chunks": [
+        "like the apartment?",
+        "How do you like the apartment?",
+        "Welcome! How do you like the apartment?"
+      ],
+      "distractors": [
+        "Welcome! How old is the apartment?",
+        "Thanks! I like your dog.",
+        "Goodbye! Where is your car?"
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "I love it. The kitchen is small, but the living room is large.",
+      "text_ko": "정말 좋아요. 부엌은 작지만 거실이 넓어요.",
+      "buildup_chunks": [
+        "room is large.",
+        "but the living room is large.",
+        "kitchen is small, but the living room is large.",
+        "The kitchen is small, but the living room is large.",
+        "I love it. The kitchen is small, but the living room is large."
+      ],
+      "distractors": [
+        "I love it. The bus is slow, but the train is fast.",
+        "I don't know. I live in Busan.",
+        "It's ten dollars."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "And the windows are big, so it's bright.",
+      "text_ko": "그리고 창문이 커서 밝죠.",
+      "buildup_chunks": [
+        "so it's bright.",
+        "windows are big, so it's bright.",
+        "And the windows are big, so it's bright."
+      ],
+      "distractors": [
+        "And the bank is closed, so it's dark.",
+        "And my brother is tall.",
+        "And the weather is cold, so it's snowing."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Yes! By the way, is there a market near here?",
+      "text_ko": "네! 그런데 이 근처에 시장이 있어요?",
+      "buildup_chunks": [
+        "market near here?",
+        "is there a market near here?",
+        "By the way, is there a market near here?",
+        "Yes! By the way, is there a market near here?"
+      ],
+      "distractors": [
+        "Yes! By the way, is there a beach in the kitchen?",
+        "No, I don't like shopping.",
+        "Is there a market in your bag?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Yes, there's a big one across the street.",
+      "text_ko": "네, 길 건너에 큰 시장이 있어요.",
+      "buildup_chunks": [
+        "across the street.",
+        "a big one across the street.",
+        "Yes, there's a big one across the street."
+      ],
+      "distractors": [
+        "Yes, there's a big dog in my room.",
+        "No, I don't have a car.",
+        "Yes, it's my birthday today."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Great. What about a park? I like to walk my dog.",
+      "text_ko": "좋네요. 공원은요? 강아지 산책을 좋아해서요.",
+      "buildup_chunks": [
+        "walk my dog.",
+        "I like to walk my dog.",
+        "Great. What about a park? I like to walk my dog."
+      ],
+      "distractors": [
+        "Great. What about a pizza? I like cheese.",
+        "Great. What time is it?",
+        "I don't have a dog. I have a cat."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "There's a nice park behind the library.",
+      "text_ko": "도서관 뒤에 좋은 공원이 있어요.",
+      "buildup_chunks": [
+        "behind the library.",
+        "a nice park behind the library.",
+        "There's a nice park behind the library."
+      ],
+      "distractors": [
+        "There's a nice cake in the kitchen.",
+        "The library opens at nine.",
+        "I read books every night."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Perfect. How far is the subway station?",
+      "text_ko": "완벽하네요. 지하철역은 얼마나 멀어요?",
+      "buildup_chunks": [
+        "the subway station?",
+        "How far is the subway station?",
+        "Perfect. How far is the subway station?"
+      ],
+      "distractors": [
+        "Perfect. How old is the subway?",
+        "How far is your birthday?",
+        "Perfect. How much is the park?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "It's about a five-minute walk from here.",
+      "text_ko": "여기서 걸어서 5분 정도예요.",
+      "buildup_chunks": [
+        "walk from here.",
+        "about a five-minute walk from here.",
+        "It's about a five-minute walk from here."
+      ],
+      "distractors": [
+        "It's about five dollars from here.",
+        "It's my fifth apartment.",
+        "I walk my dog in the morning."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "This town seems really safe and quiet.",
+      "text_ko": "이 동네는 정말 안전하고 조용한 것 같아요.",
+      "buildup_chunks": [
+        "safe and quiet.",
+        "town seems really safe and quiet.",
+        "This town seems really safe and quiet."
+      ],
+      "distractors": [
+        "This town seems really hot and noisy.",
+        "This apartment is my office.",
+        "This park is behind the moon."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "It is. But the street gets a little noisy on weekends.",
+      "text_ko": "맞아요. 그런데 주말엔 거리가 좀 시끄러워져요.",
+      "buildup_chunks": [
+        "noisy on weekends.",
+        "gets a little noisy on weekends.",
+        "But the street gets a little noisy on weekends.",
+        "It is. But the street gets a little noisy on weekends."
+      ],
+      "distractors": [
+        "It is. But my brother is a little shy.",
+        "No. The library is closed.",
+        "It's a five-minute walk to Busan."
+      ]
+    }
+  ]
+}

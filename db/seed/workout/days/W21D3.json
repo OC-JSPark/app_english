@@ -3,5 +3,60 @@
   "week_no": 21,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0521",
+    "w0601",
+    "w0348",
+    "w0524",
+    "w0460",
+    "w0685",
+    "w0547",
+    "w0548"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W21P05",
+    "W21P04",
+    "W21P06"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 205048,
+    "listen_end_ms": 288173,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Every time [에브리타임], 강세는 time. saves [세이브즈], z 소리로 끝나요.",
+    "retell_keywords": [
+      "sophomores",
+      "war",
+      "tenements",
+      "interviewed",
+      "medical exams",
+      "parents",
+      "factory workers",
+      "lawyers"
+    ],
+    "retell_guide_ko": "연구에 참여한 두 그룹은 어떤 사람들이었나요? 그들은 자라서 어떤 일을 하게 됐나요?",
+    "impromptu_topic_en": "Explain how to use an app or machine you use every day, step by step.",
+    "impromptu_topic_ko": "매일 쓰는 앱이나 기계의 사용법을 단계별로 설명해 보세요.",
+    "writing_prompt_ko": "무언가를 하는 방법을 순서대로 3–5문장으로 써 보세요(First, Next, Then).",
+    "writing_prompt_en": "Write 3–5 sentences explaining how to do something in order (First, Next, Then)."
+  }
 }

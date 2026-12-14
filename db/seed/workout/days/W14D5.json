@@ -3,5 +3,55 @@
   "week_no": 14,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0032",
+    "w0553",
+    "w0151",
+    "w0241",
+    "w0246",
+    "w0247",
+    "w0277",
+    "w0322"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W14P01",
+    "W14P03",
+    "W14P07"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 186997,
+    "listen_end_ms": 346030,
+    "segment_seqs": [
+      29,
+      32,
+      35,
+      38,
+      41,
+      44,
+      47,
+      50,
+      53,
+      56
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 전화에서는 숫자와 요일을 특히 또렷하게 말해요.",
+    "retell_keywords": [
+      "grit",
+      "marathon",
+      "graduate",
+      "talent",
+      "growth mindset",
+      "effort",
+      "failure"
+    ],
+    "retell_guide_ko": "두 주 동안 들은 강연을 정리해 보세요. 그릿이란 무엇이고, 어떻게 기를 수 있다고 했나요?",
+    "impromptu_topic_en": "Leave a voice message for a shop asking them to call you back about an order.",
+    "impromptu_topic_ko": "가게에 음성 메시지를 남겨서 주문 건으로 다시 전화해 달라고 해 보세요.",
+    "writing_prompt_ko": "이번 주에 꾸준히 한 일과 다음 주 목표를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what you did steadily this week and your goal for next week."
+  }
 }

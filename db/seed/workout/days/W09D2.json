@@ -3,5 +3,62 @@
   "week_no": 9,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0708",
+    "w0540",
+    "w0741",
+    "w0131",
+    "w0654",
+    "w0643",
+    "w0221",
+    "w0085",
+    "w0126",
+    "w0389"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W09P03",
+    "W09P04",
+    "W09P01"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 72260,
+    "listen_end_ms": 130240,
+    "segment_seqs": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Would you like는 [우쥬라익]처럼 d와 y가 합쳐져요. soup은 [수웁], 길게.",
+    "retell_keywords": [
+      "credit card",
+      "debt",
+      "happiness",
+      "less",
+      "more",
+      "college",
+      "hotel",
+      "camping"
+    ],
+    "retell_guide_ko": "물건이 많아진 결과는 무엇이었나요? 강연자가 말한 '적게 가진 기쁨'의 예를 들어 보세요.",
+    "impromptu_topic_en": "You are at a cafe with a friend who can't eat milk or eggs. Help them order.",
+    "impromptu_topic_ko": "우유와 달걀을 못 먹는 친구와 카페에 왔어요. 친구가 주문하도록 도와주세요.",
+    "writing_prompt_ko": "좋아하는 음식과 싫어하는 음식을 이유와 함께 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about food you like and dislike, with reasons."
+  }
 }

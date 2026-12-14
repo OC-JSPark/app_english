@@ -3,5 +3,67 @@
   "week_no": 7,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0443",
+    "w0659",
+    "w0004",
+    "w0781",
+    "w0105",
+    "w0613",
+    "w0452",
+    "w0538",
+    "w0353",
+    "w0487",
+    "w0641",
+    "w0236",
+    "w0769",
+    "w0036",
+    "w0007"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W07P03",
+    "W07P04",
+    "W07P05"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 75340,
+    "listen_end_ms": 150262,
+    "segment_seqs": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "bright의 br는 입술을 오므린 채 r로 이어요. market은 앞 mar에 강세, r은 굴려요.",
+    "retell_keywords": [
+      "university",
+      "last day",
+      "girl",
+      "remember",
+      "four years",
+      "cry",
+      "registration",
+      "peace"
+    ],
+    "retell_guide_ko": "강연자가 대학 마지막 날 만난 사람은 누구였나요? 그녀는 4년 전 어떤 기분이었나요?",
+    "impromptu_topic_en": "You are looking for a new apartment. Tell the real estate agent what kind of home you want.",
+    "impromptu_topic_ko": "새 집을 구하고 있어요. 부동산 중개인에게 원하는 집을 설명해 보세요.",
+    "writing_prompt_ko": "우리 동네에 있는 가게나 시설 3–5개를 위치와 함께 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about stores or places in your neighborhood and where they are."
+  }
 }

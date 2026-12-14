@@ -3,5 +3,59 @@
   "week_no": 16,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0143",
+    "w0348",
+    "w0638",
+    "w0118",
+    "w0598",
+    "w0657",
+    "w0607",
+    "w0195"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W16P05",
+    "W16P06",
+    "W16P01"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 450634,
+    "listen_end_ms": 540166,
+    "segment_seqs": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "exchange [익스체인지], change에 강세. instead [인스테드], stead에 강세.",
+    "retell_keywords": [
+      "pencil",
+      "South Bronx",
+      "Native American students",
+      "bottom to top",
+      "effort",
+      "difficulty",
+      "letter"
+    ],
+    "retell_guide_ko": "남부 브롱크스와 원주민 보호구역 학생들은 어떻게 변했나요? 이런 일은 왜 일어났나요?",
+    "impromptu_topic_en": "The hotel charged you twice for one night. Explain the problem at the front desk.",
+    "impromptu_topic_ko": "호텔이 하룻밤 요금을 두 번 결제했어요. 프런트에서 문제를 설명해 보세요.",
+    "writing_prompt_ko": "잃어버린 물건을 찾은 경험(또는 못 찾은 경험)을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you lost something and found it (or didn't)."
+  }
 }

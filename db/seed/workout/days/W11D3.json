@@ -3,5 +3,60 @@
   "week_no": 11,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0574",
+    "w0190",
+    "w0485",
+    "w0104",
+    "w0235",
+    "w0473",
+    "w0800",
+    "w0529",
+    "w0347",
+    "w0645"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W11P05",
+    "W11P06",
+    "W11P02"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 153257,
+    "listen_end_ms": 202237,
+    "segment_seqs": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "thirty [써리]의 th는 혀를 이 사이에. foot은 [풋], 짧은 u 소리.",
+    "retell_keywords": [
+      "business students",
+      "single right plan",
+      "execute",
+      "prototypes",
+      "fix",
+      "feedback"
+    ],
+    "retell_guide_ko": "경영학과 학생들은 어떻게 훈련받았나요? 유치원생은 어떻게 다르게 시작했고, 그 결과 무엇이 좋았나요?",
+    "impromptu_topic_en": "Your friend wants to visit your city for one day. Recommend how to travel around: subway, bus, or taxi.",
+    "impromptu_topic_ko": "친구가 우리 도시에 하루 놀러 와요. 지하철, 버스, 택시 중 어떻게 다니면 좋을지 추천해 보세요.",
+    "writing_prompt_ko": "우리 도시의 대중교통 좋은 점과 불편한 점을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the good and bad points of public transportation in your city."
+  }
 }

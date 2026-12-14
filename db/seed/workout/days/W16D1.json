@@ -3,5 +3,59 @@
   "week_no": 16,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0270",
+    "w0735",
+    "w0051",
+    "w0396",
+    "w0129",
+    "w0458",
+    "w0134",
+    "w0141"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W16P01",
+    "W16P02",
+    "W16P03"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 288945,
+    "listen_end_ms": 364264,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "earphones [이어폰즈], ear에 강세. doesn't work는 [더즌웍], t가 거의 안 들려요.",
+    "retell_keywords": [
+      "online math game",
+      "effort",
+      "strategy",
+      "progress",
+      "process",
+      "perseverance",
+      "confidence"
+    ],
+    "retell_guide_ko": "강연자 팀이 만든 수학 게임은 무엇을 보상했나요? '아직'이라는 말은 아이들에게 무엇을 줬나요?",
+    "impromptu_topic_en": "The coffee machine you bought last week stopped working. Call the store and explain.",
+    "impromptu_topic_ko": "지난주에 산 커피 머신이 고장 났어요. 가게에 전화해서 상황을 설명해 보세요.",
+    "writing_prompt_ko": "사거나 쓰던 물건에 문제가 생겼던 경험을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time something you bought had a problem."
+  }
 }

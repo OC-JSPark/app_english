@@ -3,5 +3,60 @@
   "week_no": 15,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0721",
+    "w0719",
+    "w0063",
+    "w0464",
+    "w0555",
+    "w0533",
+    "w0701",
+    "w0019"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W15P01",
+    "W15P02",
+    "W15P03"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 13039,
+    "listen_end_ms": 74084,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "long weekend는 [롱위켄드], g를 약하게. trip의 tr은 [츄립]처럼.",
+    "retell_keywords": [
+      "Not Yet",
+      "failing grade",
+      "learning curve",
+      "path",
+      "future",
+      "turning point",
+      "children",
+      "challenge"
+    ],
+    "retell_guide_ko": "어떤 학교에서는 과목을 통과하지 못하면 어떤 성적을 줬나요? 그 성적이 좋은 이유는 무엇인가요?",
+    "impromptu_topic_en": "You have three free days next month. Tell a friend where you want to travel and why.",
+    "impromptu_topic_ko": "다음 달에 3일 휴가가 생겼어요. 친구에게 어디로 여행 가고 싶은지와 이유를 말해 보세요.",
+    "writing_prompt_ko": "가 보고 싶은 여행지 하나를 3–5문장으로 써 보세요. 왜 가고 싶은지도 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a place you want to travel to and why."
+  }
 }

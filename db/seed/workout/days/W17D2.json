@@ -3,5 +3,59 @@
   "week_no": 17,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0600",
+    "w0195",
+    "w0548",
+    "w0547",
+    "w0208",
+    "w0382",
+    "w0762",
+    "w0267"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W17P03",
+    "W17P04",
+    "W17P02"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 93475,
+    "listen_end_ms": 163564,
+    "segment_seqs": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "department [디파트먼트], par에 강세. digital [디지틀], di에 강세.",
+    "retell_keywords": [
+      "complaining",
+      "weather",
+      "viral misery",
+      "exaggeration",
+      "awesome",
+      "facts",
+      "opinions"
+    ],
+    "retell_guide_ko": "강연자는 불평을 무엇이라고 불렀나요? 과장과 사실·의견 혼동은 왜 문제인가요?",
+    "impromptu_topic_en": "A new employee joins your team. Explain what your team does and who does what.",
+    "impromptu_topic_ko": "팀에 신입 사원이 왔어요. 우리 팀이 하는 일과 누가 무엇을 하는지 설명해 보세요.",
+    "writing_prompt_ko": "우리 팀(또는 반)의 구성원과 각자의 역할을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the members of your team (or class) and their roles."
+  }
 }

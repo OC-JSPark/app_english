@@ -3,5 +3,57 @@
   "week_no": 11,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0402",
+    "w0064",
+    "w0619",
+    "w0350",
+    "w0293",
+    "w0442",
+    "w0069",
+    "w0702",
+    "w0284",
+    "w0210"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W11P02",
+    "W11P05",
+    "W11P07"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 32257,
+    "listen_end_ms": 248237,
+    "segment_seqs": [
+      2,
+      6,
+      10,
+      13,
+      17,
+      21,
+      25,
+      28,
+      32,
+      36
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 길 안내 명령문(Go, Turn, Take, Get off)은 동사를 또렷하게 시작해요.",
+    "retell_keywords": [
+      "marshmallow",
+      "spaghetti",
+      "kindergarten",
+      "prototypes",
+      "business students",
+      "architects",
+      "team"
+    ],
+    "retell_guide_ko": "이번 주 강연 내용을 정리해 보세요. 유치원생이 경영학과 학생보다 잘한 이유는 무엇인가요?",
+    "impromptu_topic_en": "Give directions from your home to your favorite restaurant, as if talking on the phone.",
+    "impromptu_topic_ko": "전화로 말하듯이 우리 집에서 내가 좋아하는 식당까지 가는 길을 안내해 보세요.",
+    "writing_prompt_ko": "이번 주에 이용한 교통수단과 다닌 곳을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about the transportation you used and places you went this week."
+  }
 }

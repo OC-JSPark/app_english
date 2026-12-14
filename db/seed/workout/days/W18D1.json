@@ -3,5 +3,59 @@
   "week_no": 18,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0678",
+    "w0205",
+    "w0016",
+    "w0377",
+    "w0537",
+    "w0694",
+    "w0066",
+    "w0703"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W18P01",
+    "W18P02",
+    "W18P03"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 317501,
+    "listen_end_ms": 397695,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "launch [론치], au는 [오]. opinion [어피니언], pi에 강세.",
+    "retell_keywords": [
+      "timbre",
+      "hot chocolate",
+      "train",
+      "prosody",
+      "meaning",
+      "monotonic",
+      "silence"
+    ],
+    "retell_guide_ko": "사람들은 어떤 목소리를 좋아한다고 했나요? 억양(prosody)은 왜 중요하고, 침묵은 어떻게 쓰라고 했나요?",
+    "impromptu_topic_en": "In a team meeting, your boss asks for ideas to save money. Share one idea with a reason.",
+    "impromptu_topic_ko": "팀 회의에서 상사가 비용 절감 아이디어를 물어요. 이유와 함께 아이디어 하나를 말해 보세요.",
+    "writing_prompt_ko": "최근 회의(또는 모임)에서 정한 일을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about something decided at a recent meeting or gathering."
+  }
 }

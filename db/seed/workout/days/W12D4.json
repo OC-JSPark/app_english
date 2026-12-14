@@ -3,5 +3,61 @@
   "week_no": 12,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0669",
+    "w0425",
+    "w0575",
+    "w0744",
+    "w0231",
+    "w0187",
+    "w0528",
+    "w0229",
+    "w0686",
+    "w0240"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W12P07",
+    "W12P05",
+    "W12P06"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 358257,
+    "listen_end_ms": 402237,
+    "segment_seqs": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "Could I는 [쿠다이]처럼 d와 I를 이어요. twelve-oh-five는 [트웰브 오우 파이브].",
+    "retell_keywords": [
+      "website",
+      "blog",
+      "step-by-step",
+      "examples",
+      "world records",
+      "contact sport",
+      "ta-da"
+    ],
+    "retell_guide_ko": "관심 있는 사람은 어디에서 무엇을 볼 수 있나요? 강연자가 말한 핵심 교훈은 무엇인가요?",
+    "impromptu_topic_en": "You arrive at the hotel, but they can't find your reservation. Explain and solve the problem.",
+    "impromptu_topic_ko": "호텔에 도착했는데 예약이 없다고 해요. 상황을 설명하고 문제를 해결해 보세요.",
+    "writing_prompt_ko": "다음 여행이나 출장의 숙소·식당 계획을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your hotel and restaurant plans for your next trip."
+  }
 }

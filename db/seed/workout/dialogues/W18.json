@@ -1,0 +1,195 @@
+{
+  "week_no": 18,
+  "title": "회의에서 의견 말하기",
+  "situation_ko": "민수의 팀이 새 앱 기능 출시 일정을 논의합니다. 팀장 그레이스가 의견을 묻자 민수는 이유를 들어 의견을 말하고, 동료의 의견에 정중하게 반대하며 절충안을 냅니다.",
+  "role_a_name": "Grace",
+  "role_a_desc_ko": "디지털 서비스팀 팀장. 의견을 골고루 듣는다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "모바일 앱 담당자(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Let's start. Today we need to decide the launch date.",
+      "text_ko": "시작하죠. 오늘은 출시 날짜를 정해야 해요.",
+      "buildup_chunks": [
+        "the launch date.",
+        "need to decide the launch date.",
+        "Today we need to decide the launch date.",
+        "Let's start. Today we need to decide the launch date."
+      ],
+      "distractors": [
+        "Let's eat. Today we need to order pizza.",
+        "Let's take a trip to Jeju.",
+        "Today is my birthday."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Okay. Can I share my opinion first?",
+      "text_ko": "네. 제가 먼저 의견을 말해도 될까요?",
+      "buildup_chunks": [
+        "my opinion first?",
+        "Can I share my opinion first?",
+        "Okay. Can I share my opinion first?"
+      ],
+      "distractors": [
+        "Okay. Can I share my soup first?",
+        "Okay. Can I try it on first?",
+        "Can I pay in cash first?"
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Of course. Go ahead.",
+      "text_ko": "물론이죠. 말씀하세요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "Of course. Go to bed.",
+        "Of course. It's on sale.",
+        "Go straight and turn left."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "I think we should launch in March, not February.",
+      "text_ko": "2월이 아니라 3월에 출시해야 한다고 생각해요.",
+      "buildup_chunks": [
+        "March, not February.",
+        "should launch in March, not February.",
+        "I think we should launch in March, not February."
+      ],
+      "distractors": [
+        "I think we should eat in March, not at noon.",
+        "I'd rather go somewhere quiet.",
+        "It started three days ago."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Why do you think so?",
+      "text_ko": "왜 그렇게 생각해요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Why do you like autumn?",
+        "What do you think of the jacket?",
+        "Where do you want to go?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "Because we need more time to test the payment feature.",
+      "text_ko": "결제 기능을 테스트할 시간이 더 필요하기 때문이에요.",
+      "buildup_chunks": [
+        "the payment feature.",
+        "time to test the payment feature.",
+        "we need more time to test the payment feature.",
+        "Because we need more time to test the payment feature."
+      ],
+      "distractors": [
+        "Because we need more cheese on the hamburger.",
+        "Because it's about thirty minutes on foot.",
+        "Because I lost my umbrella."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Jake thinks a late launch could hurt sales. What do you think?",
+      "text_ko": "제이크는 출시가 늦으면 매출에 타격이 있을 거래요. 어떻게 생각해요?",
+      "buildup_chunks": [
+        "do you think?",
+        "What do you think?",
+        "Jake thinks a late launch could hurt sales. What do you think?"
+      ],
+      "distractors": [
+        "Jake thinks a late lunch could be delicious.",
+        "Jake is looking for a warm jacket.",
+        "Jake, what size do you wear?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "I see his point, but I don't completely agree.",
+      "text_ko": "그 말도 일리가 있지만, 완전히 동의하지는 않아요.",
+      "buildup_chunks": [
+        "don't completely agree.",
+        "point, but I don't completely agree.",
+        "I see his point, but I don't completely agree."
+      ],
+      "distractors": [
+        "I see his car, but I don't like the color.",
+        "I see. When did it start?",
+        "I agree. Let's take a break."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Why not? Can you explain?",
+      "text_ko": "왜요? 설명해 줄 수 있어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Why not? Can you cook?",
+        "Where is it? Can you walk there?",
+        "How much is it? Can I pay in cash?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "If the app has errors, we could lose customers.",
+      "text_ko": "앱에 오류가 있으면 고객을 잃을 수 있어요.",
+      "buildup_chunks": [
+        "could lose customers.",
+        "has errors, we could lose customers.",
+        "If the app has errors, we could lose customers."
+      ],
+      "distractors": [
+        "If the soup is cold, we could eat it.",
+        "If the weather is good, let's go skiing.",
+        "If you lose your bag, call me."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Good point. How about a small launch in February first?",
+      "text_ko": "좋은 지적이에요. 2월에 먼저 작게 출시하는 건 어때요?",
+      "buildup_chunks": [
+        "in February first?",
+        "a small launch in February first?",
+        "How about a small launch in February first?",
+        "Good point. How about a small launch in February first?"
+      ],
+      "distractors": [
+        "Good point. How about a small pizza first?",
+        "How about this gray one?",
+        "How about Jeju Island?"
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "That's a good idea. Then we can fix problems before March.",
+      "text_ko": "좋은 생각이에요. 그러면 3월 전에 문제를 고칠 수 있어요.",
+      "buildup_chunks": [
+        "problems before March.",
+        "we can fix problems before March.",
+        "Then we can fix problems before March.",
+        "That's a good idea. Then we can fix problems before March."
+      ],
+      "distractors": [
+        "That's a good idea. Then we can eat before March.",
+        "That's mine! You saved my day.",
+        "That's too bad. I'll stay home."
+      ]
+    }
+  ]
+}

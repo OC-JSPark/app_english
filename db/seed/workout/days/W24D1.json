@@ -3,5 +3,60 @@
   "week_no": 24,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0055",
+    "w0789",
+    "w0794",
+    "w0277",
+    "w0548",
+    "w0427",
+    "w0195",
+    "w0253"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W24P01",
+    "W24P02",
+    "W24P03"
+  ],
+  "ted": {
+    "talk_code": "ted_stark_strangers",
+    "listen_start_ms": 359923,
+    "listen_end_ms": 424841,
+    "segment_seqs": [
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "yourself [유어셀프], self에 강세. I've worked [아이브웍트], ve를 살짝 들리게.",
+    "retell_keywords": [
+      "connection",
+      "communicate",
+      "quick interaction",
+      "honest",
+      "bias",
+      "close people",
+      "read our minds",
+      "scratch"
+    ],
+    "retell_guide_ko": "우리는 왜 낯선 사람과 소통이 잘 될까요? 가까운 사람에게는 어떤 기대를 한다고 했나요?",
+    "impromptu_topic_en": "An interviewer asks you to introduce yourself in one minute. Talk about your job, strengths, and goals.",
+    "impromptu_topic_ko": "면접관이 1분 자기소개를 요청해요. 하는 일, 강점, 목표를 말해 보세요.",
+    "writing_prompt_ko": "면접용 자기소개를 3–5문장으로 써 보세요(이름, 경력, 지금 하는 일).",
+    "writing_prompt_en": "Write a 3–5 sentence self-introduction for an interview: name, experience, and current work."
+  }
 }

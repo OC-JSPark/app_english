@@ -3,5 +3,55 @@
   "week_no": 21,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0277",
+    "w0316",
+    "w0322",
+    "w0430",
+    "w0440",
+    "w0477",
+    "w0505",
+    "w0671"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W21P02",
+    "W21P04",
+    "W21P07"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 34756,
+    "listen_end_ms": 376819,
+    "segment_seqs": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 발표 부분(B가 이어 말하는 줄)은 청중을 보듯 천천히, 끊어서.",
+    "retell_keywords": [
+      "happy",
+      "healthy",
+      "Harvard",
+      "75 years",
+      "interviews",
+      "relationships",
+      "lessons"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 연구는 어떻게 진행됐고 무엇을 알게 됐나요?",
+    "impromptu_topic_en": "Give a two-minute presentation about a product you love: problem, how it works, summary.",
+    "impromptu_topic_ko": "좋아하는 제품을 2분 동안 발표해 보세요. 문제, 작동 방식, 요약 순서로.",
+    "writing_prompt_ko": "이번 주 발표 연습에서 잘된 점과 고칠 점을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about what went well and what to improve in this week's presentation practice."
+  }
 }

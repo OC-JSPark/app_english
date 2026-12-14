@@ -3,5 +3,60 @@
   "week_no": 21,
   "day_no": 4,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0208",
+    "w0379",
+    "w0282",
+    "w0537",
+    "w0248",
+    "w0243",
+    "w0313",
+    "w0270"
+  ],
+  "new_line_seqs": [
+    10,
+    11,
+    12
+  ],
+  "pattern_codes": [
+    "W21P06",
+    "W21P07",
+    "W21P05"
+  ],
+  "ted": {
+    "talk_code": "ted_waldinger_good_life",
+    "listen_start_ms": 296006,
+    "listen_end_ms": 382048,
+    "segment_seqs": [
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "To sum up [투써멉], sum과 up을 이어요. launch [론치].",
+    "retell_keywords": [
+      "questionnaires",
+      "living rooms",
+      "medical records",
+      "blood",
+      "brains",
+      "wealth",
+      "fame",
+      "relationships"
+    ],
+    "retell_guide_ko": "연구팀은 참가자의 삶을 알기 위해 무엇을 했나요? 75년 연구의 가장 분명한 메시지는 무엇인가요?",
+    "impromptu_topic_en": "After your presentation, someone asks a hard question. Answer honestly and offer to follow up.",
+    "impromptu_topic_ko": "발표 후 누군가 어려운 질문을 해요. 솔직하게 답하고 나중에 다시 알려 주겠다고 해 보세요.",
+    "writing_prompt_ko": "발표를 마무리하는 문장 3–5개를 써 보세요(요약, 감사, 질문 받기).",
+    "writing_prompt_en": "Write 3–5 sentences to end a presentation: summary, thanks, and inviting questions."
+  }
 }

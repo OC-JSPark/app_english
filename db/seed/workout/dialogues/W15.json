@@ -1,0 +1,205 @@
+{
+  "week_no": 15,
+  "title": "친구와 여행 계획 세우기",
+  "situation_ko": "민수와 친구 엠마가 다음 달 연휴에 함께 갈 여행을 계획합니다. 여행지, 기간, 교통편, 숙소를 의논하고 서로 다른 의견을 조율합니다.",
+  "role_a_name": "Emma",
+  "role_a_desc_ko": "민수의 친구. 바다와 맛있는 음식을 좋아한다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "산과 조용한 곳을 좋아하는 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "We have a long weekend next month. Let's take a trip!",
+      "text_ko": "다음 달에 연휴가 있어요. 여행 가요!",
+      "buildup_chunks": [
+        "take a trip!",
+        "Let's take a trip!",
+        "We have a long weekend next month. Let's take a trip!"
+      ],
+      "distractors": [
+        "We have a long meeting next month. Let's go home!",
+        "We have a sore throat. Let's see a doctor.",
+        "Let's take a bus to the bank."
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Good idea! Where do you want to go?",
+      "text_ko": "좋은 생각이에요! 어디 가고 싶어요?",
+      "buildup_chunks": [
+        "want to go?",
+        "Where do you want to go?",
+        "Good idea! Where do you want to go?"
+      ],
+      "distractors": [
+        "Good idea! What size do you want?",
+        "Good morning! How was your weekend?",
+        "Where do you want to sit?"
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "How about Jeju Island? The beaches are beautiful.",
+      "text_ko": "제주도 어때요? 해변이 아름다워요.",
+      "buildup_chunks": [
+        "beaches are beautiful.",
+        "The beaches are beautiful.",
+        "How about Jeju Island? The beaches are beautiful."
+      ],
+      "distractors": [
+        "How about this gray one? It's on sale.",
+        "How about the soup? It's hot.",
+        "Jeju Island is my brother."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "I'd rather go somewhere quiet, like the mountains.",
+      "text_ko": "저는 산처럼 조용한 데 가고 싶어요.",
+      "buildup_chunks": [
+        "like the mountains.",
+        "go somewhere quiet, like the mountains.",
+        "I'd rather go somewhere quiet, like the mountains."
+      ],
+      "distractors": [
+        "I'd rather pay in cash, like last time.",
+        "I'd like a hamburger and a salad.",
+        "I'd rather stay at the office."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Jeju has mountains too. We can do both.",
+      "text_ko": "제주에도 산이 있어요. 둘 다 할 수 있어요.",
+      "buildup_chunks": [
+        "can do both.",
+        "We can do both.",
+        "Jeju has mountains too. We can do both."
+      ],
+      "distractors": [
+        "Jeju has a bank too. We can pay there.",
+        "The bus has two doors.",
+        "We can't do anything."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "That's true. How long should we stay?",
+      "text_ko": "맞아요. 얼마나 머물까요?",
+      "buildup_chunks": [
+        "should we stay?",
+        "How long should we stay?",
+        "That's true. How long should we stay?"
+      ],
+      "distractors": [
+        "That's true. How much is a monthly membership?",
+        "That's wrong. How far is it?",
+        "How long is your hair?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Three days and two nights sounds good to me.",
+      "text_ko": "2박 3일이면 좋을 것 같아요.",
+      "buildup_chunks": [
+        "good to me.",
+        "two nights sounds good to me.",
+        "Three days and two nights sounds good to me."
+      ],
+      "distractors": [
+        "Three times a day after meals.",
+        "Two people at seven, please.",
+        "Three days ago, I had a fever."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Okay. Should we fly or take the ferry?",
+      "text_ko": "좋아요. 비행기를 탈까요, 배를 탈까요?",
+      "buildup_chunks": [
+        "take the ferry?",
+        "we fly or take the ferry?",
+        "Should we fly or take the ferry?",
+        "Okay. Should we fly or take the ferry?"
+      ],
+      "distractors": [
+        "Okay. Should we eat or take a nap?",
+        "Should I stay home from work?",
+        "Okay. Should we try it on?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Flying is faster. Let's book the tickets this week.",
+      "text_ko": "비행기가 더 빨라요. 이번 주에 표를 예약해요.",
+      "buildup_chunks": [
+        "tickets this week.",
+        "Let's book the tickets this week.",
+        "Flying is faster. Let's book the tickets this week."
+      ],
+      "distractors": [
+        "Walking is faster. Let's take a taxi.",
+        "Flying is cheaper than the bus to the bank.",
+        "The tickets were yesterday."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "And where should we stay? A hotel or a guesthouse?",
+      "text_ko": "그리고 어디서 묵을까요? 호텔이요, 게스트하우스요?",
+      "buildup_chunks": [
+        "or a guesthouse?",
+        "A hotel or a guesthouse?",
+        "And where should we stay? A hotel or a guesthouse?"
+      ],
+      "distractors": [
+        "And what should we eat? Soup or salad?",
+        "Where is the fitting room?",
+        "Should I take bus number nine?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "A guesthouse is cheaper, and we can meet other travelers.",
+      "text_ko": "게스트하우스가 더 싸고, 다른 여행자도 만날 수 있어요.",
+      "buildup_chunks": [
+        "meet other travelers.",
+        "and we can meet other travelers.",
+        "guesthouse is cheaper, and we can meet other travelers.",
+        "A guesthouse is cheaper, and we can meet other travelers."
+      ],
+      "distractors": [
+        "A guesthouse is a bank, and we can save money.",
+        "A hotel is my office.",
+        "It's about thirty minutes on foot."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Sounds perfect. I'll look for one tonight.",
+      "text_ko": "완벽해요. 오늘 밤에 찾아볼게요.",
+      "buildup_chunks": [
+        "for one tonight.",
+        "I'll look for one tonight.",
+        "Sounds perfect. I'll look for one tonight."
+      ],
+      "distractors": [
+        "Sounds perfect. I'll take this medicine tonight.",
+        "That's too bad. I'll stay home.",
+        "Perfect. For two people at seven."
+      ]
+    }
+  ]
+}

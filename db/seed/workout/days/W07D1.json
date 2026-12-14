@@ -3,5 +3,66 @@
   "week_no": 7,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0409",
+    "w0467",
+    "w0219",
+    "w0797",
+    "w0403",
+    "w0750",
+    "w0139",
+    "w0068",
+    "w0304",
+    "w0657",
+    "w0607",
+    "w0055",
+    "w0149",
+    "w0137",
+    "w0381"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W07P01",
+    "W07P02",
+    "W07P03"
+  ],
+  "ted": {
+    "talk_code": "ted_dudley_leadership",
+    "listen_start_ms": 12302,
+    "listen_end_ms": 98571,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "moved의 -ed는 [d]로 짧게 [무브드]. next door는 t가 거의 안 들려 [넥스도어].",
+    "retell_keywords": [
+      "question",
+      "leader",
+      "leadership",
+      "bigger",
+      "changing the world",
+      "title",
+      "comfortable"
+    ],
+    "retell_guide_ko": "강연자는 처음에 청중에게 어떤 질문을 했나요? 우리는 리더십을 어떤 것으로 만들어 버렸다고 했나요?",
+    "impromptu_topic_en": "A new coworker moved to your neighborhood. Tell them about your favorite place nearby.",
+    "impromptu_topic_ko": "새 동료가 우리 동네로 이사 왔어요. 근처에서 내가 좋아하는 곳을 소개해 보세요.",
+    "writing_prompt_ko": "내가 사는 집을 3–5문장으로 소개해 보세요. 방, 부엌, 창문 등을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences describing your home: rooms, kitchen, windows, and so on."
+  }
 }

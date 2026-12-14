@@ -3,5 +3,59 @@
   "week_no": 14,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0679",
+    "w0121",
+    "w0494",
+    "w0366",
+    "w0506",
+    "w0158",
+    "w0462",
+    "w0484"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W14P01",
+    "W14P02",
+    "W14P03"
+  ],
+  "ted": {
+    "talk_code": "ted_duckworth_grit",
+    "listen_start_ms": 181897,
+    "listen_end_ms": 243443,
+    "segment_seqs": [
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "calling은 [콜링], l을 두 번 분명히. hours의 h는 소리 나지 않아요 [아워즈].",
+    "retell_keywords": [
+      "grit",
+      "stamina",
+      "future",
+      "marathon",
+      "Chicago",
+      "questionnaires",
+      "graduate"
+    ],
+    "retell_guide_ko": "강연자는 그릿을 어떤 경주에 비유했나요? 시카고 학교 연구에서 어떤 학생이 졸업할 가능성이 높았나요?",
+    "impromptu_topic_en": "Call a restaurant to ask if they are open on holidays and if you need a reservation.",
+    "impromptu_topic_ko": "식당에 전화해서 공휴일에 여는지, 예약이 필요한지 물어보세요.",
+    "writing_prompt_ko": "최근에 전화로 문의한 일을 3–5문장으로 써 보세요. 누구에게, 무엇을 물었는지.",
+    "writing_prompt_en": "Write 3–5 sentences about a recent phone inquiry: whom you called and what you asked."
+  }
 }

@@ -3,5 +3,60 @@
   "week_no": 10,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0618",
+    "w0662",
+    "w0569",
+    "w0208",
+    "w0167",
+    "w0142",
+    "w0179",
+    "w0605",
+    "w0225",
+    "w0159"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W10P03",
+    "W10P04",
+    "W10P01"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 213260,
+    "listen_end_ms": 272240,
+    "segment_seqs": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "try it on은 이어서 [트라이잇온]. gray는 [그레이], r을 굴려요.",
+    "retell_keywords": [
+      "great stuff",
+      "love for years",
+      "small is sexy",
+      "space efficiency",
+      "designed",
+      "six burner"
+    ],
+    "retell_guide_ko": "어떤 물건을 사야 한다고 했나요? '작은 것이 멋지다'는 말은 무슨 뜻인가요?",
+    "impromptu_topic_en": "A friend asks for advice on buying a gift for their parents. Suggest something and explain why.",
+    "impromptu_topic_ko": "친구가 부모님 선물로 뭘 살지 조언을 구해요. 무언가를 추천하고 이유를 말해 보세요.",
+    "writing_prompt_ko": "내가 즐겨 입는 옷 스타일을 3–5문장으로 써 보세요. 색과 사이즈도 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about your favorite clothing style, including colors and sizes."
+  }
 }

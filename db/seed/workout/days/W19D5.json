@@ -3,5 +3,55 @@
   "week_no": 19,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0202",
+    "w0309",
+    "w0316",
+    "w0446",
+    "w0449",
+    "w0479",
+    "w0536",
+    "w0571"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W19P01",
+    "W19P05",
+    "W19P07"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 59963,
+    "listen_end_ms": 371163,
+    "segment_seqs": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. 전화에서는 표정이 안 보이니 목소리를 밝고 또렷하게.",
+    "retell_keywords": [
+      "balance",
+      "listening",
+      "conversation",
+      "interviewer",
+      "multitask",
+      "learn",
+      "questions"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. 더 좋은 대화를 위한 규칙 중 기억나는 것을 말해 보세요.",
+    "impromptu_topic_en": "Take a phone message from a delivery company and pass it on to your boss.",
+    "impromptu_topic_ko": "택배 회사의 전화 메시지를 받아서 상사에게 전달해 보세요.",
+    "writing_prompt_ko": "이번 주에 연습한 전화 표현 중 실제로 써 보고 싶은 것을 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about phone expressions from this week that you want to use in real life."
+  }
 }

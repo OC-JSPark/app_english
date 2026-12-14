@@ -3,5 +3,61 @@
   "week_no": 12,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0396",
+    "w0726",
+    "w0241",
+    "w0544",
+    "w0084",
+    "w0291",
+    "w0491",
+    "w0522",
+    "w0523",
+    "w0674"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W12P05",
+    "W12P06",
+    "W12P03"
+  ],
+  "ted": {
+    "talk_code": "ted_wujec_marshmallow",
+    "listen_start_ms": 313257,
+    "listen_end_ms": 362237,
+    "segment_seqs": [
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "check-out은 [체카웃], k와 out을 이어요. eleven은 [일레븐], le에 강세.",
+    "retell_keywords": [
+      "worst to best",
+      "tallest",
+      "incentives",
+      "digital tools",
+      "hidden assumptions",
+      "every project",
+      "shared experience"
+    ],
+    "retell_guide_ko": "꼴찌였던 팀은 어떻게 바뀌었나요? 마시멜로 챌린지는 일하는 팀들에게 무엇을 찾도록 돕나요?",
+    "impromptu_topic_en": "You want to change your restaurant reservation from Friday to Saturday. Call and ask.",
+    "impromptu_topic_ko": "금요일 식당 예약을 토요일로 바꾸고 싶어요. 전화해서 요청해 보세요.",
+    "writing_prompt_ko": "식당이나 호텔을 예약한 경험을 3–5문장으로 써 보세요. 날짜, 인원, 시간을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a time you made a reservation: date, number of people, and time."
+  }
 }

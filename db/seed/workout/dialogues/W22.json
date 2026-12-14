@@ -1,0 +1,210 @@
+{
+  "week_no": 22,
+  "title": "거래처와 조건 협상하기",
+  "situation_ko": "민수가 앱 광고를 맡길 디자인 회사의 담당자 레이첼과 화상 회의를 합니다. 가격과 일정 조건을 주고받으며 서로 받아들일 수 있는 합의점을 찾고 내용을 정리합니다.",
+  "role_a_name": "Rachel",
+  "role_a_desc_ko": "디자인 회사의 영업 담당자. 가격을 쉽게 깎지 않는다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "예산이 정해진 은행 프로젝트 담당자(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Thanks for meeting with us. Did you see our proposal?",
+      "text_ko": "만나 주셔서 고마워요. 저희 제안서 보셨어요?",
+      "buildup_chunks": [
+        "see our proposal?",
+        "Did you see our proposal?",
+        "Thanks for meeting with us. Did you see our proposal?"
+      ],
+      "distractors": [
+        "Thanks for the soup. Did you see my umbrella?",
+        "Thanks for calling. Is Grace there?",
+        "Did you see the doctor?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes. We like your ideas, but the price is a little high.",
+      "text_ko": "네. 아이디어는 좋은데 가격이 좀 높아요.",
+      "buildup_chunks": [
+        "a little high.",
+        "the price is a little high.",
+        "your ideas, but the price is a little high.",
+        "We like your ideas, but the price is a little high.",
+        "Yes. We like your ideas, but the price is a little high."
+      ],
+      "distractors": [
+        "Yes. We like your soup, but it's a little cold.",
+        "Yes. I have a sore throat.",
+        "No, I'd rather go somewhere quiet."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "What budget do you have in mind?",
+      "text_ko": "생각하시는 예산이 얼마예요?",
+      "buildup_chunks": [
+        "have in mind?",
+        "budget do you have in mind?",
+        "What budget do you have in mind?"
+      ],
+      "distractors": [
+        "What size do you have in mind?",
+        "What does it look like?",
+        "What time is check-out?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "We were thinking of around ten thousand dollars.",
+      "text_ko": "1만 달러 정도를 생각하고 있었어요.",
+      "buildup_chunks": [
+        "ten thousand dollars.",
+        "thinking of around ten thousand dollars.",
+        "We were thinking of around ten thousand dollars."
+      ],
+      "distractors": [
+        "We were thinking of a trip to Jeju.",
+        "It's eighty dollars. It was one hundred.",
+        "We're open from six to eleven."
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "That's hard for us. Could you go up to twelve thousand?",
+      "text_ko": "저희한테는 어려워요. 1만 2천까지 올려 주실 수 있어요?",
+      "buildup_chunks": [
+        "to twelve thousand?",
+        "you go up to twelve thousand?",
+        "Could you go up to twelve thousand?",
+        "That's hard for us. Could you go up to twelve thousand?"
+      ],
+      "distractors": [
+        "That's hard for us. Could you speak more slowly?",
+        "Could you ask her to call me back?",
+        "Could I get a room on a higher floor?"
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "If you can finish in four weeks, we could pay eleven.",
+      "text_ko": "4주 안에 끝내 주시면 1만 1천까지 드릴 수 있어요.",
+      "buildup_chunks": [
+        "could pay eleven.",
+        "four weeks, we could pay eleven.",
+        "can finish in four weeks, we could pay eleven.",
+        "If you can finish in four weeks, we could pay eleven."
+      ],
+      "distractors": [
+        "If you are hungry, we could eat at eleven.",
+        "If the weather is good, let's go skiing.",
+        "If you lose it, call the lost and found."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Four weeks is tight. How about five weeks?",
+      "text_ko": "4주는 빠듯해요. 5주는 어때요?",
+      "buildup_chunks": [
+        "about five weeks?",
+        "How about five weeks?",
+        "Four weeks is tight. How about five weeks?"
+      ],
+      "distractors": [
+        "Four dollars is cheap. How about five?",
+        "How about this gray one?",
+        "How about Jeju Island?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Five weeks is okay if you add two extra banner designs.",
+      "text_ko": "배너 디자인 두 개를 더 해 주시면 5주도 괜찮아요.",
+      "buildup_chunks": [
+        "extra banner designs.",
+        "you add two extra banner designs.",
+        "is okay if you add two extra banner designs.",
+        "Five weeks is okay if you add two extra banner designs."
+      ],
+      "distractors": [
+        "Five weeks is okay if you add more cheese.",
+        "Five stops. Get off at the bridge.",
+        "It's about five minutes by taxi."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "That sounds fair. We can do that.",
+      "text_ko": "공정하네요. 그렇게 할 수 있어요.",
+      "buildup_chunks": [
+        "can do that.",
+        "We can do that.",
+        "That sounds fair. We can do that."
+      ],
+      "distractors": [
+        "That sounds spicy. We can eat that.",
+        "That's too bad. I'm sorry.",
+        "That's mine! You saved my day."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Great. So, just to confirm the main points.",
+      "text_ko": "좋아요. 그럼 핵심만 확인할게요.",
+      "buildup_chunks": [
+        "the main points.",
+        "just to confirm the main points.",
+        "So, just to confirm the main points.",
+        "Great. So, just to confirm the main points."
+      ],
+      "distractors": [
+        "Great. So, just to cook the main dish.",
+        "Great. I'll take both.",
+        "Great. Can I pay by card?"
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "B",
+      "text_en": "Eleven thousand dollars, five weeks, and two extra banners.",
+      "text_ko": "1만 1천 달러, 5주, 추가 배너 두 개요.",
+      "buildup_chunks": [
+        "two extra banners.",
+        "five weeks, and two extra banners.",
+        "Eleven thousand dollars, five weeks, and two extra banners."
+      ],
+      "distractors": [
+        "Eleven hamburgers, five soups, and two salads.",
+        "Eleven o'clock. Here is your room key.",
+        "Three times a day after meals."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "A",
+      "text_en": "Exactly. I'll send you the contract by Friday.",
+      "text_ko": "정확해요. 금요일까지 계약서를 보내 드릴게요.",
+      "buildup_chunks": [
+        "contract by Friday.",
+        "send you the contract by Friday.",
+        "I'll send you the contract by Friday.",
+        "Exactly. I'll send you the contract by Friday."
+      ],
+      "distractors": [
+        "Exactly. I'll send you a cake by Friday.",
+        "I'll look for one tonight.",
+        "I'll give her the message."
+      ]
+    }
+  ]
+}

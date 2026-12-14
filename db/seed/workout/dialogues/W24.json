@@ -1,0 +1,200 @@
+{
+  "week_no": 24,
+  "title": "면접에서 나를 이야기하기",
+  "situation_ko": "민수가 글로벌 핀테크 회사 영어 면접을 봅니다. 면접관의 질문에 자기소개, 경력, 성과, 앞으로의 계획을 이어서 말하고, 못 알아들은 질문은 다시 묻습니다.",
+  "role_a_name": "Interviewer",
+  "role_a_desc_ko": "글로벌 핀테크 회사의 채용 담당자.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "은행 경력 5년의 지원자(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Thanks for coming in. Could you tell me about yourself?",
+      "text_ko": "와 주셔서 고마워요. 자기소개를 해 주시겠어요?",
+      "buildup_chunks": [
+        "me about yourself?",
+        "Could you tell me about yourself?",
+        "Thanks for coming in. Could you tell me about yourself?"
+      ],
+      "distractors": [
+        "Thanks for the soup. Could you tell me about the menu?",
+        "What seems to be the problem?",
+        "Is this your first time in Seoul?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Sure. I'm Minsu, and I've worked at a bank for five years.",
+      "text_ko": "네. 저는 민수이고, 은행에서 5년 동안 일했어요.",
+      "buildup_chunks": [
+        "for five years.",
+        "at a bank for five years.",
+        "and I've worked at a bank for five years.",
+        "I'm Minsu, and I've worked at a bank for five years.",
+        "Sure. I'm Minsu, and I've worked at a bank for five years."
+      ],
+      "distractors": [
+        "Sure. I'm Minsu, and I've had a fever for five days.",
+        "Sure. I'd like a refund, please.",
+        "I'm looking for a warm jacket."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "B",
+      "text_en": "Now I manage our mobile banking app.",
+      "text_ko": "지금은 우리 모바일 뱅킹 앱을 관리해요.",
+      "buildup_chunks": [
+        "mobile banking app.",
+        "I manage our mobile banking app.",
+        "Now I manage our mobile banking app."
+      ],
+      "distractors": [
+        "Now I eat our mobile banking soup.",
+        "Now I'm in the fitting room.",
+        "Now I'm on vacation in Jeju."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "A",
+      "text_en": "What's one achievement you're proud of?",
+      "text_ko": "자랑스러운 성과 하나를 말해 주시겠어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "What's one soup you're proud of?",
+        "What size are you proud of?",
+        "What time does it close?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "B",
+      "text_en": "Last year, I led a project that doubled our app users.",
+      "text_ko": "작년에 앱 사용자를 두 배로 늘린 프로젝트를 이끌었어요.",
+      "buildup_chunks": [
+        "our app users.",
+        "project that doubled our app users.",
+        "I led a project that doubled our app users.",
+        "Last year, I led a project that doubled our app users."
+      ],
+      "distractors": [
+        "Last year, I lost my umbrella on the subway.",
+        "Last year, I went to the beach with my family.",
+        "I take this medicine twice a day."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "A",
+      "text_en": "Impressive. How did you do it?",
+      "text_ko": "인상적이네요. 어떻게 하셨어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Impressive. How did you cook it?",
+        "How far is it from here?",
+        "How do you like it so far?"
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "B",
+      "text_en": "We listened to customers and made the app much simpler.",
+      "text_ko": "고객의 말을 듣고 앱을 훨씬 단순하게 만들었어요.",
+      "buildup_chunks": [
+        "app much simpler.",
+        "and made the app much simpler.",
+        "listened to customers and made the app much simpler.",
+        "We listened to customers and made the app much simpler."
+      ],
+      "distractors": [
+        "We listened to music and made the soup much hotter.",
+        "We walked along the beach and ate fish.",
+        "We were thinking of ten thousand dollars."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "A",
+      "text_en": "Sorry for the noise. Can you describe a time you failed?",
+      "text_ko": "소음 죄송해요. 실패했던 경험을 말해 줄 수 있어요?",
+      "buildup_chunks": [
+        "time you failed?",
+        "you describe a time you failed?",
+        "Can you describe a time you failed?",
+        "Sorry for the noise. Can you describe a time you failed?"
+      ],
+      "distractors": [
+        "Sorry for the soup. Can you describe a time you ate?",
+        "Can I have your number, please?",
+        "Can I try it on?"
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "B",
+      "text_en": "Sorry, could you repeat the question?",
+      "text_ko": "죄송한데, 질문을 다시 한번 말씀해 주시겠어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Sorry, could you repeat the hamburger?",
+        "Sorry, I have a sore throat.",
+        "Could you go up to twelve thousand?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "A",
+      "text_en": "Of course. Tell me about a time you made a mistake.",
+      "text_ko": "물론이죠. 실수했던 때를 말씀해 주세요.",
+      "buildup_chunks": [
+        "made a mistake.",
+        "a time you made a mistake.",
+        "Tell me about a time you made a mistake.",
+        "Of course. Tell me about a time you made a mistake."
+      ],
+      "distractors": [
+        "Of course. Tell me about a time you made soup.",
+        "Of course. Go ahead.",
+        "Of course. It's over there."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "B",
+      "text_en": "Once I missed a deadline, so now I plan my work more carefully.",
+      "text_ko": "한번 마감을 놓쳐서, 지금은 일을 더 꼼꼼하게 계획해요.",
+      "buildup_chunks": [
+        "work more carefully.",
+        "I plan my work more carefully.",
+        "deadline, so now I plan my work more carefully.",
+        "I missed a deadline, so now I plan my work more carefully.",
+        "Once I missed a deadline, so now I plan my work more carefully."
+      ],
+      "distractors": [
+        "Once I missed the bus, so now I eat more soup.",
+        "I'd rather go somewhere quiet.",
+        "Five weeks is okay if you add two banners."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "A",
+      "text_en": "Good. Where do you see yourself in five years?",
+      "text_ko": "좋아요. 5년 후 자신의 모습은 어떨 것 같아요?",
+      "buildup_chunks": [
+        "in five years?",
+        "you see yourself in five years?",
+        "Where do you see yourself in five years?",
+        "Good. Where do you see yourself in five years?"
+      ],
+      "distractors": [
+        "Good. Where do you see your umbrella?",
+        "Where do you want to sit?",
+        "Which bus should I take?"
+      ]
+    }
+  ]
+}

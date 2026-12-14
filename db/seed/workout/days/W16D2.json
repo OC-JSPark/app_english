@@ -3,5 +3,59 @@
   "week_no": 16,
   "day_no": 2,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0546",
+    "w0789",
+    "w0613",
+    "w0797",
+    "w0462",
+    "w0430",
+    "w0086",
+    "w0787"
+  ],
+  "new_line_seqs": [
+    4,
+    5,
+    6
+  ],
+  "pattern_codes": [
+    "W16P03",
+    "W16P04",
+    "W16P05"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 364288,
+    "listen_end_ms": 450610,
+    "segment_seqs": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "receipt의 p는 소리 내지 않아요 [리시트]. refund [리펀드], re에 강세.",
+    "retell_keywords": [
+      "declining grades",
+      "improvement",
+      "thousands",
+      "struggling students",
+      "classrooms",
+      "Harlem",
+      "kindergarten"
+    ],
+    "retell_guide_ko": "성장 마인드셋을 배우지 않은 학생들의 성적은 어땠나요? 할렘의 유치원 반은 어떤 결과를 냈나요?",
+    "impromptu_topic_en": "You lost your wallet on the subway. Go to the lost and found and describe it.",
+    "impromptu_topic_ko": "지하철에서 지갑을 잃어버렸어요. 분실물 센터에 가서 지갑을 설명해 보세요.",
+    "writing_prompt_ko": "환불이나 교환을 요청할 때 쓸 문장 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences you can use to ask for a refund or exchange."
+  }
 }

@@ -1,0 +1,188 @@
+{
+  "week_no": 5,
+  "title": "주말 약속 잡기",
+  "situation_ko": "엠마가 민수에게 토요일 음악 축제에 같이 가자고 합니다. 두 사람은 시작 시간과 만날 장소를 정하고, 민수의 일정에 맞춰 시간을 조정합니다.",
+  "role_a_name": "Emma",
+  "role_a_desc_ko": "캐나다에서 온 영어 선생님. 공원에서 열리는 음악 축제 표가 두 장 있다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "토요일 오전에 회의가 있는 은행 직장인(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Are you free this Saturday, Minsu?",
+      "text_ko": "민수 씨, 이번 토요일에 시간 있어요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Are you hungry this morning?",
+        "Is it Saturday today?",
+        "Where were you on Saturday?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes, I am. Do you have a plan?",
+      "text_ko": "네, 있어요. 무슨 계획 있어요?",
+      "buildup_chunks": [
+        "have a plan?",
+        "Do you have a plan?",
+        "Yes, I am. Do you have a plan?"
+      ],
+      "distractors": [
+        "Yes, I have a dog.",
+        "No, it's not my bag.",
+        "I'm from Busan."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "There's a music festival in the park. Do you want to come?",
+      "text_ko": "공원에서 음악 축제가 있어요. 같이 갈래요?",
+      "buildup_chunks": [
+        "want to come?",
+        "Do you want to come?",
+        "There's a music festival in the park. Do you want to come?"
+      ],
+      "distractors": [
+        "There's a bank in the park. Do you work there?",
+        "There's a cat on the table.",
+        "I don't like music at all."
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Sounds great! What time does it begin?",
+      "text_ko": "좋아요! 몇 시에 시작해요?",
+      "buildup_chunks": [
+        "does it begin?",
+        "What time does it begin?",
+        "Sounds great! What time does it begin?"
+      ],
+      "distractors": [
+        "Sounds great! How old is it?",
+        "That's too bad. Where is it?",
+        "Sounds great! What color is it?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "It begins at two o'clock in the afternoon.",
+      "text_ko": "오후 두 시에 시작해요.",
+      "buildup_chunks": [
+        "in the afternoon.",
+        "at two o'clock in the afternoon.",
+        "It begins at two o'clock in the afternoon."
+      ],
+      "distractors": [
+        "It's two dollars in the store.",
+        "It's in the park near the river.",
+        "It begins in the winter."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "I have a meeting until two. Can we meet at three?",
+      "text_ko": "두 시까지 회의가 있어요. 세 시에 만날 수 있을까요?",
+      "buildup_chunks": [
+        "meet at three?",
+        "Can we meet at three?",
+        "I have a meeting until two. Can we meet at three?"
+      ],
+      "distractors": [
+        "I have two brothers. Can we eat lunch?",
+        "I'm sorry, I don't have a car.",
+        "I have a cold. I can't sing."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Sure, no problem. Let's meet in front of the station.",
+      "text_ko": "그럼요, 괜찮아요. 역 앞에서 만나요.",
+      "buildup_chunks": [
+        "of the station.",
+        "meet in front of the station.",
+        "Let's meet in front of the station.",
+        "Sure, no problem. Let's meet in front of the station."
+      ],
+      "distractors": [
+        "Sure, no problem. Let's meet in the kitchen.",
+        "No, the station is closed today.",
+        "Sure. Let's eat in front of the TV."
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Okay. Should I buy the tickets?",
+      "text_ko": "좋아요. 제가 표를 살까요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Okay. Should I wash the dishes?",
+        "Okay. Is the station big?",
+        "Yes, I'm free on Sunday."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "No, I already have two tickets.",
+      "text_ko": "아니요, 표가 이미 두 장 있어요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "No, I already have two brothers.",
+        "Yes, the tickets are blue.",
+        "No, I don't like festivals."
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "Thank you! I'll send you a message tomorrow.",
+      "text_ko": "고마워요! 내일 메시지 보낼게요.",
+      "buildup_chunks": [
+        "a message tomorrow.",
+        "I'll send you a message tomorrow.",
+        "Thank you! I'll send you a message tomorrow."
+      ],
+      "distractors": [
+        "Thank you! I'll send you a cake yesterday.",
+        "You're welcome. It's my ticket.",
+        "Thank you! I'm a bank clerk."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "Great. Please don't be late this time!",
+      "text_ko": "좋아요. 이번엔 늦지 마세요!",
+      "buildup_chunks": [
+        "late this time!",
+        "Please don't be late this time!",
+        "Great. Please don't be late this time!"
+      ],
+      "distractors": [
+        "Great. Please don't eat this time!",
+        "Great. Please come to my office.",
+        "Oh no. The festival is over."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Don't worry. See you on Saturday!",
+      "text_ko": "걱정 마세요. 토요일에 봐요!",
+      "buildup_chunks": null,
+      "distractors": [
+        "Don't worry. I'm not hungry.",
+        "See you yesterday!",
+        "Don't worry. It's my birthday."
+      ]
+    }
+  ]
+}

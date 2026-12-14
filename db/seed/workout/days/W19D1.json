@@ -3,5 +3,59 @@
   "week_no": 19,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0679",
+    "w0121",
+    "w0494",
+    "w0644",
+    "w0048",
+    "w0561",
+    "w0738",
+    "w0348"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W19P01",
+    "W19P02",
+    "W19P03"
+  ],
+  "ted": {
+    "talk_code": "ted_headlee_conversation",
+    "listen_start_ms": 41263,
+    "listen_end_ms": 120997,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "speaking [스피킹], spea를 길게. Minsu speaking처럼 이름 뒤에 바로 이어요.",
+    "retell_keywords": [
+      "climate",
+      "politicians",
+      "compromise",
+      "not listening",
+      "balance",
+      "talking",
+      "technology"
+    ],
+    "retell_guide_ko": "강연자는 요즘 사람들이 왜 서로 타협하지 않는다고 했나요? 대화에는 어떤 균형이 필요한가요?",
+    "impromptu_topic_en": "You call a company to speak to the manager, but she is out. Leave your name and reason for calling.",
+    "impromptu_topic_ko": "회사에 전화해 매니저를 찾았는데 자리에 없어요. 이름과 용건을 남겨 보세요.",
+    "writing_prompt_ko": "업무 전화를 받을 때 쓰는 문장 3–5개를 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences you can use when answering a business call."
+  }
 }

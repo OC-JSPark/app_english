@@ -1,0 +1,201 @@
+{
+  "week_no": 9,
+  "title": "식당에서 주문하기",
+  "situation_ko": "점심시간, 민수가 회사 근처 식당에서 햄버거와 수프를 주문합니다. 사이드 메뉴와 음료를 고르고, 빼 달라는 재료와 결제 방법을 말합니다.",
+  "role_a_name": "Server",
+  "role_a_desc_ko": "친절한 식당 직원. 오늘의 수프를 추천한다.",
+  "role_b_name": "Minsu",
+  "role_b_desc_ko": "점심을 먹으러 온 직장인. 치즈를 싫어한다(사용자 역할).",
+  "lines": [
+    {
+      "seq": 1,
+      "speaker": "A",
+      "text_en": "Hi there. Are you ready to order?",
+      "text_ko": "안녕하세요. 주문하시겠어요?",
+      "buildup_chunks": [
+        "ready to order?",
+        "Are you ready to order?",
+        "Hi there. Are you ready to order?"
+      ],
+      "distractors": [
+        "Hi there. Are you ready to sleep?",
+        "Hi. Where is the restroom?",
+        "Are you a new customer?"
+      ]
+    },
+    {
+      "seq": 2,
+      "speaker": "B",
+      "text_en": "Yes. Can I get a hamburger and a salad?",
+      "text_ko": "네. 햄버거랑 샐러드 주시겠어요?",
+      "buildup_chunks": [
+        "and a salad?",
+        "get a hamburger and a salad?",
+        "Can I get a hamburger and a salad?",
+        "Yes. Can I get a hamburger and a salad?"
+      ],
+      "distractors": [
+        "Yes. Can I get a taxi to the airport?",
+        "No, I'm not hungry. I'm a cook.",
+        "Yes, I'm from Seoul."
+      ]
+    },
+    {
+      "seq": 3,
+      "speaker": "A",
+      "text_en": "Sure. Would you like soup with that?",
+      "text_ko": "네. 수프도 같이 드릴까요?",
+      "buildup_chunks": [
+        "soup with that?",
+        "Would you like soup with that?",
+        "Sure. Would you like soup with that?"
+      ],
+      "distractors": [
+        "Sure. Would you like a room with that?",
+        "Sorry, we're closed today.",
+        "Sure. Would you like a ticket?"
+      ]
+    },
+    {
+      "seq": 4,
+      "speaker": "B",
+      "text_en": "Yes, please. What kind of soup do you have?",
+      "text_ko": "네, 주세요. 어떤 수프가 있어요?",
+      "buildup_chunks": [
+        "do you have?",
+        "kind of soup do you have?",
+        "What kind of soup do you have?",
+        "Yes, please. What kind of soup do you have?"
+      ],
+      "distractors": [
+        "Yes, please. What kind of car do you have?",
+        "No, thanks. I don't eat fish.",
+        "What time do you close?"
+      ]
+    },
+    {
+      "seq": 5,
+      "speaker": "A",
+      "text_en": "Today we have tomato soup and potato soup.",
+      "text_ko": "오늘은 토마토 수프랑 감자 수프가 있어요.",
+      "buildup_chunks": [
+        "and potato soup.",
+        "have tomato soup and potato soup.",
+        "Today we have tomato soup and potato soup."
+      ],
+      "distractors": [
+        "Today we have a meeting at ten.",
+        "We have two cats and a dog.",
+        "Today is Friday."
+      ]
+    },
+    {
+      "seq": 6,
+      "speaker": "B",
+      "text_en": "I'll have the tomato soup, please.",
+      "text_ko": "토마토 수프로 할게요.",
+      "buildup_chunks": null,
+      "distractors": [
+        "I'll have the bill, please.",
+        "I'll take the bus, please.",
+        "I don't like tomatoes at all."
+      ]
+    },
+    {
+      "seq": 7,
+      "speaker": "A",
+      "text_en": "Good choice. Anything to drink?",
+      "text_ko": "좋은 선택이에요. 마실 것은요?",
+      "buildup_chunks": null,
+      "distractors": [
+        "Good choice. Anything to wear?",
+        "Good morning. How are you?",
+        "Do you want dessert first?"
+      ]
+    },
+    {
+      "seq": 8,
+      "speaker": "B",
+      "text_en": "Just a bottle of water and a coffee with cream.",
+      "text_ko": "물 한 병이랑 크림 넣은 커피만 주세요.",
+      "buildup_chunks": [
+        "coffee with cream.",
+        "water and a coffee with cream.",
+        "a bottle of water and a coffee with cream.",
+        "Just a bottle of water and a coffee with cream."
+      ],
+      "distractors": [
+        "Just a bottle of water and a bag of rice.",
+        "Just a hamburger with a ticket.",
+        "I drink coffee every morning."
+      ]
+    },
+    {
+      "seq": 9,
+      "speaker": "A",
+      "text_en": "Is that for here or to go?",
+      "text_ko": "드시고 가세요, 가져가세요?",
+      "buildup_chunks": [
+        "or to go?",
+        "that for here or to go?",
+        "Is that for here or to go?"
+      ],
+      "distractors": [
+        "Is that for me or for you?",
+        "Is that your car or your bike?",
+        "Is it here or there?"
+      ]
+    },
+    {
+      "seq": 10,
+      "speaker": "B",
+      "text_en": "For here. Oh, and no cheese on the hamburger, please.",
+      "text_ko": "먹고 갈게요. 아, 햄버거에 치즈는 빼 주세요.",
+      "buildup_chunks": [
+        "the hamburger, please.",
+        "no cheese on the hamburger, please.",
+        "Oh, and no cheese on the hamburger, please.",
+        "For here. Oh, and no cheese on the hamburger, please."
+      ],
+      "distractors": [
+        "For here. Oh, and more cheese in my bag, please.",
+        "To go. I live in Busan.",
+        "For here. My name is Minsu."
+      ]
+    },
+    {
+      "seq": 11,
+      "speaker": "A",
+      "text_en": "No problem. Your food will be ready in ten minutes.",
+      "text_ko": "알겠습니다. 음식은 10분 후에 나와요.",
+      "buildup_chunks": [
+        "in ten minutes.",
+        "will be ready in ten minutes.",
+        "Your food will be ready in ten minutes.",
+        "No problem. Your food will be ready in ten minutes."
+      ],
+      "distractors": [
+        "No problem. Your bus will leave in ten years.",
+        "Sorry, we don't have any food.",
+        "Your food was ready yesterday."
+      ]
+    },
+    {
+      "seq": 12,
+      "speaker": "B",
+      "text_en": "Thank you. Can I pay the bill by card?",
+      "text_ko": "고마워요. 계산은 카드로 해도 돼요?",
+      "buildup_chunks": [
+        "bill by card?",
+        "I pay the bill by card?",
+        "Can I pay the bill by card?",
+        "Thank you. Can I pay the bill by card?"
+      ],
+      "distractors": [
+        "Thank you. Can I pay the bill by bus?",
+        "Thank you. Can I take a nap here?",
+        "Thank you. Can I have your card?"
+      ]
+    }
+  ]
+}

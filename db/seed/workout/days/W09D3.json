@@ -3,5 +3,62 @@
   "week_no": 9,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0189",
+    "w0096",
+    "w0584",
+    "w0500",
+    "w0290",
+    "w0404",
+    "w0646",
+    "w0782",
+    "w0757",
+    "w0329"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W09P05",
+    "W09P06",
+    "W09P02"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 111260,
+    "listen_end_ms": 168240,
+    "segment_seqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "tomato는 [터메이토우], 가운데 ma에 강세. potato도 [퍼테이토우]로 같은 리듬.",
+    "retell_keywords": [
+      "freedom",
+      "time",
+      "smaller footprint",
+      "save money",
+      "ease",
+      "project",
+      "apartment",
+      "Manhattan"
+    ],
+    "retell_guide_ko": "작은 공간에 살면 어떤 점이 좋다고 했나요? 강연자는 어떤 프로젝트를 시작했나요?",
+    "impromptu_topic_en": "You are ordering food for your team's lunch meeting by phone. Order for five people.",
+    "impromptu_topic_ko": "팀 점심 회의용 음식을 전화로 주문해요. 다섯 명분을 주문해 보세요.",
+    "writing_prompt_ko": "회사(또는 집) 근처 식당 하나를 3–5문장으로 소개해 보세요. 메뉴와 가격을 넣어 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences introducing a restaurant near your office or home, with its menu and prices."
+  }
 }

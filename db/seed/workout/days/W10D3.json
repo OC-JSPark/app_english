@@ -3,5 +3,62 @@
   "week_no": 10,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0371",
+    "w0606",
+    "w0311",
+    "w0315",
+    "w0572",
+    "w0218",
+    "w0716",
+    "w0306",
+    "w0406",
+    "w0734"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W10P05",
+    "W10P02",
+    "W10P04"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 241260,
+    "listen_end_ms": 295240,
+    "segment_seqs": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "size의 z는 이를 붙이고 떨리는 [z] 소리. wear는 [웨어], where와 발음이 같아요.",
+    "retell_keywords": [
+      "nest",
+      "stack",
+      "digitized",
+      "paperwork",
+      "disappear",
+      "multifunctional",
+      "table",
+      "bed"
+    ],
+    "retell_guide_ko": "강연자는 물건이 어떻게 만들어지길 원했나요? 하나의 공간이 여러 용도로 쓰이는 예를 말해 보세요.",
+    "impromptu_topic_en": "The store doesn't have your size. Ask about other stores, colors, or when it will come in.",
+    "impromptu_topic_ko": "가게에 내 사이즈가 없어요. 다른 매장, 다른 색, 입고 날짜를 물어보세요.",
+    "writing_prompt_ko": "온라인 쇼핑과 매장 쇼핑 중 무엇을 더 좋아하는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about whether you prefer shopping online or in stores and why."
+  }
 }

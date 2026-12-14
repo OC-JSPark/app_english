@@ -3,5 +3,61 @@
   "week_no": 9,
   "day_no": 1,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0562",
+    "w0582",
+    "w0640",
+    "w0333",
+    "w0101",
+    "w0116",
+    "w0238",
+    "w0054",
+    "w0299",
+    "w0319"
+  ],
+  "new_line_seqs": [
+    1,
+    2,
+    3
+  ],
+  "pattern_codes": [
+    "W09P01",
+    "W09P02",
+    "W09P03"
+  ],
+  "ted": {
+    "talk_code": "ted_hill_less_stuff",
+    "listen_start_ms": 19260,
+    "listen_end_ms": 88240,
+    "segment_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "ready to는 [레디투]보다 [레리러]처럼 빠르게 이어져요. order는 [오더], r을 살짝 굴려요.",
+    "retell_keywords": [
+      "box",
+      "apartment",
+      "space",
+      "three times",
+      "stuff",
+      "storage",
+      "shoppers"
+    ],
+    "retell_guide_ko": "강연자의 상자는 어떤 상자였나요? 미국인의 생활 공간은 50년 동안 어떻게 바뀌었고, 무엇이 새로 생겼나요?",
+    "impromptu_topic_en": "You ordered a coffee, but the cafe gave you the wrong drink. Explain the problem politely.",
+    "impromptu_topic_ko": "커피를 주문했는데 다른 음료가 나왔어요. 정중하게 문제를 말해 보세요.",
+    "writing_prompt_ko": "내가 자주 가는 식당과 자주 시키는 메뉴를 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a restaurant you often visit and what you usually order."
+  }
 }

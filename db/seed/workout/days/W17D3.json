@@ -3,5 +3,59 @@
   "week_no": 17,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0462",
+    "w0011",
+    "w0685",
+    "w0479",
+    "w0546",
+    "w0212",
+    "w0114",
+    "w0518"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W17P05",
+    "W17P04",
+    "W17P06"
+  ],
+  "ted": {
+    "talk_code": "ted_treasure_speak",
+    "listen_start_ms": 163588,
+    "listen_end_ms": 236050,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "responsible [리스판서블], spon에 강세. mobile [모바일](미국식 [모블]도 가능).",
+    "retell_keywords": [
+      "avoid",
+      "positive",
+      "HAIL",
+      "honesty",
+      "authenticity",
+      "love",
+      "wishing people well"
+    ],
+    "retell_guide_ko": "강연자가 말한 HAIL은 어떤 네 가지의 머리글자인가요? 그중 H와 A는 무슨 뜻인가요?",
+    "impromptu_topic_en": "Your friend is thinking about joining your company. Explain the good and bad points honestly.",
+    "impromptu_topic_ko": "친구가 우리 회사에 지원하려고 해요. 좋은 점과 나쁜 점을 솔직하게 설명해 보세요.",
+    "writing_prompt_ko": "내가 담당하는 일을 3–5문장으로 자세히 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences describing the tasks you are responsible for."
+  }
 }

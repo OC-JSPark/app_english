@@ -3,5 +3,55 @@
   "week_no": 15,
   "day_no": 5,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0358",
+    "w0745",
+    "w0458",
+    "w0093",
+    "w0202",
+    "w0316",
+    "w0430",
+    "w0482"
+  ],
+  "new_line_seqs": [],
+  "pattern_codes": [
+    "W15P01",
+    "W15P03",
+    "W15P07"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 28246,
+    "listen_end_ms": 282106,
+    "segment_seqs": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31,
+      35,
+      39
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "대화 전체를 암송하는 날이에요. A or B 질문(↗ or ↘)의 억양을 살려 보세요.",
+    "retell_keywords": [
+      "Not Yet",
+      "growth mindset",
+      "fixed mindset",
+      "error",
+      "yet",
+      "praise",
+      "process"
+    ],
+    "retell_guide_ko": "이번 주 강연을 정리해 보세요. '아직(yet)'이라는 말은 왜 힘이 있나요?",
+    "impromptu_topic_en": "Talk about the best trip you have ever taken and what made it special.",
+    "impromptu_topic_ko": "지금까지 가장 좋았던 여행과 특별했던 이유를 말해 보세요.",
+    "writing_prompt_ko": "이번 여행 계획에서 친구와 의견이 달랐던 점과 어떻게 정했는지 3–5문장으로 써 보세요.",
+    "writing_prompt_en": "Write 3–5 sentences about a disagreement when planning a trip and how you decided."
+  }
 }

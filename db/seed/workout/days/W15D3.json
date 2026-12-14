@@ -3,5 +3,60 @@
   "week_no": 15,
   "day_no": 3,
   "type": "study",
-  "is_ready": false
+  "is_ready": true,
+  "lexeme_codes": [
+    "w0095",
+    "w0723",
+    "w0259",
+    "w0142",
+    "w0449",
+    "w0710",
+    "w0431",
+    "w0441"
+  ],
+  "new_line_seqs": [
+    7,
+    8,
+    9
+  ],
+  "pattern_codes": [
+    "W15P05",
+    "W15P04",
+    "W15P06"
+  ],
+  "ted": {
+    "talk_code": "ted_dweck_yet",
+    "listen_start_ms": 160251,
+    "listen_end_ms": 218779,
+    "segment_seqs": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ]
+  },
+  "prompts": {
+    "pronunciation_tip_ko": "How long should we는 [하우롱슈드위], should를 약하게. ferry [페리]와 fairy를 구별.",
+    "retell_keywords": [
+      "error",
+      "run from",
+      "engage",
+      "brain on fire",
+      "yet",
+      "raising children",
+      "As",
+      "big dreams"
+    ],
+    "retell_guide_ko": "실수를 마주했을 때 두 마인드셋 학생의 뇌는 어떻게 달랐나요? 강연자는 아이들을 어떻게 키우고 있는지 물었나요?",
+    "impromptu_topic_en": "Plan a one-day trip for a foreign coworker visiting your city. Explain the schedule.",
+    "impromptu_topic_ko": "우리 도시를 찾은 외국인 동료를 위해 당일 여행을 계획해서 일정을 설명해 보세요.",
+    "writing_prompt_ko": "2박 3일 여행 일정을 3–5문장으로 써 보세요(첫째 날, 둘째 날, 셋째 날).",
+    "writing_prompt_en": "Write 3–5 sentences about a three-day trip plan: day one, day two, and day three."
+  }
 }
