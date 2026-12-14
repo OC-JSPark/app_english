@@ -21,9 +21,19 @@ dependencies:
     path: ../../packages/ui
   factory_data:
     path: ../../packages/data
+  flutter_tts: ^4.2.5
+  record: ^7.2.0
+  just_audio: ^0.10.6
+  youtube_player_iframe: ^6.0.4
+  path_provider: ^2.1.6
+  url_launcher: ^6.3.3
+  uuid: ^4.7.0
+  permission_handler: ^13.1.1
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
 

@@ -6,11 +6,6 @@
 //   cd apps/workout
 //   flutter test integration_test/signup_session_records_test.dart -d emulator-5554 --dart-define-from-file=.env
 //
-// 실행 전 필요한 것(화면 담당 요청 사항):
-//   1) apps/workout/pubspec.yaml dev_dependencies에 `integration_test: {sdk: flutter}` 추가
-//   2) 아래 `_ensureBinding()`을 `IntegrationTestWidgetsFlutterBinding.ensureInitialized()`로 교체
-//      (지금은 의존성이 없어 flutter_test 바인딩으로 컴파일만 맞춰 둠. 이 바인딩은 실제 HTTP를 막으므로 기기 실행 전에 꼭 교체)
-//
 // 마이크·TTS·YouTube가 필요한 14스텝 화면 조작은 에뮬레이터에서 불안정하므로,
 // 스텝 저장은 앱이 쓰는 것과 같은 ApiClient(토큰 자동 첨부)로 서버 완료 조건을 채운다.
 // 화면 쪽은 진입·표시(홈 CTA, Day 화면, 기록 탭, 계정 삭제)만 확인한다.
@@ -18,9 +13,9 @@
 import 'dart:math';
 
 import 'package:factory_data/factory_data.dart';
-import 'package:factory_ui/factory_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workout/main.dart' as app;
 import 'package:workout/src/app.dart';
@@ -30,8 +25,7 @@ const _password = 'password123';
 const _timeout = Duration(seconds: 30);
 
 void _ensureBinding() {
-  // TODO(화면 담당): integration_test 의존성 추가 후 IntegrationTestWidgetsFlutterBinding.ensureInitialized()로 교체
-  TestWidgetsFlutterBinding.ensureInitialized();
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 }
 
 void main() {
@@ -52,19 +46,18 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('signup-password2')), _password);
     await tester.tap(find.byKey(const ValueKey('signup-agree')));
     await tester.pump();
-    // TODO(Key 요청): 'signup-submit'
-    await tester.tap(find.text('가입하기'));
+    await tester.tap(find.byKey(const ValueKey('signup-submit')));
 
     // ── 2. 온보딩 (3단계) ──────────────────────────────────────
-    await _pumpUntil(tester, find.text('다음'));
-    // TODO(Key 요청): 'onboarding-next'
-    await tester.tap(find.text('다음'));
+    final next = find.byKey(const ValueKey('onboarding-next'));
+    await _pumpUntil(tester, next);
+    await tester.tap(next);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('다음'));
+    await tester.tap(next);
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('onboarding-nickname')), 'QA테스터');
     await tester.pump();
-    await tester.tap(find.text('학습 시작하기'));
+    await tester.tap(find.byKey(const ValueKey('onboarding-finish')));
 
     // ── 3. 홈 → 오늘의 Day 열기 ─────────────────────────────────
     final cta = find.byKey(const ValueKey('home-main-cta'));
@@ -72,7 +65,7 @@ void main() {
     expect(find.descendant(of: cta, matching: find.text('오늘 학습 시작')), findsOneWidget);
     await tester.tap(cta);
     await _pumpUntil(tester, find.byKey(const ValueKey('start-next-step')));
-    // TODO(Key 요청): Day 화면 루트 'day-page-W01D1' 로 어떤 Day인지까지 확인
+    expect(find.byKey(const ValueKey('day-page-W01D1')), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 
@@ -90,24 +83,23 @@ void main() {
     expect(find.descendant(of: cta, matching: find.text('오늘 학습 시작')), findsOneWidget);
 
     // ── 5. 기록 탭: 지난 기록 + 통계 ─────────────────────────────
-    // TODO(Key 요청): 'nav-records', 'nav-profile' (지금은 NavigationDestination 라벨 텍스트로 찾음)
-    await tester.tap(find.text('기록').last);
-    await _pumpUntil(tester, find.textContaining('Week 1 · Day 1'));
+    await tester.tap(find.byKey(const ValueKey('nav-records')));
+    await _pumpUntil(tester, find.byKey(const ValueKey('history-item-W01D1')));
     expect(find.text('아직 기록이 없어요'), findsNothing);
-    // TODO(Key 요청): 'stats-streak-current' → 값 '1일' 확인. 지금은 라벨 옆 텍스트로 확인
-    expect(find.text('연속 일수'), findsOneWidget);
-    expect(find.text('1일'), findsWidgets);
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('stats-streak-current')), matching: find.text('1일')),
+      findsOneWidget,
+    );
 
     // ── 6. 계정 삭제 → 웰컴 화면 ─────────────────────────────────
-    await tester.tap(find.text('프로필').last);
+    await tester.tap(find.byKey(const ValueKey('nav-profile')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const ValueKey('delete-account')), 200);
     await tester.tap(find.byKey(const ValueKey('delete-account')));
     await tester.pumpAndSettle();
-    // TODO(Key 요청): 'type-confirm-field', 'type-confirm-ok' (factory_ui showTypeToConfirmDialog)
-    await tester.enterText(find.descendant(of: find.byType(AlertDialog), matching: find.byType(TextField)), email);
+    await tester.enterText(find.byKey(const ValueKey('type-confirm-field')), email);
     await tester.pump();
-    await tester.tap(find.text('영구 삭제'));
+    await tester.tap(find.byKey(const ValueKey('type-confirm-ok')));
     await _pumpUntil(tester, find.byKey(const ValueKey('welcome-signup')));
 
     // 삭제된 계정으로는 로그인 불가
@@ -115,9 +107,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('login-email')), email);
     await tester.enterText(find.byKey(const ValueKey('login-password')), _password);
-    // TODO(Key 요청): 'login-submit', 'login-error'
-    await tester.tap(find.widgetWithText(AppButton, '로그인').last);
-    await _pumpUntil(tester, find.textContaining('올바르지 않'));
+    await tester.tap(find.byKey(const ValueKey('login-submit')));
+    await _pumpUntil(tester, find.byKey(const ValueKey('login-error')));
+    expect(find.textContaining('올바르지 않'), findsOneWidget);
   });
 }
 
@@ -136,7 +128,7 @@ Future<void> _pumpUntilAny(WidgetTester tester, List<Finder> finders, {Duration 
 /// 이전 실행에서 로그인이 남아 있으면 로그아웃한다.
 Future<void> _ensureLoggedOut(WidgetTester tester) async {
   if (find.byKey(const ValueKey('welcome-signup')).evaluate().isNotEmpty) return;
-  await tester.tap(find.text('프로필').last);
+  await tester.tap(find.byKey(const ValueKey('nav-profile')));
   await tester.pumpAndSettle();
   await tester.scrollUntilVisible(find.text('로그아웃'), 200);
   await tester.tap(find.text('로그아웃').first);

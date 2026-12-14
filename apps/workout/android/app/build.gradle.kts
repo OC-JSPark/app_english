@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "dev.appfactory.workout"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler 13은 compileSdk 37 이상이 필요하다(targetSdk는 Flutter 기본값 유지)
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
