@@ -31,28 +31,34 @@ def test_full_flow(client):
     session = signup.json()
     auth = {"Authorization": f"Bearer {session['access_token']}"}
 
-    assert client.post("/v1/auth/signup", json=creds).json()["error"]["code"] == "EMAIL_TAKEN"
+    try:
+        assert client.post("/v1/auth/signup", json=creds).json()["error"]["code"] == "EMAIL_TAKEN"
 
-    profile = client.get("/v1/me/profile", headers=auth)
-    assert profile.status_code == 200
-    assert profile.json()["user_id"] == session["user"]["id"]
+        profile = client.get("/v1/me/profile", headers=auth)
+        assert profile.status_code == 200
+        assert profile.json()["user_id"] == session["user"]["id"]
 
-    updated = client.patch("/v1/me/profile", headers=auth, json={"display_name": "민지"})
-    assert updated.json()["display_name"] == "민지"
+        updated = client.patch("/v1/me/profile", headers=auth, json={"display_name": "민지"})
+        assert updated.json()["display_name"] == "민지"
 
-    bad = client.post("/v1/auth/login", json={**creds, "password": "wrongpass1"})
-    assert bad.status_code == 401
+        bad = client.post("/v1/auth/login", json={**creds, "password": "wrongpass1"})
+        assert bad.status_code == 401
 
-    refreshed = client.post("/v1/auth/refresh", json={"refresh_token": session["refresh_token"]})
-    assert refreshed.status_code == 200
-    # 이미 쓴 refresh token 재사용 → 거절
-    reused = client.post("/v1/auth/refresh", json={"refresh_token": session["refresh_token"]})
-    assert reused.status_code == 401
+        refreshed = client.post("/v1/auth/refresh", json={"refresh_token": session["refresh_token"]})
+        assert refreshed.status_code == 200
+        # 이미 쓴 refresh token 재사용 → 거절
+        reused = client.post("/v1/auth/refresh", json={"refresh_token": session["refresh_token"]})
+        assert reused.status_code == 401
 
-    login = client.post("/v1/auth/login", json=creds)
-    assert login.status_code == 200
-    out = client.post("/v1/auth/logout", json={"refresh_token": login.json()["refresh_token"]})
-    assert out.status_code == 204
+        login = client.post("/v1/auth/login", json=creds)
+        assert login.status_code == 200
+        out = client.post("/v1/auth/logout", json={"refresh_token": login.json()["refresh_token"]})
+        assert out.status_code == 204
+    finally:
+        # 실제 DB에 테스트 계정이 쌓이지 않도록 계정 삭제 API로 정리한다.
+        deleted = client.delete("/v1/me", headers=auth)
+        assert deleted.status_code == 204
+    assert client.post("/v1/auth/login", json=creds).status_code == 401
 
 
 def test_unknown_app_is_rejected(client):

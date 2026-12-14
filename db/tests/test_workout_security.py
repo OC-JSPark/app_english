@@ -173,3 +173,17 @@ def test_speaking_log_id_cannot_be_hijacked(wdb):
         "SELECT * FROM workout.log_speaking(%s, 'W01D1', 'word_sound', 'none', NULL, %s::jsonb, 1000, NULL, NULL, NULL, NULL)",
         (lid, json.dumps({"x": 1})),
     ) == "ID_CONFLICT"
+
+
+@pytest.mark.parametrize("sql", [
+    "SELECT auth.create_user('workout', 'guard-x@example.com', 'h')",
+    "SELECT * FROM auth.find_credentials('workout', 'guard-x@example.com')",
+    "SELECT auth.issue_refresh_token(%(alice)s, 'h', now() + interval '1 day')",
+])
+def test_pre_login_auth_functions_refuse_logged_in_session(wdb, sql):
+    """0007: 회원가입·로그인 전용 함수는 app.user_id가 설정된(로그인한) 트랜잭션에서 거부된다."""
+    params = {"alice": wdb.alice}
+    assert wdb.error(sql, params) == "FORBIDDEN"
+    wdb.act(None)
+    with wdb.conn.transaction(force_rollback=True):
+        wdb.conn.execute(sql, params)  # 로그인 전 흐름에서는 동작

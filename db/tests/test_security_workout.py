@@ -464,11 +464,6 @@ def test_definer_functions_check_owner_explicitly(admin):
 
 
 # ── 7. 발견한 문제(심층 방어) ──────────────────────────────────────────
-@pytest.mark.xfail(strict=True, reason=(
-    "SECURITY(낮음·심층방어): auth.issue_refresh_token(p_user_id, ...)이 호출자 확인 없이 아무 사용자에게나 "
-    "refresh token을 발급한다. 로그인한 세션(app.user_id=B)에서도 A의 토큰을 만들 수 있다. "
-    "API 계정으로 임의 SQL을 실행할 수 있게 되면(SQL 인젝션 등) 계정 탈취로 이어진다. "
-    "제안: auth.uid()가 설정돼 있으면(로그인 후 트랜잭션) 거부하거나, 로그인 전 전용 함수로 분리."))
 def test_issue_refresh_token_refuses_other_user_when_logged_in(wdb: WorkoutDb):
     wdb.act(wdb.bob)
     try:

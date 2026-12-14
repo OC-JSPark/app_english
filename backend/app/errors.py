@@ -13,6 +13,7 @@ log = logging.getLogger(__name__)
 # DB 함수가 core.raise_error(코드, 안내)로 던지는 에러(SQLSTATE P0001, MESSAGE = 코드) → HTTP 상태
 DB_ERROR_STATUS: dict[str, int] = {
     "UNAUTHENTICATED": 401,
+    "FORBIDDEN": 403,
     "DAY_LOCKED": 403,
     "NOT_READY": 403,
     "NOT_FOUND": 404,
