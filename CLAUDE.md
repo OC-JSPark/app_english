@@ -37,7 +37,7 @@ app_english/
 ├─ db/                 DB 설계도
 │  ├─ docker-compose.yml   로컬 PostgreSQL 16
 │  ├─ migrations/versions/ 표·보안 규칙(RLS)·DB 함수 마이그레이션 (SQL)
-│  ├─ seed/<app>/          앱 콘텐츠 시드(JSON). seed_loader.py가 검증 후 적재
+│  ├─ seed/<app>/          앱 콘텐츠 시드(JSON). seed_loader.py가 검증 후 적재 (workout: + interview_questions.json)
 │  ├─ seed_loader.py       시드 검증·적재기 (melos run db:seed)
 │  └─ tests/               DB 보안·함수 테스트 (fixtures/ = 테스트용 최소 시드)
 └─ docs/               PRD.md(workout 기획서), workout-api.md(API 예시), 개인정보처리방침 등
@@ -60,6 +60,7 @@ app_english/
      정의자 권한은 RLS를 우회하므로 SQL에 `WHERE user_id = v_uid`를 직접 쓴다. 입력 검증·규칙 판정도 함수 안에서. API 계정에는 그 함수의 `EXECUTE`만.
    - 콘텐츠(읽기 전용) 표 = `USING (auth.uid() IS NOT NULL)` 정책 + `GRANT SELECT`. 쓰기는 시드 적재기(관리자 계정)만.
    - 사용자에게 미리 보이면 안 되는 컬럼(예: 퀴즈 정답)은 컬럼 단위 `GRANT SELECT (...)`에서 뺀다.
+     공개 시점이 있으면(예: 퀴즈를 끝낸 뒤 정답 공개) 그 조건을 확인하는 `SECURITY DEFINER` 함수로만 돌려준다(`workout.quiz_review`).
    - DB 함수의 에러는 `core.raise_error('CODE', '한국어 안내')`(SQLSTATE P0001)로 던진다. 서버가 `backend/app/errors.py`의 `DB_ERROR_STATUS`로 HTTP 상태를 정한다(새 코드는 거기에 추가).
    - 공통 계정 기능도 함수로만: 프로필 변경 `core.update_my_profile(name)`, 계정 삭제 `auth.delete_my_account()`(본인 `auth.users` 삭제 → 앱 표는 `REFERENCES auth.users(id) ON DELETE CASCADE`로 함께 삭제).
    - 서버는 RLS를 우회할 수 없는 `APP_API_DB_USER` 계정으로만 접속한다. 비밀번호 해시·토큰 표는 직접 못 보고 `auth.*` DB 함수로만 다룬다.

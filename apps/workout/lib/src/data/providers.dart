@@ -2,11 +2,13 @@ import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'models/assessment.dart';
 import 'models/curriculum.dart';
 import 'models/day_content.dart';
 import 'models/history.dart';
 import 'models/home.dart';
 import 'models/lexeme.dart';
+import 'models/quiz.dart';
 import 'models/settings.dart';
 import 'models/stats.dart';
 import 'recordings/recording_store.dart';
@@ -38,6 +40,10 @@ final quizRepositoryProvider = Provider<QuizRepository>(
 
 final weeklyCheckRepositoryProvider = Provider<WeeklyCheckRepository>(
   (ref) => WeeklyCheckRepository(ref.watch(apiClientProvider)),
+);
+
+final assessmentRepositoryProvider = Provider<AssessmentRepository>(
+  (ref) => AssessmentRepository(ref.watch(apiClientProvider)),
 );
 
 final lexemeRepositoryProvider = Provider<LexemeRepository>(
@@ -120,6 +126,27 @@ final dayContentProvider = FutureProvider.autoDispose.family<DayContent, String>
   final repo = ref.watch(dayRepositoryProvider);
   await _requireUserId(ref);
   return repo.fetch(code);
+});
+
+/// 월간·최종 평가 화면 데이터 (주차별)
+final assessmentProvider = FutureProvider.autoDispose.family<AssessmentDetail, int>((ref, weekNo) async {
+  final repo = ref.watch(assessmentRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetch(weekNo);
+});
+
+/// 평가 회차 목록 (기록 탭 S41)
+final assessmentListProvider = FutureProvider.autoDispose<AssessmentList>((ref) async {
+  final repo = ref.watch(assessmentRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.list();
+});
+
+/// 끝낸 퀴즈 다시 보기 (오답 정답 확인)
+final quizReviewProvider = FutureProvider.autoDispose.family<QuizReview, String>((ref, quizId) async {
+  final repo = ref.watch(quizRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.review(quizId);
 });
 
 final statsProvider = FutureProvider.autoDispose<WorkoutStats>((ref) async {

@@ -1,0 +1,74 @@
+[
+ {
+  "code": "iq_anchor_01",
+  "phase_code": null,
+  "kind": "anchor",
+  "text_en": "Can you tell me a little about yourself?",
+  "text_ko": "자기소개를 조금 해 주시겠어요?",
+  "sort": 1
+ },
+ {
+  "code": "iq_anchor_02",
+  "phase_code": null,
+  "kind": "anchor",
+  "text_en": "What do you usually do on a normal day?",
+  "text_ko": "보통 하루를 어떻게 보내세요?",
+  "sort": 2
+ },
+ {
+  "code": "iq_anchor_03",
+  "phase_code": null,
+  "kind": "anchor",
+  "text_en": "Why are you learning English, and what is your goal?",
+  "text_ko": "영어를 왜 배우고 있고, 목표가 무엇인가요?",
+  "sort": 3
+ },
+ {
+  "code": "iq_p1_01",
+  "phase_code": "P1",
+  "kind": "phase",
+  "text_en": "What do you like to do in your free time?",
+  "text_ko": "여가 시간에 무엇을 하는 걸 좋아하세요?",
+  "sort": 1
+ },
+ {
+  "code": "iq_p1_02",
+  "phase_code": "P1",
+  "kind": "phase",
+  "text_en": "Tell me about your family.",
+  "text_ko": "가족에 대해 이야기해 주세요.",
+  "sort": 2
+ },
+ {
+  "code": "iq_p1_03",
+  "phase_code": "P1",
+  "kind": "phase",
+  "text_en": "What did you do last weekend?",
+  "text_ko": "지난 주말에 무엇을 했나요?",
+  "sort": 3
+ },
+ {
+  "code": "iq_follow_01",
+  "phase_code": null,
+  "kind": "followup",
+  "text_en": "That's interesting. Can you tell me more about that?",
+  "text_ko": "흥미롭네요. 그것에 대해 더 말해 주시겠어요?",
+  "sort": 1
+ },
+ {
+  "code": "iq_follow_02",
+  "phase_code": null,
+  "kind": "followup",
+  "text_en": "How did that make you feel?",
+  "text_ko": "그때 기분이 어땠나요?",
+  "sort": 2
+ },
+ {
+  "code": "iq_follow_03",
+  "phase_code": null,
+  "kind": "followup",
+  "text_en": "If you could change one thing about it, what would it be?",
+  "text_ko": "그중 하나를 바꿀 수 있다면 무엇을 바꾸겠어요?",
+  "sort": 3
+ }
+]

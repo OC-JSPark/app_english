@@ -249,8 +249,9 @@ class WeekDetailPage extends ConsumerWidget {
             _preview(context, d);
           } else if (d.type == DayType.study) {
             context.push('/day/${d.code}');
+          } else if (d.type == DayType.monthlyAssessment || d.type == DayType.finalAssessment) {
+            context.push('/week/$weekNo/assessment');
           } else {
-            // 주간 점검 + (MVP) 월간·최종 평가일도 같은 점검 흐름
             context.push('/week/$weekNo/check');
           }
         },

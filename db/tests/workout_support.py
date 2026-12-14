@@ -18,7 +18,7 @@ from typing import Any
 
 import psycopg
 from psycopg import errors
-from seed_loader import build_document, read_seed, validate
+from seed_loader import build_document, load, read_seed, validate
 from settings import admin_url, libpq, role_name
 
 FIXTURE_DIR = Path(__file__).resolve().parent / "fixtures" / "workout"
@@ -215,7 +215,7 @@ def open_workout_db() -> Iterator[WorkoutDb]:
     doc = fixture_document()
     api = role_name("APP_API_DB_USER")
     with psycopg.connect(libpq(admin_url())) as conn:
-        conn.execute("SELECT workout_admin.load_seed(%s::jsonb)", (json.dumps(doc),))
+        load(conn, doc)
         users = [
             conn.execute(
                 "SELECT auth.create_user(%s, %s, 'not-a-real-hash')",

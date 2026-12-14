@@ -1,6 +1,7 @@
 import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 
+import '../models/assessment.dart';
 import '../models/curriculum.dart';
 import '../models/day_content.dart';
 import '../models/enums.dart';
@@ -174,6 +175,39 @@ class QuizRepository {
   Future<QuizResult> finish(String quizId) async => QuizResult.fromJson(
         await _api.post('$_base/quizzes/${Uri.encodeComponent(quizId)}/finish', retry: true),
       );
+
+  /// 끝낸 퀴즈 다시 보기: 문항별 내 답·정답·해설.
+  /// 끝내지 않았으면 409 `QUIZ_NOT_FINISHED`, 남의 퀴즈면 404 `NOT_FOUND`.
+  Future<QuizReview> review(String quizId) async => QuizReview.fromJson(
+        await _api.get('$_base/quizzes/${Uri.encodeComponent(quizId)}/review'),
+      );
+}
+
+/// 월간·최종 말하기 평가 (F22). 녹음 메타데이터는 `RecordingSync.record`(평가 Day 코드)로 보낸다.
+class AssessmentRepository {
+  AssessmentRepository(this._api, {LocalDateFn? localDate}) : _localDate = localDate ?? _todayLocal;
+
+  final ApiClient _api;
+  final LocalDateFn _localDate;
+
+  /// 평가 화면 데이터. 평가 Day가 아니면 409 `NOT_ASSESSMENT`, 아직 못 여는 Day면 403 `DAY_LOCKED`.
+  Future<AssessmentDetail> fetch(int weekNo) async =>
+      AssessmentDetail.fromJson(await _api.get('$_base/weeks/$weekNo/assessment'));
+
+  /// 평가 시작(멱등): 인터뷰 질문 + 누적 단어 퀴즈 생성
+  Future<AssessmentDetail> start(int weekNo) async =>
+      AssessmentDetail.fromJson(await _api.post('$_base/weeks/$weekNo/assessment', retry: true));
+
+  /// 저장 + Day 6 완료. 빠진 항목이 있으면 409 `CHECK_INCOMPLETE`.
+  Future<AssessmentSaveResult> submit(int weekNo, AssessmentInput input) async => AssessmentSaveResult.fromJson(
+        await _api.put(
+          '$_base/weeks/$weekNo/assessment',
+          data: {...input.toJson(), 'client_local_date': _localDate()},
+        ),
+      );
+
+  /// 회차 목록 (기록 탭)
+  Future<AssessmentList> list() async => AssessmentList.fromJson(await _api.get('$_base/assessments'));
 }
 
 /// `PUT /workout/weeks/{week_no}/weekly-check`

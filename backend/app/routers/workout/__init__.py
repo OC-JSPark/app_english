@@ -6,7 +6,7 @@
 
 from fastapi import APIRouter
 
-from app.routers.workout import days, lexemes, overview, quizzes, settings
+from app.routers.workout import assessments, days, lexemes, overview, quizzes, settings
 
 router = APIRouter(prefix="/workout", tags=["workout"])
 router.include_router(settings.router)
@@ -14,3 +14,4 @@ router.include_router(overview.router)
 router.include_router(days.router)
 router.include_router(quizzes.router)
 router.include_router(lexemes.router)
+router.include_router(assessments.router)

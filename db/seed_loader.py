@@ -8,7 +8,8 @@
 - 파일 형식: docs/workout-mvp-plan.md 4절
 - 검증(PRD 7장 '출시 전 공통 완료 기준'): 하나라도 어기면 적재하지 않고 위반 목록을 출력한 뒤 종료 코드 1.
   `is_ready=false` Day는 검증에서 빠진다(그 Day만 쓰는 대화문 검사도 빠진다).
-- 적재: 관리자 계정으로 workout_admin.load_seed(문서) 한 번 호출(마이그레이션 0005).
+- 적재: 관리자 계정으로 workout_admin.load_seed(문서) 호출(마이그레이션 0005)
+  + interview_questions.json은 workout_admin.load_interview_questions(배열)(0008).
   code 기준 upsert라 여러 번 실행해도 결과가 같다.
 """
 
@@ -43,7 +44,8 @@ def _read_json(path: Path, errors: list[str]) -> Any:
 def read_seed(seed_dir: Path) -> tuple[Doc, list[str]]:
     """폴더의 JSON 파일을 문서 하나로 합친다. (문서, 읽기 오류 목록)"""
     errors: list[str] = []
-    doc: Doc = {k: [] for k in ("phases", "ted_talks", "weeks", "lexemes", "dialogues", "patterns", "days")}
+    doc: Doc = {k: [] for k in ("phases", "ted_talks", "weeks", "lexemes", "dialogues", "patterns", "days",
+                                "interview_questions")}
     if not seed_dir.is_dir():
         return doc, [f"시드 폴더가 없습니다: {seed_dir}"]
     for key, name in (
@@ -52,6 +54,7 @@ def read_seed(seed_dir: Path) -> tuple[Doc, list[str]]:
         ("lexemes", "lexemes.json"),
         ("ted_talks", "ted_talks.json"),
         ("patterns", "patterns.json"),
+        ("interview_questions", "interview_questions.json"),
     ):
         path = seed_dir / name
         if path.exists():
@@ -248,6 +251,8 @@ def validate(doc: Doc) -> list[str]:
     for k in _dupes(day_keys):
         err.append(f"day 중복 (week_no, day_no): {k}")
 
+    err += validate_interview_questions(doc)
+
     # 주 단위: 준비된 학습일이 있는 주만
     for wn, days in sorted(ready_study_by_week.items(), key=lambda kv: kv[0] or 0):
         dlg = dialogues.get(wn)
@@ -266,6 +271,41 @@ def validate(doc: Doc) -> list[str]:
             used = [lc for lc in week_codes if lc in lexemes and uses_lexeme(text, lexemes[lc].get("text", ""))]
             if len(used) < 8:
                 err.append(f"W{wn}: 대화문에 그 주 단어가 8개 미만({len(used)}개)")
+    return err
+
+
+def validate_interview_questions(doc: Doc) -> list[str]:
+    """인터뷰 질문 은행(PRD 2.10, 6.3): anchor 정확히 3개, 평가 주차 수만큼 페이즈 질문(회차당 2개, 안 겹치게),
+    최종 평가가 있으면 followup 3개 이상."""
+    err: list[str] = []
+    qs = doc.get("interview_questions") or []
+    phases = {p.get("code") for p in doc["phases"]}
+    for d in _dupes([q.get("code") for q in qs]):
+        err.append(f"interview_question code 중복: {d}")
+    for q in qs:
+        c = q.get("code")
+        if q.get("kind") not in ("anchor", "phase", "followup"):
+            err.append(f"interview_question {c}: kind는 anchor|phase|followup")
+        if q.get("kind") == "phase" and q.get("phase_code") not in phases:
+            err.append(f"interview_question {c}: phase 질문의 phase_code {q.get('phase_code')} 없음")
+        if q.get("phase_code") is not None and q.get("phase_code") not in phases:
+            err.append(f"interview_question {c}: phase_code {q.get('phase_code')} 없음")
+        if not (q.get("text_en") or "").strip() or not (q.get("text_ko") or "").strip():
+            err.append(f"interview_question {c}: text_en/text_ko 없음")
+    anchors = [q for q in qs if q.get("kind") == "anchor"]
+    if len(anchors) != 3:
+        err.append(f"anchor 질문이 3개가 아님({len(anchors)}개)")
+    sessions: dict[str, int] = {}
+    for w in doc["weeks"]:
+        if w.get("assessment") in ("monthly", "final"):
+            sessions[w.get("phase_code")] = sessions.get(w.get("phase_code"), 0) + 1
+    for pc, n in sorted(sessions.items(), key=lambda kv: str(kv[0])):
+        have = sum(1 for q in qs if q.get("kind") == "phase" and q.get("phase_code") == pc)
+        if have < 2 * n:
+            err.append(f"{pc}: 평가 {n}회에 phase 질문이 {2 * n}개 이상 필요({have}개)")
+    if any(w.get("assessment") == "final" for w in doc["weeks"]) \
+            and sum(1 for q in qs if q.get("kind") == "followup") < 3:
+        err.append("최종 평가용 followup 질문이 3개 미만")
     return err
 
 
@@ -290,8 +330,14 @@ def build_document(doc: Doc) -> Doc:
 
 def load(conn: Any, document: Doc) -> dict:
     """psycopg 연결(관리자)로 적재. 호출한 쪽이 commit 한다."""
-    row = conn.execute("SELECT workout_admin.load_seed(%s::jsonb)", (json.dumps(document),)).fetchone()
-    return row[0]
+    content = {k: v for k, v in document.items() if k != "interview_questions"}
+    counts = conn.execute("SELECT workout_admin.load_seed(%s::jsonb)", (json.dumps(content),)).fetchone()[0]
+    if "interview_questions" in document:  # 마이그레이션 0008
+        counts["interview_questions"] = conn.execute(
+            "SELECT workout_admin.load_interview_questions(%s::jsonb)",
+            (json.dumps(document["interview_questions"]),),
+        ).fetchone()[0]
+    return counts
 
 
 def main(argv: list[str] | None = None) -> int:

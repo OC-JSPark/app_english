@@ -20,6 +20,7 @@ class RecordsPage extends ConsumerWidget {
       appBar: AppBar(title: const Text('기록')),
       body: RefreshIndicator(
         onRefresh: () async {
+          ref.invalidate(assessmentListProvider);
           ref.invalidate(historyProvider);
           ref.invalidate(statsProvider);
           await ref.read(statsProvider.future);
@@ -66,6 +67,33 @@ class RecordsPage extends ConsumerWidget {
                   ),
                 ),
               ),
+              // S41 평가 기록 (월간·최종 말하기 평가)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                  child: AppCard(
+                    key: const ValueKey('records-assessments'),
+                    onTap: () => context.push('/assessments'),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.record_voice_over_outlined),
+                        const SizedBox(width: AppSpacing.md),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('평가 기록', style: Theme.of(context).textTheme.titleMedium),
+                              Text(_assessmentSummary(ref.watch(assessmentListProvider).value),
+                                  style: Theme.of(context).textTheme.bodySmall),
+                            ],
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
               const SliverToBoxAdapter(child: SectionHeader(title: '지난 학습 기록')),
               ..._history(context, ref, history),
               const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.xl)),
@@ -74,6 +102,13 @@ class RecordsPage extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 평가 카드 부제: 회차 수 + 루브릭 평균 추이
+  String _assessmentSummary(AssessmentList? list) {
+    final done = [for (final i in list?.items ?? const <AssessmentListItem>[]) if (i.rubricAvg != null) i];
+    if (done.isEmpty) return '월간 말하기 평가 회차별 루브릭·퀴즈 점수';
+    return '${done.length}회 · 루브릭 ${done.map((i) => i.rubricAvg!.toStringAsFixed(1)).join(' → ')}';
   }
 
   List<Widget> _history(BuildContext context, WidgetRef ref, AsyncValue<PagedResult<HistoryItem>> history) {

@@ -32,6 +32,8 @@ def _day(doc, code):
 
 @pytest.mark.parametrize("mutate, expect", [
     (lambda d: _lex(d, "fx001")["examples"].clear(), "lexeme fx001: 대표 예문"),
+    (lambda d: d["interview_questions"].pop(0), "anchor 질문이 3개가 아님"),
+    (lambda d: [w.update(assessment="monthly") for w in d["weeks"]], "P1: 평가 2회에 phase 질문이 4개 이상 필요"),
     (lambda d: _lex(d, "fx002")["examples"].append(dict(_lex(d, "fx002")["examples"][0])), "lexeme fx002: 대표 예문"),
     (lambda d: d["patterns"][0]["cues"].pop(), "pattern FXP01: 큐가 5개 미만"),
     (lambda d: d["patterns"][1].update(source_line_seq=99), "pattern FXP02: 대화문 출처 줄"),

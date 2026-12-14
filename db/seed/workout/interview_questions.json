@@ -1,0 +1,194 @@
+[
+  {
+    "code": "iq_anchor_01",
+    "phase_code": null,
+    "kind": "anchor",
+    "text_en": "Can you tell me a little about yourself?",
+    "text_ko": "자기소개를 조금 해 주시겠어요?",
+    "sort": 1
+  },
+  {
+    "code": "iq_anchor_02",
+    "phase_code": null,
+    "kind": "anchor",
+    "text_en": "What do you usually do on a normal day?",
+    "text_ko": "보통 하루를 어떻게 보내세요?",
+    "sort": 2
+  },
+  {
+    "code": "iq_anchor_03",
+    "phase_code": null,
+    "kind": "anchor",
+    "text_en": "Why are you learning English, and what is your goal?",
+    "text_ko": "영어를 왜 배우고 있고, 목표가 무엇인가요?",
+    "sort": 3
+  },
+  {
+    "code": "iq_p1_01",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "What do you like to do in your free time?",
+    "text_ko": "여가 시간에 무엇을 하는 걸 좋아하세요?",
+    "sort": 1
+  },
+  {
+    "code": "iq_p1_02",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "Tell me about your family.",
+    "text_ko": "가족에 대해 이야기해 주세요.",
+    "sort": 2
+  },
+  {
+    "code": "iq_p1_03",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "What did you do last weekend?",
+    "text_ko": "지난 주말에 무엇을 했나요?",
+    "sort": 3
+  },
+  {
+    "code": "iq_p1_04",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "Can you describe your neighborhood?",
+    "text_ko": "사는 동네를 설명해 주시겠어요?",
+    "sort": 4
+  },
+  {
+    "code": "iq_p1_05",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "What is your favorite season, and why?",
+    "text_ko": "가장 좋아하는 계절은 무엇이고, 왜 좋아하나요?",
+    "sort": 5
+  },
+  {
+    "code": "iq_p1_06",
+    "phase_code": "P1",
+    "kind": "phase",
+    "text_en": "What do you usually eat for breakfast?",
+    "text_ko": "아침으로 보통 무엇을 먹나요?",
+    "sort": 6
+  },
+  {
+    "code": "iq_p2_01",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "Tell me about a trip you want to take.",
+    "text_ko": "가 보고 싶은 여행에 대해 말해 주세요.",
+    "sort": 1
+  },
+  {
+    "code": "iq_p2_02",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "How do you usually get to work or school?",
+    "text_ko": "직장이나 학교에 보통 어떻게 가나요?",
+    "sort": 2
+  },
+  {
+    "code": "iq_p2_03",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "Tell me about a time you had a problem in a store or restaurant.",
+    "text_ko": "가게나 식당에서 문제가 생겼던 경험을 말해 주세요.",
+    "sort": 3
+  },
+  {
+    "code": "iq_p2_04",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "What do you do when you feel sick?",
+    "text_ko": "몸이 아플 때 어떻게 하나요?",
+    "sort": 4
+  },
+  {
+    "code": "iq_p2_05",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "Describe your favorite restaurant.",
+    "text_ko": "가장 좋아하는 식당을 설명해 주세요.",
+    "sort": 5
+  },
+  {
+    "code": "iq_p2_06",
+    "phase_code": "P2",
+    "kind": "phase",
+    "text_en": "How do you plan a weekend with your friends?",
+    "text_ko": "친구들과 주말 계획을 어떻게 세우나요?",
+    "sort": 6
+  },
+  {
+    "code": "iq_p3_01",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "Can you describe your job or your studies?",
+    "text_ko": "하는 일이나 공부를 설명해 주시겠어요?",
+    "sort": 1
+  },
+  {
+    "code": "iq_p3_02",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "Tell me about a time you worked with a team.",
+    "text_ko": "팀으로 일했던 경험을 말해 주세요.",
+    "sort": 2
+  },
+  {
+    "code": "iq_p3_03",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "What do you think is the best way to learn a new skill?",
+    "text_ko": "새로운 기술을 배우는 가장 좋은 방법은 무엇이라고 생각하나요?",
+    "sort": 3
+  },
+  {
+    "code": "iq_p3_04",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "How do you manage a busy schedule?",
+    "text_ko": "바쁜 일정을 어떻게 관리하나요?",
+    "sort": 4
+  },
+  {
+    "code": "iq_p3_05",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "Tell me about a decision that changed your life.",
+    "text_ko": "인생을 바꾼 결정에 대해 말해 주세요.",
+    "sort": 5
+  },
+  {
+    "code": "iq_p3_06",
+    "phase_code": "P3",
+    "kind": "phase",
+    "text_en": "What would you like to be doing five years from now?",
+    "text_ko": "5년 뒤에 무엇을 하고 있으면 좋겠나요?",
+    "sort": 6
+  },
+  {
+    "code": "iq_follow_01",
+    "phase_code": null,
+    "kind": "followup",
+    "text_en": "That's interesting. Can you tell me more about that?",
+    "text_ko": "흥미롭네요. 그것에 대해 더 말해 주시겠어요?",
+    "sort": 1
+  },
+  {
+    "code": "iq_follow_02",
+    "phase_code": null,
+    "kind": "followup",
+    "text_en": "How did that make you feel?",
+    "text_ko": "그때 기분이 어땠나요?",
+    "sort": 2
+  },
+  {
+    "code": "iq_follow_03",
+    "phase_code": null,
+    "kind": "followup",
+    "text_en": "If you could change one thing about it, what would it be?",
+    "text_ko": "그중 하나를 바꿀 수 있다면 무엇을 바꾸겠어요?",
+    "sort": 3
+  }
+]

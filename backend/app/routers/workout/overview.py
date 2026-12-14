@@ -10,6 +10,7 @@ from app.routers.workout.schemas import (
     HistoryItem,
     HistoryPage,
     HomeOut,
+    ReviewRecommendation,
     StatsOut,
     WeekOut,
 )
@@ -20,7 +21,22 @@ HISTORY_PAGE_SIZE = 20
 
 @router.get("/home")
 async def home(db: UserDb) -> HomeOut:
-    return HomeOut.model_validate(await json_call(db, "SELECT workout.get_home()"))
+    out = HomeOut.model_validate(await json_call(db, "SELECT workout.get_home()"))
+    row = (
+        await db.execute(
+            text(
+                "SELECT w.week_no, a.completed_at, a.completed_at + interval '7 days' AS until "
+                "FROM workout.assessments a JOIN workout.weeks w ON w.id = a.week_id "
+                "WHERE a.meets_threshold = false AND a.completed_at > now() - interval '7 days' "
+                "ORDER BY a.completed_at DESC LIMIT 1"
+            )
+        )
+    ).one_or_none()
+    if row:
+        out.review_recommendation = ReviewRecommendation(
+            week_no=row.week_no, completed_at=row.completed_at, until=row.until
+        )
+    return out
 
 
 @router.get("/curriculum")

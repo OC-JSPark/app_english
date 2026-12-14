@@ -1,0 +1,174 @@
+import 'package:factory_data/factory_data.dart';
+import 'package:factory_data/testing.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:workout/src/assessment/assessment_page.dart';
+import 'package:workout/src/data/data.dart';
+import 'package:workout/src/words/quiz_runner.dart';
+
+import 'helpers.dart';
+
+/// F22 월간·최종 평가 + 퀴즈 오답 다시 보기(정답은 퀴즈를 끝낸 뒤에만)
+
+const _q1 = {
+  'id': 'q-a1', 'seq': 1, 'code': 'iq_anchor_01', 'kind': 'anchor',
+  'text_en': 'Can you tell me about yourself?', 'text_ko': '자기소개', 'answer_sec': 25.0,
+  'previous_day_code': null,
+};
+
+Map<String, dynamic> _assessment({String status = 'in_progress', bool finished = false}) => {
+      'week_no': 4,
+      'day_code': 'W04D6',
+      'unit_title': '취미',
+      'kind': 'monthly',
+      'phase_code': 'P1',
+      'threshold': '2.0',
+      'status': status,
+      'day_completed': status == 'done',
+      'started_at': '2026-12-14T00:00:00Z',
+      'completed_at': status == 'done' ? '2026-12-14T01:00:00Z' : null,
+      'questions': [
+        _q1,
+        {..._q1, 'id': 'q-p1', 'seq': 2, 'kind': 'phase', 'answer_sec': 12.0},
+      ],
+      'quiz': {'quiz_id': 'mq', 'total': 3, 'answered': 1, 'finished': finished, 'correct': null, 'score': null},
+      'quiz_items': [
+        for (final id in ['i1', 'i2', 'i3'])
+          {'id': id, 'seq': 1, 'item_type': 'lexeme', 'qtype': 'meaning', 'ref_id': 'l', 'prompt': 'p',
+           'prompt_ko': null, 'audio_text': null, 'choices': ['a', 'b', 'c', 'd']},
+      ],
+      'answered_item_ids': ['i1'],
+      'benchmark': {'segment_id': 's1', 'seq': 1, 'start_ms': 0, 'end_ms': 4000, 'hint_ko': '기준 뜻',
+                    'talk_title': 'Talk', 'speaker': 'Matt', 'youtube_id': null},
+      'recorded': {'recitation': true, 'roleplay_a': false, 'roleplay_b': true, 'benchmark': false},
+      'result': status == 'done'
+          ? {'recitation_rating': 'smooth', 'roleplay_ratings': {'A': 'success', 'B': 'partial'},
+             'rubric': {'fluency': 1, 'accuracy': 2, 'pronunciation': 1, 'interaction': 2},
+             'rubric_avg': '1.50', 'threshold': '2.0', 'meets_threshold': false, 'avg_answer_sec': '30.0',
+             'benchmark_recorded': true, 'went_well': '끝까지', 'to_change': null, 'next_goal': null}
+          : null,
+      'previous': null,
+    };
+
+const _review = {
+  'quiz_id': 'q1',
+  'kind': 'daily_final',
+  'total': 2,
+  'correct': 1,
+  'score': 50,
+  'items': [
+    {'item_id': 'i1', 'seq': 1, 'item_type': 'lexeme', 'qtype': 'meaning', 'ref_id': 'l1', 'prompt': 'name',
+     'prompt_ko': null, 'audio_text': null, 'choices': ['이름', '나이', '집', '일'], 'chosen_index': 1,
+     'is_correct': false, 'correct_index': 0, 'correct_text': '이름', 'explanation': 'name — 이름'},
+    {'item_id': 'i2', 'seq': 2, 'item_type': 'lexeme', 'qtype': 'listen', 'ref_id': 'l2', 'prompt': '듣기',
+     'prompt_ko': null, 'audio_text': 'meet', 'choices': ['meet', 'nice', 'name', 'job'], 'chosen_index': 0,
+     'is_correct': true, 'correct_index': 0, 'correct_text': 'meet', 'explanation': null},
+  ],
+};
+
+void main() {
+  group('모델', () {
+    test('답 채점: 끝내기 전 correct_index는 null', () {
+      final a = QuizAnswerResult.fromJson({'item_id': 'i1', 'is_correct': false, 'correct_index': null});
+      expect(a.correctIndex, isNull);
+      expect(a.isCorrect, isFalse);
+    });
+
+    test('QuizReview: 틀린 문항만 골라낸다', () {
+      final r = QuizReview.fromJson(_review);
+      expect(r.wrong.map((w) => w.itemId), ['i1']);
+      expect(r.wrong.single.chosenText, '나이');
+      expect(r.wrong.single.correctText, '이름');
+    });
+
+    test('AssessmentDetail: 이어 풀 문항과 답변 여부', () {
+      final a = AssessmentDetail.fromJson(_assessment());
+      expect(a.threshold, 2.0);
+      expect(a.questions.map((q) => q.answered), [true, false]);
+      expect(a.remainingQuiz!.items.map((i) => i.id), ['i2', 'i3']);
+      expect(a.remainingQuiz!.kind, QuizKind.monthly);
+      final done = AssessmentDetail.fromJson(_assessment(status: 'done', finished: true));
+      expect(done.remainingQuiz, isNull);
+      expect(done.result!.rubric['fluency'], 1);
+      expect(done.result!.meetsThreshold, isFalse);
+    });
+  });
+
+  test('AssessmentRepository / QuizRepository.review 경로', () async {
+    final fake = FakeHttpAdapter((r) => switch (r.path) {
+          '/workout/assessments' => const FakeResponse.json({'items': [], 'graduated_at': null, 'review_recommended': false}),
+          '/workout/quizzes/q1/review' => const FakeResponse.json(_review),
+          _ when r.method == 'PUT' => const FakeResponse.json({
+              'week_no': 4, 'day_code': 'W04D6', 'kind': 'monthly', 'completed_at': '2026-12-14T00:00:00Z',
+              'newly_completed': true, 'rubric_avg': 2.5, 'threshold': 2.0, 'meets_threshold': true,
+              'avg_answer_sec': 30.0, 'graduated': false, 'streak': {'current': 1, 'longest': 1}}),
+          _ => FakeResponse.json(_assessment()),
+        });
+    final api = ApiClient(fakeDio(fake), retryDelays: const []);
+    final repo = AssessmentRepository(api, localDate: () => '2026-12-14');
+    expect((await repo.fetch(4)).weekNo, 4);
+    await repo.start(4);
+    final res = await repo.submit(
+      4,
+      const AssessmentInput(
+        recitationRating: 'smooth',
+        roleplayRatings: {'A': 'success', 'B': 'success'},
+        rubric: {'fluency': 2, 'accuracy': 3, 'pronunciation': 2, 'interaction': 3},
+      ),
+    );
+    expect(res.meetsThreshold, isTrue);
+    expect(fake.last.jsonBody['client_local_date'], '2026-12-14');
+    expect(fake.last.jsonBody['rubric'], {'fluency': 2, 'accuracy': 3, 'pronunciation': 2, 'interaction': 3});
+    await repo.list();
+    expect((await QuizRepository(api).review('q1')).score, 50);
+    expect(fake.requests.map((r) => '${r.method} ${r.path}'), [
+      'GET /workout/weeks/4/assessment',
+      'POST /workout/weeks/4/assessment',
+      'PUT /workout/weeks/4/assessment',
+      'GET /workout/assessments',
+      'GET /workout/quizzes/q1/review',
+    ]);
+  });
+
+  testWidgets('오답 목록: 누르기 전에는 정답이 안 보이고, 누르면 정답·해설이 보인다', (tester) async {
+    await pumpPage(
+      tester,
+      const Scaffold(body: SingleChildScrollView(child: QuizWrongList(quizId: 'q1'))),
+      overrides: [quizReviewProvider('q1').overrideWith((ref) async => QuizReview.fromJson(_review))],
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('name'), findsOneWidget);
+    expect(find.text('듣기'), findsNothing, reason: '맞힌 문항은 목록에 없다');
+    expect(find.text('내 답: 나이'), findsOneWidget);
+    expect(find.text('정답: 이름'), findsNothing);
+    await tester.tap(find.text('정답 보기'));
+    await tester.pump();
+    expect(find.text('정답: 이름'), findsOneWidget);
+    expect(find.text('name — 이름'), findsOneWidget);
+    await tester.tap(find.text('정답 숨기기'));
+    await tester.pump();
+    expect(find.text('정답: 이름'), findsNothing);
+  });
+
+  testWidgets('평가 시작 전: 안내와 [평가 시작]', (tester) async {
+    await pumpPage(tester, const AssessmentPage(weekNo: 4), overrides: [
+      assessmentProvider(4).overrideWith((ref) async => AssessmentDetail.fromJson(
+            {..._assessment(status: 'not_started'), 'questions': [], 'quiz': null, 'quiz_items': []})),
+    ]);
+    await tester.pump();
+    expect(find.text('월간 말하기 평가'), findsOneWidget);
+    expect(find.byKey(const ValueKey('assessment-start')), findsOneWidget);
+  });
+
+  testWidgets('완료한 평가: 결과(기준 미달 → 복습 추천)', (tester) async {
+    await pumpPage(tester, const AssessmentPage(weekNo: 4), overrides: [
+      assessmentProvider(4).overrideWith((ref) async => AssessmentDetail.fromJson(_assessment(status: 'done', finished: true))),
+      assessmentListProvider.overrideWith((ref) async => const AssessmentList()),
+      quizReviewProvider('mq').overrideWith((ref) async => QuizReview.fromJson(_review)),
+    ]);
+    await tester.pump();
+    expect(find.text('1.50'), findsOneWidget);
+    expect(find.textContaining('기준 미달'), findsOneWidget);
+    expect(find.textContaining('복습 추천'), findsOneWidget);
+  });
+}

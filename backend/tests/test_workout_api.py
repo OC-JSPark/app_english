@@ -244,26 +244,97 @@ async def test_profile_and_delete_account(wapi):
     assert (await wapi.req("GET", "/me/profile", user=wapi.bob))["user_id"] == str(wapi.bob)
 
 
-async def test_monthly_assessment_day_uses_weekly_check(wapi):
-    """임시 규칙(0006): monthly_assessment Day 6도 weekly-check로 완료된다."""
+async def _as_admin(wapi, sql: str) -> None:
     role = (await wapi.conn.execute(text("SELECT current_user"))).scalar_one()
     await wapi.conn.execute(text("RESET ROLE"))
-    await wapi.conn.execute(text("UPDATE workout.days SET type = 'monthly_assessment' WHERE code = 'W01D6'"))
+    await wapi.conn.execute(text(sql))
     await wapi.conn.execute(text(f"SET LOCAL ROLE {role}"))
+
+
+async def test_monthly_assessment_flow(wapi):
+    """F22(0008): 평가일은 weekly-check가 아니라 /weeks/{n}/assessment 흐름으로 완료한다."""
+    await _as_admin(wapi, "UPDATE workout.days SET type = 'monthly_assessment' WHERE code = 'W01D6'")
+    assert await wapi.error("GET", "/workout/weeks/1/assessment", status=403) == "DAY_LOCKED"
     for n in range(1, 6):
         await wapi.play_day(f"W01D{n}")
         await wapi.complete(f"W01D{n}")
-    d6 = await wapi.req("GET", "/workout/days/W01D6")
-    assert d6["day"]["type"] == "monthly_assessment"
-    dlg = d6["dialogue"]["id"]
+    # 0006 임시 규칙 종료
+    assert await wapi.error("POST", "/workout/quizzes", {"kind": "weekly", "week_no": 1},
+                            status=409) == "NOT_WEEKLY_CHECK"
+    a = await wapi.req("GET", "/workout/weeks/1/assessment")
+    assert a["status"] == "not_started" and a["kind"] == "monthly" and a["questions"] == []
+    a = await wapi.req("POST", "/workout/weeks/1/assessment")
+    assert a["status"] == "in_progress" and len(a["questions"]) == 5
+    assert [q["kind"] for q in a["questions"]][:3] == ["anchor"] * 3
+    assert len(a["quiz_items"]) == a["quiz"]["total"] > 0 and a["answered_item_ids"] == []
+    assert all("correct_index" not in i for i in a["quiz_items"])
+    assert (await wapi.req("POST", "/workout/weeks/1/assessment"))["quiz"]["quiz_id"] == a["quiz"]["quiz_id"]
+
+    body = {"recitation_rating": "smooth", "roleplay_ratings": {"A": "success", "B": "partial"},
+            "rubric": {"fluency": 1, "accuracy": 2, "pronunciation": 1, "interaction": 2},
+            "went_well": "끝까지", "to_change": "시제", "next_goal": "길게", "client_local_date": today()}
+    assert await wapi.error("PUT", "/workout/weeks/1/assessment", body, status=409) == "CHECK_INCOMPLETE"
+    bad = {**body, "rubric": {"fluency": 9, "accuracy": 2, "pronunciation": 1, "interaction": 2}}
+    assert await wapi.error("PUT", "/workout/weeks/1/assessment", bad, status=422) == "INVALID_INPUT"
+
+    dlg = (await wapi.req("GET", "/workout/days/W01D6"))["dialogue"]["id"]
     await wapi.log("W01D6", None, ref_type="dialogue", ref_id=dlg, meta={"role": "B"})
     for r in ("A", "B"):
         await wapi.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": r})
-    quiz = await wapi.req("POST", "/workout/quizzes", {"kind": "weekly", "week_no": 1}, expect=201)
+    for q in a["questions"]:
+        await wapi.log("W01D6", None, ref_type="question", ref_id=q["id"], ms=30000)
+    await wapi.log("W01D6", None, ref_type="segment", ref_id=a["benchmark"]["segment_id"])
+    quiz = {"quiz_id": a["quiz"]["quiz_id"], "items": a["quiz_items"]}
+    # 이어 풀기: 첫 문항만 먼저
+    first = a["quiz_items"][0]
+    ans = await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/answers",
+                         {"item_id": first["id"], "chosen_index": 0})
+    assert ans["correct_index"] is None
+    mid = await wapi.req("GET", "/workout/weeks/1/assessment")
+    assert mid["answered_item_ids"] == [first["id"]] and mid["quiz"]["answered"] == 1
+    quiz["items"] = a["quiz_items"][1:]
     await wapi.answer_all(quiz)
     await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/finish")
-    res = await wapi.req("PUT", "/workout/weeks/1/weekly-check", {
-        "recitation_rating": "smooth", "roleplay_ratings": {"A": "success", "B": "success"},
-        "quiz_id": quiz["quiz_id"], "can_do_results": {"0": True, "1": True}, "client_local_date": today()})
-    assert res["newly_completed"] is True and res["day_code"] == "W01D6"
-    assert (await wapi.req("GET", "/workout/home"))["current_day"]["code"] == "W02D1"
+
+    res = await wapi.req("PUT", "/workout/weeks/1/assessment", body)
+    assert res["newly_completed"] is True and res["rubric_avg"] == 1.5 and res["meets_threshold"] is False
+    assert res["avg_answer_sec"] == 30.0 and res["graduated"] is False and res["streak"]["current"] >= 1
+    done = await wapi.req("GET", "/workout/weeks/1/assessment")
+    assert done["status"] == "done" and done["result"]["rubric"]["fluency"] == 1 and done["quiz_items"] == []
+    lst = await wapi.req("GET", "/workout/assessments")
+    assert [i["week_no"] for i in lst["items"]] == [1] and lst["review_recommended"] is True
+    assert lst["items"][0]["quiz_score"] is not None and lst["graduated_at"] is None
+    home = await wapi.req("GET", "/workout/home")
+    assert home["current_day"]["code"] == "W02D1" and home["review_recommendation"]["week_no"] == 1
+
+    # 다른 사용자는 alice의 평가·퀴즈를 볼 수 없다
+    assert (await wapi.req("GET", "/workout/assessments", user=wapi.bob))["items"] == []
+    assert await wapi.error_as(wapi.bob, "GET", f"/workout/quizzes/{quiz['quiz_id']}/review", status=404) == "NOT_FOUND"
+    assert await wapi.error_as(wapi.bob, "GET", "/workout/weeks/1/assessment", status=403) == "DAY_LOCKED"
+
+
+async def test_assessment_not_on_weekly_day(wapi):
+    for n in range(1, 6):
+        await wapi.play_day(f"W01D{n}")
+        await wapi.complete(f"W01D{n}")
+    assert await wapi.error("POST", "/workout/weeks/1/assessment", status=409) == "NOT_ASSESSMENT"
+
+
+async def test_quiz_review_only_after_finish(wapi):
+    await wapi.play_day("W01D1", until="final_test")
+    quiz = await wapi.req("POST", "/workout/days/W01D1/final-test", expect=201)
+    item = quiz["items"][0]
+    ci = await wapi.correct_index(item["id"])
+    ans = await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/answers",
+                         {"item_id": item["id"], "chosen_index": (ci + 1) % 4})
+    assert ans["is_correct"] is False and ans["correct_index"] is None
+    path = f"/workout/quizzes/{quiz['quiz_id']}/review"
+    assert await wapi.error("GET", path, status=409) == "QUIZ_NOT_FINISHED"
+    await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/finish")
+    rv = await wapi.req("GET", path)
+    assert rv["total"] == len(quiz["items"]) == len(rv["items"])
+    r0 = rv["items"][0]
+    assert r0["chosen_index"] == (ci + 1) % 4 and r0["correct_index"] == ci and r0["is_correct"] is False
+    assert r0["correct_text"] == item["choices"][ci] and r0["explanation"]
+    assert all(r["chosen_index"] is None for r in rv["items"][1:])  # 안 푼 문항
+    assert await wapi.error_as(wapi.bob, "GET", path, status=404) == "NOT_FOUND"

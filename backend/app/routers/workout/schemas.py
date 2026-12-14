@@ -139,6 +139,14 @@ class DialogueProgress(BaseModel):
     total_lines: int
 
 
+class ReviewRecommendation(BaseModel):
+    """월간 평가 루브릭이 페이즈 기준 미달일 때 홈에 7일 동안 띄우는 복습 추천(PRD 2.10)."""
+
+    week_no: int = Field(description="기준 미달이었던 평가 주차. 지난 4주 대화문 롤플레이를 추천한다")
+    completed_at: datetime
+    until: datetime
+
+
 class HomeOut(BaseModel):
     nickname: str | None
     onboarded: bool
@@ -151,6 +159,7 @@ class HomeOut(BaseModel):
     today_words: list[WordBrief]
     last_test: LastTest | None
     dialogue: DialogueProgress | None
+    review_recommendation: ReviewRecommendation | None = None
 
 
 # ── 커리큘럼·주차 ─────────────────────────────────────────────────
@@ -495,7 +504,7 @@ class QuizItem(BaseModel):
 
 class QuizOut(BaseModel):
     quiz_id: uuid.UUID
-    kind: Literal["daily_final", "srs", "weekly"]
+    kind: Literal["daily_final", "srs", "weekly", "monthly"]
     total: int
     items: list[QuizItem]
 
@@ -513,7 +522,9 @@ class AnswerIn(BaseModel):
 class AnswerOut(BaseModel):
     item_id: uuid.UUID
     is_correct: bool
-    correct_index: int
+    correct_index: int | None = Field(
+        description="퀴즈를 끝내기(finish) 전에는 항상 null. 정답은 끝낸 뒤 GET /quizzes/{id}/review로 본다"
+    )
     box_before: int | None
     box_after: int | None
 
@@ -524,6 +535,34 @@ class FinishOut(BaseModel):
     correct: int
     score: int
     passed: bool
+
+
+class QuizReviewItem(BaseModel):
+    item_id: uuid.UUID
+    seq: int
+    item_type: ItemType
+    qtype: QType
+    ref_id: uuid.UUID
+    prompt: str
+    prompt_ko: str | None
+    audio_text: str | None
+    choices: list[str]
+    chosen_index: int | None = Field(description="안 푼 문항이면 null")
+    is_correct: bool
+    correct_index: int
+    correct_text: str
+    explanation: str | None = Field(description="뜻·예문·패턴 설명 등(있을 때)")
+
+
+class QuizReviewOut(BaseModel):
+    """끝낸 본인 퀴즈만. 안 끝났으면 409 QUIZ_NOT_FINISHED, 남의 퀴즈는 404."""
+
+    quiz_id: uuid.UUID
+    kind: Literal["daily_final", "srs", "weekly", "monthly"]
+    total: int
+    correct: int
+    score: int
+    items: list[QuizReviewItem]
 
 
 # ── 주간 점검 ─────────────────────────────────────────────────────
@@ -662,3 +701,141 @@ class HistoryPage(BaseModel):
     items: list[HistoryItem]
     page: int
     next_page: int | None
+
+
+# ── 월간·최종 말하기 평가 (F22) ───────────────────────────────────
+AssessmentKind = Literal["monthly", "final"]
+Rubric = dict[Literal["fluency", "accuracy", "pronunciation", "interaction"], int]
+
+
+class InterviewQuestion(BaseModel):
+    id: uuid.UUID
+    seq: int = Field(description="출제 순서(1부터)")
+    code: str
+    kind: Literal["anchor", "phase", "followup"]
+    text_en: str = Field(description="TTS로 읽어 준다(인터뷰 중 화면에는 숨김)")
+    text_ko: str
+    answer_sec: float | None = Field(description="이 질문에 남긴 가장 긴 답변 녹음(초). 없으면 null")
+    previous_day_code: str | None = Field(description="같은 질문이 나온 지난 회차 Day(비교 재생용)")
+
+
+class AssessmentQuiz(BaseModel):
+    quiz_id: uuid.UUID
+    total: int
+    answered: int
+    finished: bool
+    correct: int | None
+    score: int | None
+
+
+class BenchmarkSegment(BaseModel):
+    segment_id: uuid.UUID
+    seq: int
+    start_ms: int
+    end_ms: int
+    hint_ko: str
+    talk_title: str
+    speaker: str
+    youtube_id: str | None
+
+
+class AssessmentRecorded(BaseModel):
+    recitation: bool
+    roleplay_a: bool
+    roleplay_b: bool
+    benchmark: bool
+
+
+class AssessmentResult(BaseModel):
+    recitation_rating: RecitationRating | None
+    roleplay_ratings: dict[str, RoleplayRating] | None
+    rubric: Rubric | None
+    rubric_avg: float | None
+    threshold: float | None
+    meets_threshold: bool | None
+    avg_answer_sec: float | None
+    benchmark_recorded: bool
+    went_well: str | None
+    to_change: str | None
+    next_goal: str | None
+
+
+class PreviousAssessment(BaseModel):
+    week_no: int
+    day_code: str
+    kind: AssessmentKind
+    rubric: Rubric | None
+    rubric_avg: float | None
+    meets_threshold: bool | None
+    completed_at: datetime
+
+
+class AssessmentOut(BaseModel):
+    week_no: int
+    day_code: str
+    unit_title: str
+    kind: AssessmentKind
+    phase_code: str
+    threshold: float | None = Field(description="페이즈 루브릭 기준(P1 2.0 / P2 2.5 / P3 3.0)")
+    status: Literal["not_started", "in_progress", "done"]
+    day_completed: bool
+    started_at: datetime | None
+    completed_at: datetime | None
+    questions: list[InterviewQuestion]
+    quiz: AssessmentQuiz | None
+    quiz_items: list[QuizItem] = Field(
+        default_factory=list, description="퀴즈를 아직 안 끝냈으면 문항 전체(정답 위치 없음)"
+    )
+    answered_item_ids: list[uuid.UUID] = Field(default_factory=list, description="이미 답한 문항(이어 풀기)")
+    benchmark: BenchmarkSegment | None
+    recorded: AssessmentRecorded
+    result: AssessmentResult | None
+    previous: PreviousAssessment | None = Field(description="이 주 이전의 마지막 완료 회차")
+
+
+class AssessmentIn(BaseModel):
+    recitation_rating: RecitationRating
+    roleplay_ratings: RoleplayRatings
+    rubric: dict[Literal["fluency", "accuracy", "pronunciation", "interaction"], int] = Field(
+        description="4개 항목 모두 1–4점"
+    )
+    went_well: str | None = Field(default=None, max_length=500)
+    to_change: str | None = Field(default=None, max_length=500)
+    next_goal: str | None = Field(default=None, max_length=200)
+    client_local_date: date
+
+
+class AssessmentSaveResult(BaseModel):
+    week_no: int
+    day_code: str
+    kind: AssessmentKind
+    completed_at: datetime
+    newly_completed: bool
+    rubric_avg: float
+    threshold: float | None
+    meets_threshold: bool
+    avg_answer_sec: float | None
+    graduated: bool = Field(description="최종 평가를 마쳤으면 true(수료)")
+    streak: Streak
+
+
+class AssessmentListItem(BaseModel):
+    week_no: int
+    day_code: str
+    kind: AssessmentKind
+    phase_code: str
+    unit_title: str
+    started_at: datetime
+    completed_at: datetime | None
+    rubric: Rubric | None
+    rubric_avg: float | None
+    threshold: float | None
+    meets_threshold: bool | None
+    avg_answer_sec: float | None
+    quiz_score: int | None
+
+
+class AssessmentListOut(BaseModel):
+    items: list[AssessmentListItem] = Field(description="주차 순")
+    graduated_at: datetime | None = Field(description="최종 평가 완료 시각(수료)")
+    review_recommended: bool = Field(description="최근 7일 안에 끝낸 회차가 기준 미달이면 true(복습 추천)")

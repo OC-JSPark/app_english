@@ -87,6 +87,10 @@ class Api:
         data = await self.req(method, path, body, expect=status)
         return data["error"]["code"]
 
+    async def error_as(self, user: uuid.UUID, method: str, path: str, body: Any = None, *, status: int) -> str:
+        data = await self.req(method, path, body, expect=status, user=user)
+        return data["error"]["code"]
+
     async def correct_index(self, item_id: str) -> int:
         """정답 위치(API 계정은 못 보는 컬럼)를 관리자 권한으로 잠깐 읽는다."""
         role = (await self.conn.execute(text("SELECT current_user"))).scalar_one()
@@ -185,8 +189,11 @@ async def wapi() -> AsyncIterator[Api]:
     api_role = get_settings().app_api_db_user
     trans = await conn.begin()
     try:
-        await conn.execute(text("SELECT workout_admin.load_seed(CAST(:d AS jsonb))"),
-                           {"d": json.dumps(fixture_document())})
+        doc = fixture_document()
+        questions = doc.pop("interview_questions", [])
+        await conn.execute(text("SELECT workout_admin.load_seed(CAST(:d AS jsonb))"), {"d": json.dumps(doc)})
+        await conn.execute(text("SELECT workout_admin.load_interview_questions(CAST(:d AS jsonb))"),
+                           {"d": json.dumps(questions)})
         users = [
             (await conn.execute(
                 text("SELECT auth.create_user('workout', :e, 'not-a-real-hash')"),

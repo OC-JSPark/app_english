@@ -16,7 +16,7 @@ PRD v1.2 중 **핵심 학습 루프**를 만든다.
   - 기록 탭(지난 학습 기록 목록 + 통계)
   - 프로필/설정, **계정 삭제**, **개인정보처리방침 문서**
 - **이번에는 제외**(PRD에는 있음):
-  - 월간·최종 말하기 평가(F22)와 수료 화면
+  - ~~월간·최종 말하기 평가(F22)와 수료 화면~~ → 마이그레이션 0008로 추가됨(docs/workout-api.md 6-1절)
   - 녹음 보관함 전용 화면(F25). 녹음 파일 저장·재생은 각 스텝 안에서 한다.
   - Shorebird 릴리스
 - 사용자 요청의 "운동 기록 저장 → 지난 기록·통계"는 이 앱에서 **"학습 세션 완료 기록 저장 → 기록 탭(지난 기록·통계)"**를 뜻한다.
@@ -73,6 +73,7 @@ ted_talks.json  [{code, title, speaker, youtube_id, duration_sec, level,
                   segments:[{seq, start_ms, end_ms, hint_ko, is_benchmark}]}]
 dialogues/W01.json {week_no, title, situation_ko, role_a_name, role_a_desc_ko, role_b_name, role_b_desc_ko,
                     lines:[{seq, speaker:"A|B", text_en, text_ko, buildup_chunks:[..]|null, distractors:[3개]}]}             # 10–12줄
+interview_questions.json [{code, phase_code|null, kind:"anchor|phase|followup", text_en, text_ko, sort}]          # anchor 정확히 3, 평가 회차당 phase 2개 이상, 최종이 있으면 followup 3
 patterns.json   [{code, template_en, meaning_ko, source_week, source_line_seq, structure_note_ko, model_en, model_ko,
                   question_en, question_ko, negative_en, negative_ko,
                   cues:[{cue_en, answer_en, answer_ko, lexeme_code|null}]}]                                                   # 큐 5개 이상
@@ -118,8 +119,11 @@ days/W01D1.json {code, week_no, day_no, type:"study|weekly_check|monthly_assessm
 | PUT | `/days/{code}/journal` | `{body_en,unknown_notes,ted_notes}` → `{sentence_count,used_lexeme_ids}` |
 | POST | `/days/{code}/final-test` | 201 `{quiz_id, kind:"daily_final", total, items:[{id,seq,item_type,qtype,ref_id,prompt,prompt_ko,audio_text,choices:[4]}]}` (정답 위치 없음) |
 | POST | `/quizzes` | `{kind:"srs\|weekly", week_no?}` → 201, 위와 같은 모양. 복습할 단어 없으면 409 `NOTHING_TO_REVIEW` |
-| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{item_id,is_correct,correct_index,box_before,box_after}` (멱등) |
+| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{item_id,is_correct,correct_index,box_before,box_after}` (멱등. `correct_index`는 finish 전 항상 null) |
 | POST | `/quizzes/{id}/finish` | `{quiz_id,total,correct,score,passed}` (멱등) |
+| GET | `/quizzes/{id}/review` | 끝낸 본인 퀴즈의 `{items:[{item_id,prompt,choices,chosen_index,is_correct,correct_index,correct_text,explanation}]}`. 안 끝났으면 409 `QUIZ_NOT_FINISHED` |
+| GET/POST/PUT | `/weeks/{n}/assessment` | 월간·최종 평가 화면 데이터 / 시작(멱등) / 루브릭 저장·Day 6 완료. 409 `NOT_ASSESSMENT`·`CHECK_INCOMPLETE` |
+| GET | `/assessments` | 평가 회차 목록 + `graduated_at` + `review_recommended` |
 | POST | `/days/{code}/complete` | `{client_local_date}` → `{day_code,completed_at,completed_local_date,newly_completed,next_day_code,streak}`. 14스텝 미완료면 409 `STEP_INCOMPLETE` |
 | PUT | `/weeks/{week_no}/weekly-check` | `{recitation_rating, roleplay_ratings:{A,B}, quiz_id, can_do_results, next_goal, client_local_date}` → `{week_no,day_code,completed_at,newly_completed,streak}`. 조건 미충족 409 `CHECK_INCOMPLETE` |
 | GET | `/lexemes?kind&level&status&q&page&page_size` | status = `new\|learned\|unknown\|mastered\|due` → `{items:[{id,code,kind,text,meaning_ko,pos,level,box,self_mark,next_review_on,status}], total, page, next_page}` |

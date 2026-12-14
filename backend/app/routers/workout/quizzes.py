@@ -1,4 +1,7 @@
-"""퀴즈: 복습(srs)·주간(weekly) 출제, 답 채점, 끝내기. S14 출제는 days.py(final-test)."""
+"""퀴즈: 복습(srs)·주간(weekly) 출제, 답 채점, 끝내기, 끝낸 뒤 다시 보기(정답·해설).
+
+S14 출제는 days.py(final-test), 월간 누적 퀴즈는 assessments.py(평가 시작 때 함께 만든다).
+"""
 
 import uuid
 
@@ -14,6 +17,8 @@ from app.routers.workout.schemas import (
     QuizCreateIn,
     QuizItem,
     QuizOut,
+    QuizReviewItem,
+    QuizReviewOut,
 )
 
 router = APIRouter()
@@ -62,3 +67,19 @@ async def answer(quiz_id: uuid.UUID, body: AnswerIn, db: UserDb) -> AnswerOut:
 async def finish(quiz_id: uuid.UUID, db: UserDb) -> FinishOut:
     row = (await db.execute(text("SELECT * FROM workout.finish_quiz(:q)"), {"q": quiz_id})).one()
     return FinishOut(quiz_id=quiz_id, **row._asdict())
+
+
+@router.get("/quizzes/{quiz_id}/review")
+async def review(quiz_id: uuid.UUID, db: UserDb) -> QuizReviewOut:
+    """끝낸 퀴즈의 문항별 내 답·정답·해설. 안 끝났으면 409 QUIZ_NOT_FINISHED, 남의 퀴즈는 404."""
+    rows = (await db.execute(text("SELECT * FROM workout.quiz_review(:q)"), {"q": quiz_id})).all()
+    s = (
+        await db.execute(
+            text("SELECT kind, total, correct, score FROM workout.quiz_sessions WHERE id = :q"), {"q": quiz_id}
+        )
+    ).one()
+    items = [QuizReviewItem.model_validate(r._asdict()) for r in rows]
+    return QuizReviewOut(
+        quiz_id=quiz_id, kind=s.kind, total=s.total or len(items), correct=s.correct or 0,
+        score=s.score or 0, items=items,
+    )

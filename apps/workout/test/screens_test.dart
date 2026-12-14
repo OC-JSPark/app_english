@@ -285,8 +285,15 @@ void main() {
             ],
           })),
       historyProvider.overrideWith(_FakeHistory.new),
+      assessmentListProvider.overrideWith((ref) async => AssessmentList.fromJson({
+            'items': [
+              {'week_no': 4, 'day_code': 'W04D6', 'kind': 'monthly', 'rubric_avg': '2.25',
+               'rubric': {'fluency': 2, 'accuracy': 2, 'pronunciation': 3, 'interaction': 2}},
+            ],
+          })),
     ]);
     expect(find.text('3일'), findsOneWidget);
+    expect(find.text('1회 · 루브릭 2.3'), findsOneWidget);
     expect(find.text('12/800'), findsOneWidget);
     expect(find.text('Week 1 · Day 1 · 인사·자기소개'), findsOneWidget);
   });

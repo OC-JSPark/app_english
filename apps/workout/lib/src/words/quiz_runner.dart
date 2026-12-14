@@ -24,7 +24,8 @@ String quizTypeLabel(QuizItem item) => switch (item.itemType) {
 
 /// 4지선다 퀴즈 진행(S14 종합 테스트, S31 복습 퀴즈, W01 단어 퀴즈 공용).
 ///
-/// 답을 고르면 서버가 채점(`answers`)하고 즉시 정답/오답을 보여 준다. 마지막 문항 뒤 `finish`.
+/// 답을 고르면 서버가 채점(`answers`)하고 즉시 맞음/틀림만 보여 준다.
+/// 정답 위치는 퀴즈를 끝내기 전에는 서버가 주지 않는다(0008). 끝낸 뒤 [QuizResultView]에서 틀린 문항을 눌러 확인한다.
 class QuizRunner extends ConsumerStatefulWidget {
   const QuizRunner({super.key, required this.quiz, required this.onFinished});
 
@@ -38,7 +39,9 @@ class QuizRunner extends ConsumerStatefulWidget {
 class _QuizRunnerState extends ConsumerState<QuizRunner> {
   int _index = 0;
   int? _chosen;
-  int? _correct;
+
+  /// 채점 결과(맞음/틀림). null이면 아직 채점 전
+  bool? _isCorrect;
   bool _busy = false;
   final List<QuizItem> _wrong = [];
 
@@ -66,7 +69,7 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
           .read(quizRepositoryProvider)
           .answer(widget.quiz.quizId, itemId: _item.id, chosenIndex: i);
       if (!res.isCorrect) _wrong.add(_item);
-      if (mounted) setState(() => _correct = res.correctIndex);
+      if (mounted) setState(() => _isCorrect = res.isCorrect);
     } catch (e) {
       if (mounted) {
         setState(() => _chosen = null);
@@ -82,7 +85,7 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
       setState(() {
         _index++;
         _chosen = null;
-        _correct = null;
+        _isCorrect = null;
       });
       _autoAudio();
       return;
@@ -109,7 +112,7 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
-        AppProgressBar(value: (_index + (_correct == null ? 0 : 1)) / items.length, label: '${_index + 1}/${items.length}'),
+        AppProgressBar(value: (_index + (_isCorrect == null ? 0 : 1)) / items.length, label: '${_index + 1}/${items.length}'),
         const SizedBox(height: AppSpacing.md),
         Row(
           children: [
@@ -130,12 +133,22 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
           key: ValueKey('q-${item.id}'),
           choices: item.choices,
           chosenIndex: _chosen,
-          correctIndex: _correct,
+          // 정답 위치는 모른다: 맞으면 고른 보기를 초록, 틀리면 고른 보기만 빨강(-1 = 정답 표시 없음)
+          correctIndex: switch (_isCorrect) {
+            true => _chosen,
+            false => -1,
+            null => null,
+          },
           onChosen: _busy ? null : _choose,
         ),
+        if (_isCorrect == false) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text('틀렸어요. 정답은 퀴즈를 끝낸 뒤 결과 화면에서 확인할 수 있어요.',
+              style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+        ],
         const SizedBox(height: AppSpacing.lg),
         FilledButton(
-          onPressed: _correct != null && !_busy ? _next : null,
+          onPressed: _isCorrect != null && !_busy ? _next : null,
           child: Text(_index < items.length - 1 ? '다음' : '결과 보기'),
         ),
       ],
@@ -143,7 +156,7 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
   }
 }
 
-/// 결과 요약 카드: 점수 + 통과 배지 + 틀린 문항
+/// 결과 요약 카드: 점수 + 통과 배지 + 틀린 문항(눌러서 정답·해설 확인)
 class QuizResultView extends StatelessWidget {
   const QuizResultView({super.key, required this.outcome, this.showPass = true});
   final QuizOutcome outcome;
@@ -178,16 +191,126 @@ class QuizResultView extends StatelessWidget {
               tone: r.passed ? BadgeTone.success : BadgeTone.warning,
             ),
           ),
-        if (outcome.wrong.isNotEmpty) ...[
-          const SectionHeader(title: '틀린 문항', padding: EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm)),
-          for (final w in outcome.wrong)
+        if (r.correct < r.total) QuizWrongList(quizId: outcome.quizId, fallback: outcome.wrong),
+      ],
+    );
+  }
+}
+
+/// 끝낸 퀴즈의 틀린(또는 안 푼) 문항 목록. 문항을 누르면 정답과 해설이 펼쳐진다.
+/// 정답은 서버 `GET /quizzes/{id}/review`(끝낸 본인 퀴즈만)에서 받는다.
+class QuizWrongList extends ConsumerWidget {
+  const QuizWrongList({super.key, required this.quizId, this.fallback = const []});
+  final String quizId;
+
+  /// 다시 보기를 못 받았을 때 보여 줄 문항(정답 없이)
+  final List<QuizItem> fallback;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final review = ref.watch(quizReviewProvider(quizId));
+    final header = const SectionHeader(
+      title: '틀린 문항',
+      subtitle: '문항을 누르면 정답을 볼 수 있어요',
+      padding: EdgeInsets.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
+    );
+    return review.when(
+      data: (rv) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          for (final w in rv.wrong) _WrongTile(key: ValueKey('wrong-${w.itemId}'), item: w),
+        ],
+      ),
+      loading: () => const Padding(padding: EdgeInsets.all(AppSpacing.md), child: LoadingView()),
+      error: (e, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          for (final w in fallback)
             ListTile(
               leading: const Icon(Icons.close, color: AppColors.danger),
               title: Text(w.prompt),
-              subtitle: Text(quizTypeLabel(w)),
+              subtitle: Text(quizTypeLabel(QuizItem(id: w.id, itemType: w.itemType, qtype: w.qtype, prompt: '', choices: const []))),
             ),
+          TextButton(
+            onPressed: () => ref.invalidate(quizReviewProvider(quizId)),
+            child: Text('정답을 불러오지 못했어요. 다시 시도 (${errorMessage(e)})'),
+          ),
         ],
-      ],
+      ),
+    );
+  }
+}
+
+class _WrongTile extends ConsumerStatefulWidget {
+  const _WrongTile({super.key, required this.item});
+  final QuizReviewItem item;
+
+  @override
+  ConsumerState<_WrongTile> createState() => _WrongTileState();
+}
+
+class _WrongTileState extends ConsumerState<_WrongTile> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final w = widget.item;
+    final typeLabel = quizTypeLabel(QuizItem(id: w.itemId, itemType: w.itemType, qtype: w.qtype, prompt: '', choices: const []));
+    return Card(
+      margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: InkWell(
+        onTap: () => setState(() => _open = !_open),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(_open ? Icons.check_box : Icons.check_box_outline_blank,
+                      color: _open ? theme.colorScheme.primary : null),
+                  const SizedBox(width: AppSpacing.sm),
+                  StatusBadge(label: typeLabel, tone: BadgeTone.neutral),
+                  const Spacer(),
+                  Text(_open ? '정답 숨기기' : '정답 보기', style: theme.textTheme.labelMedium),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(w.prompt, style: theme.textTheme.titleMedium),
+              if (w.promptKo != null && w.promptKo!.isNotEmpty) Text(w.promptKo!, style: theme.textTheme.bodySmall),
+              const SizedBox(height: AppSpacing.xs),
+              Text('내 답: ${w.chosenText ?? '(풀지 않음)'}',
+                  style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.danger)),
+              if (_open) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text('정답: ${w.correctText}',
+                          key: ValueKey('answer-${w.itemId}'),
+                          style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.success, fontWeight: FontWeight.w600)),
+                    ),
+                    if (w.qtype != 'meaning' && w.qtype != 'ted_meaning') // 정답이 영어일 때만
+                      IconButton(
+                        tooltip: '정답 듣기',
+                        icon: const Icon(Icons.volume_up_outlined),
+                        onPressed: () => ref.read(ttsServiceProvider).speak(w.correctText),
+                      ),
+                  ],
+                ),
+                if (w.explanation != null && w.explanation!.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.xs),
+                    child: Text(w.explanation!, style: theme.textTheme.bodySmall),
+                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

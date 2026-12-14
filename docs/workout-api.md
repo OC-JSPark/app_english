@@ -23,9 +23,11 @@
 | 409 | `STEP_LOCKED` | 앞 스텝을 끝내지 않고 뒤 스텝을 저장·녹음·출제하려 함 |
 | 409 | `STEP_INCOMPLETE` | 14스텝을 다 끝내지 않고 `/complete` |
 | 409 | `NOT_STUDY_DAY` | 학습일이 아닌 Day에 스텝 저장·완료 요청 |
-| 409 | `NOT_WEEKLY_CHECK` | 그 주 Day 6이 주간 점검·평가일이 아님(임시 규칙: 월간·최종 평가일도 주간 점검으로 완료) |
-| 409 | `CHECK_INCOMPLETE` | 주간 점검 4단계 조건 미충족(녹음·퀴즈) |
+| 409 | `NOT_WEEKLY_CHECK` | 그 주 Day 6이 주간 점검이 아님(월간·최종 평가일 포함 → 6-1절 평가 흐름으로) |
+| 409 | `NOT_ASSESSMENT` | 그 주 Day 6이 월간·최종 평가일이 아님 |
+| 409 | `CHECK_INCOMPLETE` | 주간 점검·평가 조건 미충족(녹음·퀴즈·인터뷰 답변). message에 빠진 항목 |
 | 409 | `QUIZ_FINISHED` | 이미 끝낸 퀴즈에 답 제출 |
+| 409 | `QUIZ_NOT_FINISHED` | 끝내지 않은 퀴즈의 다시 보기(정답) 요청 |
 | 409 | `NOTHING_TO_REVIEW` | 복습할 단어가 없음(srs 퀴즈) |
 | 409 | `ID_CONFLICT` | 녹음 id가 다른 사용자/다른 Day 것과 겹침 |
 | 422 | `VALIDATION_ERROR`, `INVALID_INPUT`, `INVALID_LOCAL_DATE` | 입력값 오류 |
@@ -104,9 +106,11 @@
   "ted": {"title": "Try something new for 30 days", "speaker": "Matt Cutts", "youtube_id": "UNP03fDSj1U"},
   "today_words": [{"id": "…", "text": "name", "meaning_ko": "이름"}],
   "last_test": {"day_code": "W01D1", "score": 86, "passed": true},
-  "dialogue": {"week_no": 1, "learned_lines": 3, "total_lines": 12}
+  "dialogue": {"week_no": 1, "learned_lines": 3, "total_lines": 12},
+  "review_recommendation": null
 }
 ```
+- `review_recommendation` = 최근 7일 안에 끝낸 월간 평가가 페이즈 기준 미달이면 `{"week_no": 4, "completed_at": "…", "until": "…"}`(홈 복습 추천 카드). 아니면 `null`.
 - `current_day` = 아직 끝내지 않은 첫 Day(휴식일 건너뜀). 모두 끝냈으면 `null`. `is_ready=false`면 "준비 중"으로 막힌 상태.
 - `today`는 현재 Day가 학습일일 때만 값이 있다(주간 점검 Day면 `null`, `current_day.type`으로 버튼을 바꾼다).
 - `dialogue.learned_lines` = 이번 주에 완료한 Day까지 배운 줄 수.
@@ -264,8 +268,11 @@
 | S10 낭독 | writing | none | null | |
 | 주간 점검 암송 | **null** (Day=W01D6) | dialogue | dialogue id | `{"role":"B"}` |
 | 주간 점검 롤플레이 | **null** (Day=W01D6) | dialogue_role | dialogue id | `{"role":"A"}` / `{"role":"B"}` |
+| 평가 암송·롤플레이 | **null** (Day=W04D6 등) | dialogue / dialogue_role | dialogue id | 주간 점검과 같음 |
+| 평가 인터뷰 답변 | **null** | question | 인터뷰 질문 id | `{"seq":1,"kind":"anchor"}` (20초 이상이어야 인정) |
+| 평가 기준 문장 | **null** | segment | `benchmark.segment_id` | |
 
-학습일 Day에는 `step` 필수(잠긴 스텝이면 409). 주간 점검 Day에는 `step`을 비운다(context는 서버가 `weekly_check`로 정한다).
+학습일 Day에는 `step` 필수(잠긴 스텝이면 409). 주간 점검·평가 Day에는 `step`을 비운다(context는 서버가 `weekly_check`/`assessment`로 정한다).
 
 ### PUT /v1/workout/days/{code}/recall
 S2/S3/S11/S13 자기 판정 일괄 저장(같은 키는 덮어쓰기).
@@ -334,19 +341,32 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 ```json
 {"item_id": "…", "chosen_index": 2}
 ```
-→ `{"item_id": "…", "is_correct": false, "correct_index": 0, "box_before": 2, "box_after": 1}`
+→ `{"item_id": "…", "is_correct": false, "correct_index": null, "box_before": 2, "box_after": 1}`
+- **`correct_index`는 퀴즈를 finish 하기 전에는 항상 `null`**이다(마이그레이션 0008. 정답은 끝낸 뒤 `GET /quizzes/{id}/review`로). 앱은 맞음/틀림만 바로 보여 준다.
 - 같은 문항에 다시 답하면 처음 결과를 그대로 준다(멱등, 채점·box 변화 없음).
-- srs/weekly 퀴즈의 단어 문항은 답하는 즉시 Leitner 반영(맞으면 box+1, 틀리면 box=1, box 5에서 맞히면 완전히 익힘). daily_final은 `box_before/after`가 `null`(box는 finish에서 처음 정해짐).
+- srs/weekly/monthly 퀴즈의 단어 문항은 답하는 즉시 Leitner 반영(맞으면 box+1, 틀리면 box=1, box 5에서 맞히면 완전히 익힘). daily_final은 `box_before/after`가 `null`(box는 finish에서 처음 정해짐).
 
 ### POST /v1/workout/quizzes/{id}/finish
 → `{"quiz_id": "…", "total": 21, "correct": 18, "score": 86, "passed": true}` (안 푼 문항은 오답, 80점 이상 통과, 멱등)
 - daily_final: S14 완료, Day 최고 점수·통과 기록. **그 Day의 첫 finish**일 때만 오늘의 신규 단어 box 처음 결정(맞힘 box 1, 틀림 box 0, 다음 복습 = 내일). S11에서 3세트 중 2번 이상 틀린 단어는 box 0.
 
+### GET /v1/workout/quizzes/{id}/review
+끝낸 **본인** 퀴즈의 문항별 내 답·정답·해설(오답 다시 보기). 끝내지 않았으면 409 `QUIZ_NOT_FINISHED`, 남의 퀴즈는 404.
+```json
+{"quiz_id": "…", "kind": "daily_final", "total": 21, "correct": 18, "score": 86,
+ "items": [{"item_id": "…", "seq": 1, "item_type": "lexeme", "qtype": "meaning", "ref_id": "…", "prompt": "name",
+            "prompt_ko": null, "audio_text": null, "choices": ["나이", "이름", "집", "일"],
+            "chosen_index": 0, "is_correct": false, "correct_index": 1, "correct_text": "이름",
+            "explanation": "name — 이름\n예) My name is Tom. (내 이름은 톰이야.)"}]}
+```
+- `chosen_index`가 `null`이면 안 푼 문항. 앱은 틀린(안 푼) 문항 목록을 보여 주고, 누르면 정답·해설을 펼친다.
+- `explanation`: 단어 = 뜻 + 대표 예문, 패턴 = 틀 + 뜻 + 구조 노트, 대화 = 정답 줄의 뜻, TED = 문장 위치.
+
 ---
 
 ## 6. 주간 말하기 점검 (Day 6)
 
-> **임시 규칙 (F22 전까지, 마이그레이션 0006)**: ★ 주차의 월간 평가일(`type: "monthly_assessment"`, 예: W04D6)과 24주차 최종 평가일(`final_assessment`)도 **아래 주간 점검과 똑같은 흐름**(암송·롤플레이 녹음 → `POST /quizzes {"kind":"weekly"}` → `PUT /weeks/{n}/weekly-check`)으로 완료한다. 홈에서 `current_day.type`이 `monthly_assessment`/`final_assessment`여도 주간 점검 화면을 띄우면 된다(모의 인터뷰·루브릭은 아직 없음). 이 Day의 녹음은 서버에 `context: "assessment"`로 저장된다.
+> 0006의 임시 규칙(평가일도 주간 점검으로 완료)은 **0008에서 끝났다**. `type`이 `monthly_assessment`/`final_assessment`인 Day 6은 아래 6-1절 평가 흐름으로만 완료되고, 주간 점검 API는 409 `NOT_WEEKLY_CHECK`.
 
 순서: ① `GET /days/W01D6`(대화문 전체) → ② 암송·롤플레이 녹음을 `POST /days/W01D6/speaking-logs`(step 없이, 태그 규칙 표 참고) → ③ `POST /quizzes {"kind":"weekly","week_no":1}` → answers → finish → ④ 아래 저장.
 
@@ -359,6 +379,57 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 → `{"week_no": 1, "day_code": "W01D6", "completed_at": "…", "newly_completed": true, "streak": {"current": 6, "longest": 6}}`
 - 조건: Day 6이 현재 Day이거나 완료됨, 암송 녹음(`ref_type:"dialogue"`) 1개 이상 + 롤플레이 녹음 A·B 각각, `quiz_id`가 이 주 weekly 퀴즈이고 finish됨, `can_do_results`에 그 주 Can-do 인덱스 전부. 못 채우면 409 `CHECK_INCOMPLETE`(message에 빠진 항목).
 - 저장하면 Day 6이 완료되고 스트릭에 체크된다. 다시 보내면 내용만 갱신(완료 날짜는 그대로).
+
+---
+
+## 6-1. 월간·최종 말하기 평가 (F22, ★ 주차 Day 6)
+
+순서(PRD 2.10): ① `POST /weeks/{n}/assessment`(시작) → ② 암송·롤플레이 녹음 → ③ 누적 단어 퀴즈(`quiz_items`로 answers → finish)
+→ ④ 질문마다 20–90초 답변 녹음 → ⑤ 기준 문장 녹음 → ⑥ `PUT /weeks/{n}/assessment`(루브릭·메모, Day 6 완료).
+녹음은 모두 `POST /days/{평가 Day}/speaking-logs`(step 없음, 4절 태그 규칙 표).
+
+### GET /v1/workout/weeks/{week_no}/assessment · POST(시작, 멱등)
+```json
+{"week_no": 4, "day_code": "W04D6", "unit_title": "좋아하는 것·취미", "kind": "monthly", "phase_code": "P1",
+ "threshold": 2.0, "status": "in_progress", "day_completed": false,
+ "started_at": "…", "completed_at": null,
+ "questions": [{"id": "…", "seq": 1, "code": "iq_anchor_01", "kind": "anchor", "text_en": "Can you tell me…",
+                "text_ko": "…", "answer_sec": 32.5, "previous_day_code": null}],
+ "quiz": {"quiz_id": "…", "total": 30, "answered": 12, "finished": false, "correct": null, "score": null},
+ "quiz_items": [{"id": "…", "seq": 1, "item_type": "lexeme", "qtype": "meaning", "…": "final-test와 같은 모양"}],
+ "answered_item_ids": ["…"],
+ "benchmark": {"segment_id": "…", "seq": 1, "start_ms": 0, "end_ms": 4800, "hint_ko": "…",
+               "talk_title": "Try something new for 30 days", "speaker": "Matt Cutts", "youtube_id": "…"},
+ "recorded": {"recitation": true, "roleplay_a": true, "roleplay_b": false, "benchmark": false},
+ "result": null,
+ "previous": {"week_no": 4, "day_code": "W04D6", "kind": "monthly", "rubric": {"…": 2}, "rubric_avg": 2.25,
+              "meets_threshold": true, "completed_at": "…"}}
+```
+- `status`: `not_started`(GET만 한 상태, `questions`·`quiz`가 비어 있음) | `in_progress` | `done`(`result`에 저장한 값).
+- 시작 때 출제: 인터뷰 = anchor 3(매 회차 같음) + 그 주 페이즈 phase 질문 중 이전 회차에 안 나온 2개, 최종은 + followup 3(3분 자유 대화).
+  퀴즈 = 완료한 Day의 단어 중 무작위 최대 30문항(`kind: "monthly"`, 단어 문항은 Leitner 반영).
+- `quiz_items`/`answered_item_ids`는 퀴즈를 끝내기 전만 채워진다(이어 풀기). 정답 위치는 없다.
+- `previous_day_code`: 같은 질문이 나온 지난 회차 Day(기기 로컬 녹음으로 비교 재생). `previous`: 이 주 이전 마지막 완료 회차.
+- 평가 Day가 아니면 409 `NOT_ASSESSMENT`, 아직 못 여는 Day면 403 `DAY_LOCKED`, 질문 은행이 비었으면(POST) 403 `NOT_READY`.
+
+### PUT /v1/workout/weeks/{week_no}/assessment
+```json
+{"recitation_rating": "some_stops", "roleplay_ratings": {"A": "success", "B": "partial"},
+ "rubric": {"fluency": 2, "accuracy": 2, "pronunciation": 3, "interaction": 2},
+ "went_well": "끝까지 말함", "to_change": "시제", "next_goal": "답을 더 길게", "client_local_date": "2026-12-14"}
+```
+→ `{"week_no": 4, "day_code": "W04D6", "kind": "monthly", "completed_at": "…", "newly_completed": true,
+   "rubric_avg": 2.25, "threshold": 2.0, "meets_threshold": true, "avg_answer_sec": 41.3, "graduated": false,
+   "streak": {"current": 6, "longest": 6}}`
+- 조건(못 채우면 409 `CHECK_INCOMPLETE`, message에 빠진 항목): `recitation_recording`, `roleplay_recording:A|B`, `quiz`(finish),
+  `interview:<n>`(n번째 질문에 20초 이상 답변 녹음), `benchmark_recording`(기준 구간이 콘텐츠에 있을 때), 시작 전이면 `not_started`.
+- 루브릭 4항목은 각 1–4 정수(아니면 422 `INVALID_INPUT`). `rubric_avg` = 평균, `meets_threshold` = 평균 ≥ 페이즈 기준(진도는 막지 않음).
+- 저장하면 Day 6 완료 + 스트릭. 다시 보내면 내용만 갱신(완료 시각 그대로). 최종 평가면 `graduated: true`(수료).
+
+### GET /v1/workout/assessments
+→ `{"items": [{"week_no": 4, "day_code": "W04D6", "kind": "monthly", "phase_code": "P1", "unit_title": "…",
+   "started_at": "…", "completed_at": "…", "rubric": {…}, "rubric_avg": 2.25, "threshold": 2.0, "meets_threshold": true,
+   "avg_answer_sec": 41.3, "quiz_score": 87}], "graduated_at": null, "review_recommended": false}` (주차 순, 기록 탭 S41)
 
 ---
 

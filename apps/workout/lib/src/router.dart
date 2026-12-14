@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'assessment/assessment_page.dart';
 import 'auth/auth_pages.dart';
 import 'curriculum/curriculum_pages.dart';
 import 'data/data.dart';
@@ -30,6 +31,8 @@ import 'words/words_pages.dart';
 /// | /day/:code/step/:step | L01–L14 (step = 서버 step 값) |
 /// | /day/:code/done | L15 세션 완료 |
 /// | /week/:weekNo/check | W01 주간 말하기 점검 |
+/// | /week/:weekNo/assessment | M01 월간·최종 말하기 평가 → 결과(M02 수료) |
+/// | /assessments | S41 평가 기록 |
 /// | /review | S31 복습 퀴즈 → S32 결과 |
 /// | /settings, /guide | S51 설정, 학습 방법 다시 보기 |
 /// | /recordings?filter=today | S42 녹음 보관함 (기기 로컬) |
@@ -162,6 +165,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootKey,
         builder: (_, s) => WeeklyCheckPage(weekNo: int.tryParse(s.pathParameters['weekNo']!) ?? 1),
       ),
+      GoRoute(
+        path: '/week/:weekNo/assessment',
+        parentNavigatorKey: _rootKey,
+        builder: (_, s) => AssessmentPage(weekNo: int.tryParse(s.pathParameters['weekNo']!) ?? 4),
+      ),
+      GoRoute(path: '/assessments', parentNavigatorKey: _rootKey, builder: (_, _) => const AssessmentHistoryPage()),
       GoRoute(path: '/review', parentNavigatorKey: _rootKey, builder: (_, _) => const ReviewQuizPage()),
       GoRoute(path: '/settings', parentNavigatorKey: _rootKey, builder: (_, _) => const SettingsPage()),
       GoRoute(path: '/guide', parentNavigatorKey: _rootKey, builder: (_, _) => const GuidePage()),

@@ -4,6 +4,7 @@
 /// 사용법 요약은 같은 폴더의 README.md.
 library;
 
+export 'models/assessment.dart';
 export 'models/curriculum.dart';
 export 'models/day_content.dart';
 export 'models/enums.dart';

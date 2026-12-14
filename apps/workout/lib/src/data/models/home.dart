@@ -15,6 +15,7 @@ class HomeSummary {
     required this.todayWords,
     this.lastTest,
     this.dialogue,
+    this.reviewRecommendWeekNo,
   });
 
   factory HomeSummary.fromJson(Json json) => HomeSummary(
@@ -44,6 +45,7 @@ class HomeSummary {
           final Json d => DialogueProgress.fromJson(d),
           null => null,
         },
+        reviewRecommendWeekNo: intOrNull(jsonMapOrNull(json['review_recommendation'])?['week_no']),
       );
 
   final String? nickname;
@@ -69,6 +71,9 @@ class HomeSummary {
   /// 이번 주 대화문 진행 (배운 줄 / 전체 줄)
   final DialogueProgress? dialogue;
 
+  /// 최근 7일 안에 끝낸 월간 평가가 페이즈 기준 미달이면 그 주차(복습 추천 카드). 아니면 null
+  final int? reviewRecommendWeekNo;
+
   Json toJson() => {
         'nickname': nickname,
         'onboarded': onboarded,
@@ -81,6 +86,7 @@ class HomeSummary {
         'today_words': [for (final e in todayWords) e.toJson()],
         'last_test': lastTest?.toJson(),
         'dialogue': dialogue?.toJson(),
+        if (reviewRecommendWeekNo != null) 'review_recommendation': {'week_no': reviewRecommendWeekNo},
       };
 }
 

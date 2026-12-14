@@ -127,6 +127,31 @@ class _HomeBody extends ConsumerWidget {
             ),
           ),
         ),
+        // 월간 평가 기준 미달 → 7일 동안 복습 추천 카드 (PRD 2.10). 누르면 지난 4주 중 대화문 주차로
+        if (home.reviewRecommendWeekNo case final rw?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+            child: AppCard(
+              key: const ValueKey('home-review-recommend'),
+              onTap: () => context.push('/curriculum/week/${rw > 3 ? rw - 3 : 1}'),
+              child: Row(
+                children: [
+                  const Icon(Icons.replay),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('복습 추천', style: theme.textTheme.titleMedium),
+                        Text('Week ${rw > 3 ? rw - 3 : 1}–$rw 대화문 롤플레이를 다시 해 보세요.', style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
         // ② 이번 주 대화문
         if (home.dialogue case final d?)
           _section(
@@ -296,13 +321,16 @@ class _HomeBody extends ConsumerWidget {
     IconData? icon;
     switch (cd.type) {
       case DayType.weeklyCheck:
-      case DayType.monthlyAssessment:
-      case DayType.finalAssessment:
-        // MVP: 월간·최종 평가일도 주간 점검 흐름으로 완료한다(docs/workout-api.md 6절)
-        final name = cd.type == DayType.weeklyCheck ? '주간 말하기 점검' : '월간 말하기 점검';
-        label = doneToday ? '$name 미리 하기' : '$name 시작';
+        label = doneToday ? '주간 말하기 점검 미리 하기' : '주간 말하기 점검 시작';
         icon = Icons.record_voice_over;
         onPressed = () => context.push('/week/${cd.weekNo}/check');
+      case DayType.monthlyAssessment:
+      case DayType.finalAssessment:
+        // F22: 모의 인터뷰가 있는 평가 흐름 (docs/workout-api.md 6-1절)
+        final name = cd.type == DayType.finalAssessment ? '최종 말하기 평가' : '월간 말하기 평가';
+        label = doneToday ? '$name 미리 하기' : '$name 시작';
+        icon = Icons.record_voice_over;
+        onPressed = () => context.push('/week/${cd.weekNo}/assessment');
       case DayType.rest:
         return doneToday
             ? const SizedBox.shrink()

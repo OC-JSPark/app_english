@@ -184,7 +184,10 @@ enum SelfMark {
 enum QuizKind {
   dailyFinal('daily_final'),
   srs('srs'),
-  weekly('weekly');
+  weekly('weekly'),
+
+  /// 월간·최종 평가의 누적 단어 퀴즈 (평가 시작 때 서버가 만든다)
+  monthly('monthly');
 
   const QuizKind(this.wire);
   final String wire;

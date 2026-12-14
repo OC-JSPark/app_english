@@ -95,11 +95,14 @@ class QuizItem {
 
 /// 답 채점 결과
 /// 같은 문항에 다시 답하면 처음 결과를 그대로 준다(멱등).
+///
+/// **정답 위치([correctIndex])는 퀴즈를 끝내기 전에는 항상 null**이다(서버가 숨김, 마이그레이션 0008).
+/// 정답은 `finish` 뒤 [QuizRepository.review]로 본다.
 class QuizAnswerResult {
   const QuizAnswerResult({
     this.itemId = '',
     required this.isCorrect,
-    required this.correctIndex,
+    this.correctIndex,
     this.boxBefore,
     this.boxAfter,
   });
@@ -107,14 +110,14 @@ class QuizAnswerResult {
   factory QuizAnswerResult.fromJson(Json json) => QuizAnswerResult(
         itemId: stringOr(json['item_id']),
         isCorrect: boolOr(json['is_correct']),
-        correctIndex: intOr(json['correct_index']),
+        correctIndex: intOrNull(json['correct_index']),
         boxBefore: intOrNull(json['box_before']),
         boxAfter: intOrNull(json['box_after']),
       );
 
   final String itemId;
   final bool isCorrect;
-  final int correctIndex;
+  final int? correctIndex;
 
   /// srs/weekly 단어 문항의 Leitner box 변화 (daily_final은 null)
   final int? boxBefore;
@@ -158,4 +161,92 @@ class QuizResult {
   final bool passed;
 
   Json toJson() => {'quiz_id': quizId, 'total': total, 'correct': correct, 'score': score, 'passed': passed};
+}
+
+/// 끝낸 퀴즈 다시 보기 (`GET /quizzes/{id}/review` = 서버 `QuizReviewOut`).
+/// 끝내지 않은 퀴즈는 409 `QUIZ_NOT_FINISHED`, 남의 퀴즈는 404.
+class QuizReview {
+  const QuizReview({
+    required this.quizId,
+    this.kind = QuizKind.dailyFinal,
+    required this.total,
+    required this.correct,
+    required this.score,
+    required this.items,
+  });
+
+  factory QuizReview.fromJson(Json json) => QuizReview(
+        quizId: stringOr(json['quiz_id']),
+        kind: QuizKind.fromWire(json['kind']),
+        total: intOr(json['total']),
+        correct: intOr(json['correct']),
+        score: intOr(json['score']),
+        items: jsonList(json['items'], QuizReviewItem.fromJson),
+      );
+
+  final String quizId;
+  final QuizKind kind;
+  final int total;
+  final int correct;
+  final int score;
+  final List<QuizReviewItem> items;
+
+  /// 틀렸거나 안 푼 문항
+  List<QuizReviewItem> get wrong => [for (final i in items) if (!i.isCorrect) i];
+}
+
+/// 다시 보기 문항: 내 답 + 정답 + 해설
+class QuizReviewItem {
+  const QuizReviewItem({
+    required this.itemId,
+    this.seq = 0,
+    this.itemType = '',
+    this.qtype = '',
+    required this.prompt,
+    this.promptKo,
+    this.audioText,
+    this.choices = const [],
+    this.chosenIndex,
+    required this.isCorrect,
+    required this.correctIndex,
+    required this.correctText,
+    this.explanation,
+  });
+
+  factory QuizReviewItem.fromJson(Json json) => QuizReviewItem(
+        itemId: stringOr(json['item_id']),
+        seq: intOr(json['seq']),
+        itemType: stringOr(json['item_type']),
+        qtype: stringOr(json['qtype']),
+        prompt: stringOr(json['prompt']),
+        promptKo: stringOrNull(json['prompt_ko']),
+        audioText: stringOrNull(json['audio_text']),
+        choices: stringList(json['choices']),
+        chosenIndex: intOrNull(json['chosen_index']),
+        isCorrect: boolOr(json['is_correct']),
+        correctIndex: intOr(json['correct_index']),
+        correctText: stringOr(json['correct_text']),
+        explanation: stringOrNull(json['explanation']),
+      );
+
+  final String itemId;
+  final int seq;
+  final String itemType;
+  final String qtype;
+  final String prompt;
+  final String? promptKo;
+  final String? audioText;
+  final List<String> choices;
+
+  /// 안 푼 문항이면 null
+  final int? chosenIndex;
+  final bool isCorrect;
+  final int correctIndex;
+  final String correctText;
+
+  /// 뜻·예문·패턴 설명 (없을 수 있음)
+  final String? explanation;
+
+  String? get chosenText =>
+      chosenIndex != null && chosenIndex! >= 0 && chosenIndex! < choices.length ? choices[chosenIndex!] : null;
 }
