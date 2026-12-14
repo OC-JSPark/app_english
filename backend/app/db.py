@@ -32,5 +32,9 @@ async def get_user_db(user: CurrentUser) -> AsyncIterator[AsyncSession]:
         yield session
 
 
-ServiceDb = Annotated[AsyncSession, Depends(get_service_db)]
-UserDb = Annotated[AsyncSession, Depends(get_user_db)]
+# scope="function": 라우트 함수가 끝나면 **응답을 보내기 전에** 커밋한다.
+# 기본값("request")은 응답을 보낸 뒤에 커밋하므로, 앱이 응답을 받자마자 보낸 다음 요청이
+# 아직 커밋 안 된 데이터를 못 보는 경쟁 상태가 생긴다(예: 스텝 1 저장 직후 스텝 2가 STEP_LOCKED).
+# 커밋 실패도 이렇게 해야 클라이언트에 에러로 전달된다.
+ServiceDb = Annotated[AsyncSession, Depends(get_service_db, scope="function")]
+UserDb = Annotated[AsyncSession, Depends(get_user_db, scope="function")]

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:factory_data/factory_data.dart';
@@ -136,19 +137,26 @@ Future<void> deleteAccountFlow(BuildContext context, WidgetRef ref, String email
     confirmLabel: '영구 삭제',
   );
   if (!ok || !context.mounted) return;
-  showDialog<void>(
+  // 진행 표시 대화상자. 삭제에 성공하면 로그인 상태가 바뀌어 라우터가 화면 스택을 통째로 바꾸는 중이므로,
+  // 그 와중에 pop()을 부르면 Navigator가 잠겨 있어 assertion 에러(빨간 화면)가 난다.
+  // 그래서 route를 직접 들고 있다가 프레임이 끝난 뒤 아직 남아 있을 때만 지운다.
+  final navigator = Navigator.of(context, rootNavigator: true);
+  final progress = DialogRoute<void>(
     context: context,
     barrierDismissible: false,
     builder: (_) => const PopScope(canPop: false, child: Center(child: CircularProgressIndicator())),
   );
+  unawaited(navigator.push(progress));
+  void closeProgress() {
+    if (progress.isActive) progress.navigator?.removeRoute(progress);
+  }
+
   try {
     await ref.read(workoutAccountServiceProvider).deleteAccount();
-    if (context.mounted) Navigator.of(context, rootNavigator: true).pop();
+    WidgetsBinding.instance.addPostFrameCallback((_) => closeProgress());
   } catch (e) {
-    if (context.mounted) {
-      Navigator.of(context, rootNavigator: true).pop();
-      showSnack(context, '계정을 삭제하지 못했어요. ${errorMessage(e)}');
-    }
+    closeProgress();
+    if (context.mounted) showSnack(context, '계정을 삭제하지 못했어요. ${errorMessage(e)}');
   }
 }
 

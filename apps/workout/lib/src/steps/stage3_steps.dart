@@ -1,6 +1,7 @@
 // 3단계 · 과잉학습·점검 (S11–S14, PRD 5.3 L11–L14)
 
 import 'dart:async';
+import 'dart:math' show min;
 
 import 'package:factory_ui/factory_ui.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
@@ -453,7 +454,7 @@ class _TedRecallStepState extends ConsumerState<TedRecallStep> {
               key: ValueKey('s13-${seg.id}'),
               youtubeId: s.day.ted?.talk.youtubeId,
               small: true,
-              onController: (c) => c.playSegment(seg.startMs, seg.endMs),
+              onController: (c) => c.playSegment(seg.startMs, seg.endMs).catchError((Object e) => debugPrint('TED 구간 재생 실패: $e')),
             ),
           ),
         ),
@@ -539,6 +540,21 @@ class _FinalTestStepState extends ConsumerState<FinalTestStep> {
       ]);
     }
     final attempts = asInt(s.state['attempts']);
+    // 문항 수는 서버 출제(workout.create_final_test)와 같은 규칙으로 센다:
+    // 단어 전부 · 패턴 전부 · TED 최대 3 · 대화 응답(바로 앞 줄이 A인 B 줄) 최대 3
+    final d = s.day;
+    final lines = d.dialogue?.lines ?? const <DialogueLine>[];
+    final bySeq = {for (final l in lines) l.seq: l};
+    final nWords = d.lexemes.length;
+    final nPatterns = d.patterns.length;
+    final nTed = min(3, d.ted?.segments.length ?? 0);
+    final nDialogue = min(3, lines.where((l) => l.speaker == 'B' && bySeq[l.seq - 1]?.speaker == 'A').length);
+    final breakdown = [
+      '단어 $nWords',
+      if (nPatterns > 0) '패턴 $nPatterns',
+      if (nTed > 0) 'TED $nTed',
+      if (nDialogue > 0) '대화 $nDialogue',
+    ].join(' · ');
     return StepBody(children: [
       const SizedBox(height: AppSpacing.lg),
       Icon(Icons.fact_check_outlined, size: 64, color: theme.colorScheme.primary),
@@ -546,7 +562,7 @@ class _FinalTestStepState extends ConsumerState<FinalTestStep> {
       Text('오늘 범위 종합 테스트', textAlign: TextAlign.center, style: theme.textTheme.headlineSmall),
       const SizedBox(height: AppSpacing.sm),
       Text(
-        '문항 ${s.day.lexemes.length + 9}개 (단어 ${s.day.lexemes.length} · 패턴 3 · TED 3 · 대화 3)\n4지선다 · 80% 이상이면 통과',
+        '문항 ${nWords + nPatterns + nTed + nDialogue}개 ($breakdown)\n4지선다 · 80% 이상이면 통과',
         textAlign: TextAlign.center,
       ),
       if (attempts > 0) ...[

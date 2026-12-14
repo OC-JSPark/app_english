@@ -65,13 +65,18 @@ class _TedVideoState extends State<TedVideo> {
         if (mounted) setState(() => _failed = true);
       },
     );
-    unawaited(yt.cueVideoById(videoId: id));
+    // 에뮬레이터·일부 기기의 WebView는 사용자가 영상을 한 번 누르기 전까지 IFrame API가 준비되지 않아
+    // 30초 뒤 TimeoutException이 난다. 플레이어는 그 뒤에도(사용자가 누르면) 정상 동작하므로 에러만 삼킨다.
+    yt.cueVideoById(videoId: id).catchError((Object e) => debugPrint('TED 영상 준비 지연: $e'));
     _sub = yt.videoStateStream.listen((s) {
       final playing = yt.value.playerState == PlayerState.playing;
       widget.onPosition?.call(s.position.inMilliseconds, playing);
     });
     _yt = yt;
-    widget.onController?.call(TedController._(yt));
+    // initState/didUpdateWidget(빌드 중)에서 부모가 setState 할 수 있도록 프레임이 끝난 뒤 알린다.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && identical(_yt, yt)) widget.onController?.call(TedController._(yt));
+    });
   }
 
   @override

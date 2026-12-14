@@ -129,13 +129,18 @@ class MiniBarChart extends StatelessWidget {
   final double height;
   final double? threshold;
 
+  static const double _maxBarWidth = 28;
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return SizedBox(
       height: height,
       child: LayoutBuilder(builder: (context, constraints) {
+        // StackFit.expand: 막대 줄이 차트 높이를 다 써야 막대가 바닥에서부터 올라간다
+        // (기본 loose면 Row가 가장 긴 막대 높이로 줄어들어 위쪽에 붙는다).
         return Stack(
+          fit: StackFit.expand,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
@@ -144,13 +149,21 @@ class MiniBarChart extends StatelessWidget {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: Container(
-                        height: math.max(2, height * (v / maxValue).clamp(0, 1)),
-                        decoration: BoxDecoration(
-                          color: threshold != null && v < threshold!
-                              ? scheme.tertiary
-                              : scheme.primary,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.sm / 2)),
+                      child: Align(
+                        alignment: Alignment.bottomCenter,
+                        // 값이 적을 때 막대 하나가 가로 전체를 덮지 않도록 폭 제한
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: _maxBarWidth),
+                          child: Container(
+                            width: double.infinity,
+                            height: math.max(2, height * (v / maxValue).clamp(0, 1)),
+                            decoration: BoxDecoration(
+                              color: threshold != null && v < threshold!
+                                  ? scheme.tertiary
+                                  : scheme.primary,
+                              borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.sm / 2)),
+                            ),
+                          ),
                         ),
                       ),
                     ),

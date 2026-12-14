@@ -1,3 +1,4 @@
+import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -64,7 +65,15 @@ final recordingSyncProvider = Provider<RecordingSync>(
 // 로그인한 사용자가 바뀌면(로그아웃·다른 계정) 다시 불러오도록 사용자 id를 watch 한다.
 // 쓰기 뒤 화면을 새로 고치려면 ref.invalidate(homeProvider) 처럼 무효화한다.
 
-String? _watchUserId(Ref ref) => ref.watch(authControllerProvider.select((s) => s.value?.id));
+// 로그인 상태 복원이 끝날 때까지 기다린 뒤, 로그아웃 상태(null)면 서버에 요청하지 않고 UnauthorizedFailure로 끝낸다.
+// (예전에는 로그아웃·계정 삭제 직후에도 토큰 없이 요청해 401이 반복됐다. 라우터가 설정을 listen 하므로 특히 설정이.)
+// 사용자 id를 watch 하므로 로그인 사용자가 바뀌면 다시 불러온다.
+// 저장소(repository)는 await 전에 watch 한다(비동기 틈 뒤의 ref.watch를 피하려고).
+Future<String> _requireUserId(Ref ref) async {
+  final id = await ref.watch(authControllerProvider.selectAsync((u) => u?.id));
+  if (id == null) throw const UnauthorizedFailure();
+  return id;
+}
 
 /// 학습 설정. `ref.read(workoutSettingsProvider.notifier).save(s.copyWith(...))`로 저장.
 final workoutSettingsProvider = AsyncNotifierProvider<WorkoutSettingsController, WorkoutSettings>(
@@ -73,9 +82,10 @@ final workoutSettingsProvider = AsyncNotifierProvider<WorkoutSettingsController,
 
 class WorkoutSettingsController extends AsyncNotifier<WorkoutSettings> {
   @override
-  Future<WorkoutSettings> build() {
-    _watchUserId(ref);
-    return ref.watch(workoutSettingsRepositoryProvider).fetch();
+  Future<WorkoutSettings> build() async {
+    final repo = ref.watch(workoutSettingsRepositoryProvider);
+    await _requireUserId(ref);
+    return repo.fetch();
   }
 
   /// 서버에 저장하고 상태를 서버 값으로 바꾼다. 실패하면 AppFailure를 던지고 상태는 그대로.
@@ -86,31 +96,36 @@ class WorkoutSettingsController extends AsyncNotifier<WorkoutSettings> {
   }
 }
 
-final homeProvider = FutureProvider.autoDispose<HomeSummary>((ref) {
-  _watchUserId(ref);
-  return ref.watch(homeRepositoryProvider).fetch();
+final homeProvider = FutureProvider.autoDispose<HomeSummary>((ref) async {
+  final repo = ref.watch(homeRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetch();
 });
 
-final curriculumProvider = FutureProvider.autoDispose<Curriculum>((ref) {
-  _watchUserId(ref);
-  return ref.watch(curriculumRepositoryProvider).fetchCurriculum();
+final curriculumProvider = FutureProvider.autoDispose<Curriculum>((ref) async {
+  final repo = ref.watch(curriculumRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetchCurriculum();
 });
 
 /// 주차 상세. `ref.watch(weekDetailProvider(1))`
-final weekDetailProvider = FutureProvider.autoDispose.family<WeekDetail, int>((ref, weekNo) {
-  _watchUserId(ref);
-  return ref.watch(curriculumRepositoryProvider).fetchWeek(weekNo);
+final weekDetailProvider = FutureProvider.autoDispose.family<WeekDetail, int>((ref, weekNo) async {
+  final repo = ref.watch(curriculumRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetchWeek(weekNo);
 });
 
 /// 하루 콘텐츠 + 스텝 진행. `ref.watch(dayContentProvider('W01D1'))`
-final dayContentProvider = FutureProvider.autoDispose.family<DayContent, String>((ref, code) {
-  _watchUserId(ref);
-  return ref.watch(dayRepositoryProvider).fetch(code);
+final dayContentProvider = FutureProvider.autoDispose.family<DayContent, String>((ref, code) async {
+  final repo = ref.watch(dayRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetch(code);
 });
 
-final statsProvider = FutureProvider.autoDispose<WorkoutStats>((ref) {
-  _watchUserId(ref);
-  return ref.watch(statsRepositoryProvider).fetchStats();
+final statsProvider = FutureProvider.autoDispose<WorkoutStats>((ref) async {
+  final repo = ref.watch(statsRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.fetchStats();
 });
 
 /// 지난 학습 기록 (무한 스크롤). 끝에 닿으면 `ref.read(historyProvider.notifier).loadMore()`.
@@ -121,9 +136,10 @@ class HistoryController extends AsyncNotifier<PagedResult<HistoryItem>> {
   bool _loading = false;
 
   @override
-  Future<PagedResult<HistoryItem>> build() {
-    _watchUserId(ref);
-    return ref.watch(statsRepositoryProvider).fetchHistory();
+  Future<PagedResult<HistoryItem>> build() async {
+    final repo = ref.watch(statsRepositoryProvider);
+    await _requireUserId(ref);
+    return repo.fetchHistory();
   }
 
   /// 다음 페이지를 이어 붙인다. 더 없거나 불러오는 중이면 아무것도 안 한다.
@@ -154,9 +170,10 @@ class LexemeListController extends AsyncNotifier<PagedResult<LexemeItem>> {
   bool _loading = false;
 
   @override
-  Future<PagedResult<LexemeItem>> build() {
-    _watchUserId(ref);
-    return ref.watch(lexemeRepositoryProvider).list(query.copyWith(page: 1));
+  Future<PagedResult<LexemeItem>> build() async {
+    final repo = ref.watch(lexemeRepositoryProvider);
+    await _requireUserId(ref);
+    return repo.list(query.copyWith(page: 1));
   }
 
   Future<void> loadMore() async {
@@ -174,9 +191,10 @@ class LexemeListController extends AsyncNotifier<PagedResult<LexemeItem>> {
 }
 
 /// 단어 상세. `ref.watch(lexemeDetailProvider(id))`
-final lexemeDetailProvider = FutureProvider.autoDispose.family<LexemeDetail, String>((ref, id) {
-  _watchUserId(ref);
-  return ref.watch(lexemeRepositoryProvider).detail(id);
+final lexemeDetailProvider = FutureProvider.autoDispose.family<LexemeDetail, String>((ref, id) async {
+  final repo = ref.watch(lexemeRepositoryProvider);
+  await _requireUserId(ref);
+  return repo.detail(id);
 });
 
 // ── 계정 ───────────────────────────────────────────────────

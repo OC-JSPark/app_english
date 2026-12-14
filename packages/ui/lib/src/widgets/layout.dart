@@ -40,6 +40,23 @@ class BottomCtaBar extends StatelessWidget {
   }
 }
 
+/// Scaffold.bottomNavigationBar는 키보드가 올라와도 화면 맨 아래에 남아 키보드에 가려진다.
+/// 폼 화면의 CTA는 키보드 바로 위로 올린다(키보드가 시스템 내비게이션 영역까지 덮으므로 하단 안전 여백은 뺀다).
+class _AboveKeyboard extends StatelessWidget {
+  const _AboveKeyboard({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final inset = MediaQuery.viewInsetsOf(context).bottom;
+    if (inset <= 0) return child;
+    return Padding(
+      padding: EdgeInsets.only(bottom: inset),
+      child: MediaQuery.removePadding(context: context, removeBottom: true, child: child),
+    );
+  }
+}
+
 /// 단계형 폼 레이아웃: 상단 진행 점 + 뒤로 가기, 본문, 하단 고정 CTA.
 ///
 /// [onNext]가 null이면 CTA가 꺼진다(필수값 미입력).
@@ -101,16 +118,18 @@ class StepFormScaffold extends StatelessWidget {
         ],
       ),
       body: SafeArea(bottom: false, child: body),
-      bottomNavigationBar: BottomCtaBar(
-        child: FilledButton(
-          key: ctaKey,
-          onPressed: isLoading ? null : onNext,
-          child: isLoading
-              ? const SizedBox.square(
-                  dimension: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : Text(ctaLabel),
+      bottomNavigationBar: _AboveKeyboard(
+        child: BottomCtaBar(
+          child: FilledButton(
+            key: ctaKey,
+            onPressed: isLoading ? null : onNext,
+            child: isLoading
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(ctaLabel),
+          ),
         ),
       ),
     );

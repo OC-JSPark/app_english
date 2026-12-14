@@ -67,6 +67,16 @@ void main() {
     expect(back, 1);
   });
 
+  testWidgets('StepFormScaffold: 키보드가 올라오면 CTA가 키보드 위로 올라간다', (tester) async {
+    tester.view.viewInsets = const FakeViewPadding(bottom: 900); // 물리 픽셀(기본 devicePixelRatio 3 → 300)
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(const MaterialApp(
+      home: StepFormScaffold(stepCount: 3, currentStep: 2, body: TextField(), ctaLabel: '학습 시작하기', onNext: null),
+    ));
+    final screenH = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+    expect(tester.getRect(find.byType(FilledButton)).bottom, lessThanOrEqualTo(screenH - 300));
+  });
+
   testWidgets('ChipFilterBar: 칩을 누르면 선택이 바뀐다', (tester) async {
     String? picked;
     await tester.pumpWidget(_wrap(ChipFilterBar<String>(
@@ -182,5 +192,16 @@ void main() {
     await tester.tap(find.byTooltip('이전 달'));
     await tester.pump();
     expect(find.text('2026년 11월 · 0일'), findsOneWidget);
+  });
+
+  testWidgets('MiniBarChart 막대는 바닥에서 올라가고 폭이 제한된다', (tester) async {
+    await tester.pumpWidget(_wrap(const Center(
+      child: SizedBox(width: 300, child: MiniBarChart(values: [50], height: 100)),
+    )));
+    final chart = tester.getRect(find.byType(MiniBarChart));
+    final bar = tester.getRect(find.descendant(of: find.byType(MiniBarChart), matching: find.byType(Container)).first);
+    expect(bar.height, 50);
+    expect(bar.bottom, chart.bottom); // 예전엔 위쪽에 붙어 그려졌다
+    expect(bar.width, lessThanOrEqualTo(28));
   });
 }

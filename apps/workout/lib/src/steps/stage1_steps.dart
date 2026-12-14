@@ -1034,7 +1034,7 @@ class _TedShadowStepState extends ConsumerState<TedShadowStep> {
           child: TedVideo(
             youtubeId: t.talk.youtubeId,
             captionLanguage: _tab == 0 ? _caption : null,
-            onController: (c) => _player = c,
+            onController: (c) => setState(() => _player = c), // 재생 버튼을 켜려면 다시 그려야 한다
             onPosition: _onPosition,
           ),
         ),
@@ -1095,8 +1095,12 @@ class _TedShadowStepState extends ConsumerState<TedShadowStep> {
           onPressed: _player == null
               ? null
               : () async {
-                  await _player!.seekTo(t.listenStartMs);
-                  await _player!.play();
+                  try {
+                    await _player!.seekTo(t.listenStartMs);
+                    await _player!.play();
+                  } catch (_) {
+                    if (mounted) showSnack(context, '영상을 아직 불러오는 중이에요. 영상을 한 번 눌러 재생한 뒤 다시 시도해 주세요.');
+                  }
                 },
           icon: const Icon(Icons.play_arrow),
           label: const Text('오늘 분량 처음부터 재생'),
@@ -1141,7 +1145,12 @@ class _TedShadowStepState extends ConsumerState<TedShadowStep> {
       await Future<void>.delayed(seg.length);
       return;
     }
-    await p.playSegment(seg.startMs, seg.endMs, rate: rate);
+    try {
+      await p.playSegment(seg.startMs, seg.endMs, rate: rate);
+    } catch (_) {
+      // 플레이어가 아직 준비되지 않음(TimeoutException): 드릴이 멈추지 않도록 구간 길이만큼 기다린다
+      await Future<void>.delayed(seg.length);
+    }
   }
 
   List<Widget> _mimicTab(ThemeData theme, DayTed t) {

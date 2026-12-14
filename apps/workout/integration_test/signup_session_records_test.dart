@@ -46,7 +46,7 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('signup-password2')), _password);
     await tester.tap(find.byKey(const ValueKey('signup-agree')));
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('signup-submit')));
+    await _tapVisible(tester, find.byKey(const ValueKey('signup-submit')));
 
     // ── 2. 온보딩 (3단계) ──────────────────────────────────────
     final next = find.byKey(const ValueKey('onboarding-next'));
@@ -84,12 +84,12 @@ void main() {
 
     // ── 5. 기록 탭: 지난 기록 + 통계 ─────────────────────────────
     await tester.tap(find.byKey(const ValueKey('nav-records')));
-    await _pumpUntil(tester, find.byKey(const ValueKey('history-item-W01D1')));
+    final streak = find.byKey(const ValueKey('stats-streak-current'));
+    await _pumpUntil(tester, streak);
+    expect(find.descendant(of: streak, matching: find.text('1일')), findsOneWidget);
+    // 지난 기록 목록은 통계·달력 아래(화면 밖)라 스크롤해야 만들어진다
+    await _scrollUntilFound(tester, find.byKey(const ValueKey('history-item-W01D1')));
     expect(find.text('아직 기록이 없어요'), findsNothing);
-    expect(
-      find.descendant(of: find.byKey(const ValueKey('stats-streak-current')), matching: find.text('1일')),
-      findsOneWidget,
-    );
 
     // ── 6. 계정 삭제 → 웰컴 화면 ─────────────────────────────────
     await tester.tap(find.byKey(const ValueKey('nav-profile')));
@@ -101,13 +101,16 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('type-confirm-ok')));
     await _pumpUntil(tester, find.byKey(const ValueKey('welcome-signup')));
+    expect(tester.takeException(), isNull); // 예전엔 진행 대화상자 pop()이 Navigator 잠금 assertion으로 빨간 화면이 됐다
 
     // 삭제된 계정으로는 로그인 불가
+    await tester.pumpAndSettle(); // 웰컴 화면 전환 애니메이션이 끝난 뒤 누른다
     await tester.tap(find.byKey(const ValueKey('welcome-login')));
+    await _pumpUntil(tester, find.byKey(const ValueKey('login-email')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('login-email')), email);
     await tester.enterText(find.byKey(const ValueKey('login-password')), _password);
-    await tester.tap(find.byKey(const ValueKey('login-submit')));
+    await _tapVisible(tester, find.byKey(const ValueKey('login-submit')));
     await _pumpUntil(tester, find.byKey(const ValueKey('login-error')));
     expect(find.textContaining('올바르지 않'), findsOneWidget);
   });
@@ -123,6 +126,31 @@ Future<void> _pumpUntilAny(WidgetTester tester, List<Finder> finders, {Duration 
     if (finders.any((f) => f.evaluate().isNotEmpty)) return;
   }
   throw TestFailure('시간 안에 나타나지 않음: $finders');
+}
+
+/// 실기기에서는 소프트 키보드가 버튼을 가릴 수 있으므로 키보드를 내리고 보이게 스크롤한 뒤 누른다.
+Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+  FocusManager.instance.primaryFocus?.unfocus();
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+}
+
+/// 기록 탭을 아래로 끌어 내리면서 [finder]가 나타날 때까지 기다린다(목록은 비동기로 로드됨).
+Future<void> _scrollUntilFound(WidgetTester tester, Finder finder, {Duration timeout = _timeout}) async {
+  final scrollView = find.byType(CustomScrollView).hitTestable();
+  final end = DateTime.now().add(timeout);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 200));
+    if (finder.evaluate().isNotEmpty) {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      return;
+    }
+    await tester.drag(scrollView.first, const Offset(0, -300));
+  }
+  throw TestFailure('스크롤해도 나타나지 않음: $finder');
 }
 
 /// 이전 실행에서 로그인이 남아 있으면 로그아웃한다.

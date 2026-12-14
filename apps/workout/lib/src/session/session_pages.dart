@@ -231,7 +231,7 @@ class SessionCompletePage extends ConsumerWidget {
                 child: Transform.scale(
                   scale: 0.8 + 0.2 * v,
                   child: Text(
-                    '🔥 ${result?.streak ?? home.value?.streak.current ?? '-'}일 연속',
+                    '🔥 ${result?.streak.current ?? home.value?.streak.current ?? '-'}일 연속',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineSmall,
                   ),

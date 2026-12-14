@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -164,10 +166,27 @@ void main() {
     );
     await tester.pump();
     expect(find.text('오늘 범위 종합 테스트'), findsOneWidget);
-    expect(find.textContaining('문항 11개'), findsOneWidget);
+    // 서버 출제 규칙과 같게: 단어 2 + 패턴 1 + 대화 응답 1 (TED 구간 없음)
+    expect(find.textContaining('문항 4개 (단어 2 · 패턴 1 · 대화 1)'), findsOneWidget);
     final cta = tester.widget<FilledButton>(find.byKey(const ValueKey('next-step')));
     expect(cta.onPressed, isNull);
     expect(find.text('세션 마치기'), findsOneWidget);
+  });
+
+  testWidgets('L15 세션 완료: 스트릭 숫자를 보여 준다', (tester) async {
+    await pumpPage(
+      tester,
+      const SessionCompletePage(
+        dayCode: 'W01D1',
+        result: DayCompleteResult(dayCode: 'W01D1', streak: Streak(current: 3, longest: 5)),
+      ),
+      overrides: [
+        dayContentProvider('W01D1').overrideWith((ref) async => DayContent.fromJson(dayJson())),
+        homeProvider.overrideWith((ref) => Completer<HomeSummary>().future),
+      ],
+    );
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('🔥 3일 연속'), findsOneWidget); // 예전엔 "Instance of 'Streak'일 연속"
   });
 
   testWidgets('S12 패턴 과잉훈련: [말했어요]로 카운트, 큐 순환', (tester) async {

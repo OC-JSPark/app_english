@@ -66,6 +66,7 @@ app_english/
    - 마이그레이션을 추가하면 `db/tests/`에 보안 테스트도 추가한다. `melos run db:test`가 통과해야 한다.
 4. **Data API** 라우터는 반드시 `UserDb` 의존성을 쓴다(로그인 필수 + 트랜잭션마다 `app.user_id` 설정 → RLS).
    로그인 없는 요청은 DB에 가기 전에 401(`{"error":{"code","message"}}`). 쓰기는 반드시 DB 함수 호출(`SELECT schema.fn(...)`).
+   `UserDb`/`ServiceDb`는 `Depends(..., scope="function")`이라 **응답을 보내기 전에 커밋**한다(기본값이면 응답 뒤 커밋 → 바로 이은 요청이 앞 쓰기를 못 보는 경쟁 상태). `Depends(get_user_db)`를 직접 쓰지 말고 별칭을 쓴다.
    응답은 Pydantic 모델로 정확히 정의한다 — `/openapi.json`이 앱과의 계약이다.
 5. 커밋 전: `melos run analyze`, `melos run test`, (DB를 바꿨다면) `melos run db:test`.
 

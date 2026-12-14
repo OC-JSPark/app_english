@@ -1,3 +1,4 @@
+import 'package:factory_core/factory_core.dart';
 import 'package:factory_data/factory_data.dart';
 import 'package:factory_data/testing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:workout/src/data/data.dart';
 
 import 'fixtures.dart';
+
+class _SignedOut extends AuthController {
+  @override
+  Future<AuthUser?> build() async => null;
+}
 
 class _SignedIn extends AuthController {
   @override
@@ -69,5 +75,20 @@ void main() {
 
   test('recordingStoreProvider 기본값은 메모리 구현', () {
     expect(container.read(recordingStoreProvider), isA<InMemoryRecordingStore>());
+  });
+
+  test('로그아웃 상태면 서버에 요청하지 않고 UnauthorizedFailure', () async {
+    final out = ProviderContainer(
+      overrides: [
+        apiClientProvider.overrideWithValue(ApiClient(fakeDio(fake), retryDelays: const [])),
+        authControllerProvider.overrideWith(_SignedOut.new),
+      ],
+      retry: (_, _) => null,
+    );
+    addTearDown(out.dispose);
+    final sub = out.listen(workoutSettingsProvider, (_, _) {});
+    addTearDown(sub.close);
+    await expectLater(out.read(workoutSettingsProvider.future), throwsA(isA<UnauthorizedFailure>()));
+    expect(fake.requests, isEmpty); // 예전엔 계정 삭제·로그아웃 직후 토큰 없이 요청해 401이 반복됐다
   });
 }
