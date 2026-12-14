@@ -341,8 +341,9 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 ```json
 {"item_id": "…", "chosen_index": 2}
 ```
-→ `{"item_id": "…", "is_correct": false, "correct_index": null, "box_before": 2, "box_after": 1}`
-- **`correct_index`는 퀴즈를 finish 하기 전에는 항상 `null`**이다(마이그레이션 0008. 정답은 끝낸 뒤 `GET /quizzes/{id}/review`로). 앱은 맞음/틀림만 바로 보여 준다.
+→ `{"item_id": "…", "is_correct": false, "correct_index": 0, "box_before": 2, "box_after": 1}`
+- `correct_index` = **방금 답한 이 문항의 정답 위치**(PRD S31, 마이그레이션 0009). 앱은 정답 보기를 초록, 고른 오답을 빨강으로 바로 보여 준다.
+  안 푼 문항의 정답은 어디로도 나오지 않는다(`quiz_items.correct_index` 컬럼 권한 없음, 다시 보기는 끝낸 퀴즈만).
 - 같은 문항에 다시 답하면 처음 결과를 그대로 준다(멱등, 채점·box 변화 없음).
 - srs/weekly/monthly 퀴즈의 단어 문항은 답하는 즉시 Leitner 반영(맞으면 box+1, 틀리면 box=1, box 5에서 맞히면 완전히 익힘). daily_final은 `box_before/after`가 `null`(box는 finish에서 처음 정해짐).
 
@@ -408,7 +409,7 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 - `status`: `not_started`(GET만 한 상태, `questions`·`quiz`가 비어 있음) | `in_progress` | `done`(`result`에 저장한 값).
 - 시작 때 출제: 인터뷰 = anchor 3(매 회차 같음) + 그 주 페이즈 phase 질문 중 이전 회차에 안 나온 2개, 최종은 + followup 3(3분 자유 대화).
   퀴즈 = 완료한 Day의 단어 중 무작위 최대 30문항(`kind: "monthly"`, 단어 문항은 Leitner 반영).
-- `quiz_items`/`answered_item_ids`는 퀴즈를 끝내기 전만 채워진다(이어 풀기). 정답 위치는 없다.
+- `quiz_items`/`answered_item_ids`는 퀴즈를 끝내기 전만 채워진다(이어 풀기). 문항에 정답 위치는 없다(답하면 answers 응답으로 그 문항만).
 - `previous_day_code`: 같은 질문이 나온 지난 회차 Day(기기 로컬 녹음으로 비교 재생). `previous`: 이 주 이전 마지막 완료 회차.
 - 평가 Day가 아니면 409 `NOT_ASSESSMENT`, 아직 못 여는 Day면 403 `DAY_LOCKED`, 질문 은행이 비었으면(POST) 403 `NOT_READY`.
 

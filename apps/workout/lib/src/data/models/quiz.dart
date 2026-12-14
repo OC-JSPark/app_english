@@ -96,8 +96,8 @@ class QuizItem {
 /// 답 채점 결과
 /// 같은 문항에 다시 답하면 처음 결과를 그대로 준다(멱등).
 ///
-/// **정답 위치([correctIndex])는 퀴즈를 끝내기 전에는 항상 null**이다(서버가 숨김, 마이그레이션 0008).
-/// 정답은 `finish` 뒤 [QuizRepository.review]로 본다.
+/// [correctIndex]는 **방금 답한 이 문항의 정답 위치**다(PRD S31, 마이그레이션 0009). 안 푼 문항의 정답은
+/// 서버가 주지 않는다. 전체 정답·해설은 `finish` 뒤 [QuizRepository.review]로 본다.
 class QuizAnswerResult {
   const QuizAnswerResult({
     this.itemId = '',

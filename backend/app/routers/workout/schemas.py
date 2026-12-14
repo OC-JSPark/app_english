@@ -522,8 +522,8 @@ class AnswerIn(BaseModel):
 class AnswerOut(BaseModel):
     item_id: uuid.UUID
     is_correct: bool
-    correct_index: int | None = Field(
-        description="퀴즈를 끝내기(finish) 전에는 항상 null. 정답은 끝낸 뒤 GET /quizzes/{id}/review로 본다"
+    correct_index: int = Field(
+        description="방금 답한(또는 이미 답한) 이 문항의 정답 위치(0부터). 안 푼 문항의 정답은 주지 않는다"
     )
     box_before: int | None
     box_after: int | None

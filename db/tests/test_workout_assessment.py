@@ -3,7 +3,8 @@
 - 인터뷰 출제 규칙: anchor 3(고정) + 페이즈 질문 2(이전 회차와 안 겹침) (+ 최종 followup 3)
 - 평가 저장 조건(녹음·퀴즈·질문별 20초·기준 문장) → CHECK_INCOMPLETE, 루브릭 평균·기준 충족, Day 6 완료
 - 보안: assessments는 본인 행만 SELECT, 쓰기 권한 없음, 남의 평가·퀴즈 다시 보기 불가
-- 퀴즈 정답: 끝내기 전에는 answer_quiz·quiz_review 어디로도 나오지 않는다
+- 퀴즈 정답(0009): 답한 문항만 answer_quiz가 정답 위치를 준다. 안 푼 문항은 퀴즈를 끝내기 전까지
+  어디로도 나오지 않는다(quiz_review는 끝낸 퀴즈만)
 """
 
 import json
@@ -216,22 +217,30 @@ def test_admin_loader_not_executable(wdb):
 
 
 # ── 퀴즈 정답 공개 규칙 ───────────────────────────────────────────
-def test_answers_hidden_until_quiz_finished(wdb):
+def test_only_answered_item_reveals_answer(wdb):
     wdb.play_steps("W01D1", until="final_test")
     quiz = wdb.one("SELECT workout.create_final_test('W01D1')")
     items = wdb.quiz_items(quiz)
-    first = items[0][0]
+    first, second = items[0][0], items[1][0]
     ci = wdb.correct_index(first)
     res = wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, %s)", (quiz, first, (ci + 1) % 4))[0]
-    assert res[1] is False and res[2] is None  # 정답 위치 없음
+    assert res[1] is False and res[2] == ci  # 답한 문항: 정답 위치 바로 공개(PRD S31)
+    # 다시 답해도 처음 결과 그대로(바꿔 답해 점수를 올릴 수 없다)
+    assert wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, %s)", (quiz, first, ci))[0] == res
+    # 안 푼 문항의 정답은 어떤 경로로도 나오지 않는다
     assert wdb.error("SELECT * FROM workout.quiz_review(%s)", (quiz,)) == "QUIZ_NOT_FINISHED"
-    # 컬럼도 직접 못 읽는다
     with pytest.raises(errors.InsufficientPrivilege), wdb.conn.transaction():
-        wdb.conn.execute("SELECT correct_index FROM workout.quiz_items WHERE id = %s", (first,))
+        wdb.conn.execute("SELECT correct_index FROM workout.quiz_items WHERE id = %s", (second,))
+    assert wdb.one("SELECT count(*) FROM workout.quiz_answers WHERE quiz_item_id = %s", (second,)) == 0
+    # 잘못된 보기 번호로는 답이 기록되지 않는다(정답도 안 나옴)
+    assert wdb.error("SELECT * FROM workout.answer_quiz(%s, %s, 9)", (quiz, second)) == "INVALID_INPUT"
+    # 남의 퀴즈 문항에는 답할 수 없다
+    wdb.act(wdb.bob)
+    assert wdb.error("SELECT * FROM workout.answer_quiz(%s, %s, 0)", (quiz, second)) == "NOT_FOUND"
+    wdb.act(wdb.alice)
 
     wdb.answer_all(quiz, True)  # 나머지(첫 문항은 이미 답함 = 멱등)
     wdb.q("SELECT * FROM workout.finish_quiz(%s)", (quiz,))
-    # 끝낸 뒤: 같은 문항 재전송이면 정답 위치도 준다
     assert wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, 0)", (quiz, first))[0][2] == ci
     rows = wdb.q("SELECT item_id, chosen_index, is_correct, correct_index, correct_text, explanation, "
                  "choices, item_type FROM workout.quiz_review(%s)", (quiz,))
@@ -253,12 +262,12 @@ def test_others_cannot_review_quiz(wdb):
     assert wdb.one("SELECT count(*) FROM workout.quiz_answers WHERE quiz_session_id = %s", (quiz,)) == 0
 
 
-def test_assessment_quiz_hidden_until_finished(wdb):
+def test_assessment_quiz_reveals_only_answered(wdb):
     _ready(wdb)
     wdb.one("SELECT workout.start_assessment(1)")
     quiz = wdb.one("SELECT workout.get_assessment(1)")["quiz"]["quiz_id"]
     item = wdb.quiz_items(quiz)[0][0]
-    assert wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, 0)", (quiz, item))[0][2] is None
+    assert wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, 0)", (quiz, item))[0][2] == wdb.correct_index(item)
     assert wdb.error("SELECT * FROM workout.quiz_review(%s)", (quiz,)) == "QUIZ_NOT_FINISHED"
     wdb.q("SELECT * FROM workout.finish_quiz(%s)", (quiz,))
     rows = wdb.q("SELECT chosen_index, correct_index FROM workout.quiz_review(%s)", (quiz,))

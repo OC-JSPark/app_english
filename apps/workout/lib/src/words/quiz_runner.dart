@@ -24,8 +24,8 @@ String quizTypeLabel(QuizItem item) => switch (item.itemType) {
 
 /// 4지선다 퀴즈 진행(S14 종합 테스트, S31 복습 퀴즈, W01 단어 퀴즈 공용).
 ///
-/// 답을 고르면 서버가 채점(`answers`)하고 즉시 맞음/틀림만 보여 준다.
-/// 정답 위치는 퀴즈를 끝내기 전에는 서버가 주지 않는다(0008). 끝낸 뒤 [QuizResultView]에서 틀린 문항을 눌러 확인한다.
+/// 답을 고르면 서버가 채점(`answers`)하고 즉시 정답(초록)·내 오답(빨강)을 보여 준다(PRD S31).
+/// 서버는 답한 그 문항의 정답 위치만 준다(0009). 끝낸 뒤 [QuizResultView]에서 틀린 문항을 눌러 해설까지 다시 본다.
 class QuizRunner extends ConsumerStatefulWidget {
   const QuizRunner({super.key, required this.quiz, required this.onFinished});
 
@@ -40,8 +40,11 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
   int _index = 0;
   int? _chosen;
 
-  /// 채점 결과(맞음/틀림). null이면 아직 채점 전
+  /// 채점 결과. null이면 아직 채점 전
   bool? _isCorrect;
+
+  /// 정답 위치(채점 뒤 서버가 준 값)
+  int? _correct;
   bool _busy = false;
   final List<QuizItem> _wrong = [];
 
@@ -69,7 +72,13 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
           .read(quizRepositoryProvider)
           .answer(widget.quiz.quizId, itemId: _item.id, chosenIndex: i);
       if (!res.isCorrect) _wrong.add(_item);
-      if (mounted) setState(() => _isCorrect = res.isCorrect);
+      if (mounted) {
+        setState(() {
+          _isCorrect = res.isCorrect;
+          // 정답 위치가 없으면(예전 서버) 맞음/틀림만: 맞으면 고른 보기, 틀리면 -1(정답 표시 없음)
+          _correct = res.correctIndex ?? (res.isCorrect ? i : -1);
+        });
+      }
     } catch (e) {
       if (mounted) {
         setState(() => _chosen = null);
@@ -86,6 +95,7 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
         _index++;
         _chosen = null;
         _isCorrect = null;
+        _correct = null;
       });
       _autoAudio();
       return;
@@ -133,18 +143,15 @@ class _QuizRunnerState extends ConsumerState<QuizRunner> {
           key: ValueKey('q-${item.id}'),
           choices: item.choices,
           chosenIndex: _chosen,
-          // 정답 위치는 모른다: 맞으면 고른 보기를 초록, 틀리면 고른 보기만 빨강(-1 = 정답 표시 없음)
-          correctIndex: switch (_isCorrect) {
-            true => _chosen,
-            false => -1,
-            null => null,
-          },
+          // 정답 = 초록, 내가 고른 오답 = 빨강
+          correctIndex: _correct,
           onChosen: _busy ? null : _choose,
         ),
-        if (_isCorrect == false) ...[
+        if (_isCorrect == false && _correct != null && _correct! >= 0 && _correct! < item.choices.length) ...[
           const SizedBox(height: AppSpacing.sm),
-          Text('틀렸어요. 정답은 퀴즈를 끝낸 뒤 결과 화면에서 확인할 수 있어요.',
-              style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+          Text('정답: ${item.choices[_correct!]}',
+              key: const ValueKey('quiz-correct-answer'),
+              style: theme.textTheme.bodyMedium?.copyWith(color: AppColors.success), textAlign: TextAlign.center),
         ],
         const SizedBox(height: AppSpacing.lg),
         FilledButton(

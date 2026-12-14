@@ -68,9 +68,9 @@ const _review = {
 
 void main() {
   group('모델', () {
-    test('답 채점: 끝내기 전 correct_index는 null', () {
-      final a = QuizAnswerResult.fromJson({'item_id': 'i1', 'is_correct': false, 'correct_index': null});
-      expect(a.correctIndex, isNull);
+    test('답 채점: 답한 문항의 정답 위치', () {
+      final a = QuizAnswerResult.fromJson({'item_id': 'i1', 'is_correct': false, 'correct_index': 2});
+      expect(a.correctIndex, 2);
       expect(a.isCorrect, isFalse);
     });
 
@@ -170,5 +170,35 @@ void main() {
     expect(find.text('1.50'), findsOneWidget);
     expect(find.textContaining('기준 미달'), findsOneWidget);
     expect(find.textContaining('복습 추천'), findsOneWidget);
+  });
+
+  testWidgets('퀴즈 진행: 틀리면 바로 정답 표시(PRD S31), 다음 문항에서는 다시 숨김', (tester) async {
+    final fake = FakeHttpAdapter((r) => const FakeResponse.json(
+        {'item_id': 'i1', 'is_correct': false, 'correct_index': 0, 'box_before': null, 'box_after': null}));
+    final api = ApiClient(fakeDio(fake), retryDelays: const []);
+    final quiz = Quiz.fromJson({
+      'quiz_id': 'q1',
+      'kind': 'srs',
+      'total': 2,
+      'items': [
+        for (final id in ['i1', 'i2'])
+          {'id': id, 'seq': 1, 'item_type': 'lexeme', 'qtype': 'meaning', 'ref_id': 'l', 'prompt': 'p-$id',
+           'prompt_ko': null, 'audio_text': null, 'choices': ['이름', '나이', '집', '일']},
+      ],
+    });
+    await pumpPage(
+      tester,
+      Scaffold(body: QuizRunner(quiz: quiz, onFinished: (_) {})),
+      overrides: [quizRepositoryProvider.overrideWithValue(QuizRepository(api))],
+    );
+    expect(find.byKey(const ValueKey('quiz-correct-answer')), findsNothing);
+    await tester.tap(find.text('나이'));
+    await tester.pumpAndSettle();
+    expect(fake.last.jsonBody, {'item_id': 'i1', 'chosen_index': 1});
+    expect(find.text('정답: 이름'), findsOneWidget);
+    await tester.tap(find.text('다음'));
+    await tester.pumpAndSettle();
+    expect(find.text('p-i2'), findsOneWidget);
+    expect(find.byKey(const ValueKey('quiz-correct-answer')), findsNothing);
   });
 }

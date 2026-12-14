@@ -119,7 +119,7 @@ days/W01D1.json {code, week_no, day_no, type:"study|weekly_check|monthly_assessm
 | PUT | `/days/{code}/journal` | `{body_en,unknown_notes,ted_notes}` → `{sentence_count,used_lexeme_ids}` |
 | POST | `/days/{code}/final-test` | 201 `{quiz_id, kind:"daily_final", total, items:[{id,seq,item_type,qtype,ref_id,prompt,prompt_ko,audio_text,choices:[4]}]}` (정답 위치 없음) |
 | POST | `/quizzes` | `{kind:"srs\|weekly", week_no?}` → 201, 위와 같은 모양. 복습할 단어 없으면 409 `NOTHING_TO_REVIEW` |
-| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{item_id,is_correct,correct_index,box_before,box_after}` (멱등. `correct_index`는 finish 전 항상 null) |
+| POST | `/quizzes/{id}/answers` | `{item_id, chosen_index}` → `{item_id,is_correct,correct_index,box_before,box_after}` (멱등. `correct_index` = 답한 그 문항의 정답 위치만) |
 | POST | `/quizzes/{id}/finish` | `{quiz_id,total,correct,score,passed}` (멱등) |
 | GET | `/quizzes/{id}/review` | 끝낸 본인 퀴즈의 `{items:[{item_id,prompt,choices,chosen_index,is_correct,correct_index,correct_text,explanation}]}`. 안 끝났으면 409 `QUIZ_NOT_FINISHED` |
 | GET/POST/PUT | `/weeks/{n}/assessment` | 월간·최종 평가 화면 데이터 / 시작(멱등) / 루브릭 저장·Day 6 완료. 409 `NOT_ASSESSMENT`·`CHECK_INCOMPLETE` |

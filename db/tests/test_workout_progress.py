@@ -178,8 +178,8 @@ def test_answer_is_idempotent(wdb):
     ci = wdb.correct_index(item)
     a1 = wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, %s)", (q, item, (ci + 1) % 4))[0]
     a2 = wdb.q("SELECT * FROM workout.answer_quiz(%s, %s, %s)", (q, item, ci))[0]
-    # 0008: 끝내기 전에는 정답 위치(correct_index)를 돌려주지 않는다
-    assert a1 == a2 and a1[1] is False and a1[2] is None
+    # 0009: 답한 문항의 정답 위치는 바로 준다(PRD S31). 다시 답해도 처음 결과 그대로
+    assert a1 == a2 and a1[1] is False and a1[2] == ci
     assert wdb.error("SELECT * FROM workout.answer_quiz(%s, %s, 7)", (q, wdb.quiz_items(q)[1][0])) == "INVALID_INPUT"
 
 

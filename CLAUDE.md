@@ -60,7 +60,9 @@ app_english/
      정의자 권한은 RLS를 우회하므로 SQL에 `WHERE user_id = v_uid`를 직접 쓴다. 입력 검증·규칙 판정도 함수 안에서. API 계정에는 그 함수의 `EXECUTE`만.
    - 콘텐츠(읽기 전용) 표 = `USING (auth.uid() IS NOT NULL)` 정책 + `GRANT SELECT`. 쓰기는 시드 적재기(관리자 계정)만.
    - 사용자에게 미리 보이면 안 되는 컬럼(예: 퀴즈 정답)은 컬럼 단위 `GRANT SELECT (...)`에서 뺀다.
-     공개 시점이 있으면(예: 퀴즈를 끝낸 뒤 정답 공개) 그 조건을 확인하는 `SECURITY DEFINER` 함수로만 돌려준다(`workout.quiz_review`).
+     공개 시점이 있으면 그 조건을 확인하는 `SECURITY DEFINER` 함수로만 돌려준다. 퀴즈 정답 규칙:
+     답한 문항은 `workout.answer_quiz`가 **그 문항의 정답만** 바로 돌려주고(PRD S31), 안 푼 문항의 정답·해설은
+     퀴즈를 끝낸 뒤 본인만 `workout.quiz_review`로 본다. 남의 퀴즈는 NOT_FOUND.
    - DB 함수의 에러는 `core.raise_error('CODE', '한국어 안내')`(SQLSTATE P0001)로 던진다. 서버가 `backend/app/errors.py`의 `DB_ERROR_STATUS`로 HTTP 상태를 정한다(새 코드는 거기에 추가).
    - 공통 계정 기능도 함수로만: 프로필 변경 `core.update_my_profile(name)`, 계정 삭제 `auth.delete_my_account()`(본인 `auth.users` 삭제 → 앱 표는 `REFERENCES auth.users(id) ON DELETE CASCADE`로 함께 삭제).
    - 서버는 RLS를 우회할 수 없는 `APP_API_DB_USER` 계정으로만 접속한다. 비밀번호 해시·토큰 표는 직접 못 보고 `auth.*` DB 함수로만 다룬다.

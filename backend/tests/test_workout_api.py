@@ -289,7 +289,7 @@ async def test_monthly_assessment_flow(wapi):
     first = a["quiz_items"][0]
     ans = await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/answers",
                          {"item_id": first["id"], "chosen_index": 0})
-    assert ans["correct_index"] is None
+    assert ans["correct_index"] == await wapi.correct_index(first["id"])  # 답한 문항만 바로 공개
     mid = await wapi.req("GET", "/workout/weeks/1/assessment")
     assert mid["answered_item_ids"] == [first["id"]] and mid["quiz"]["answered"] == 1
     quiz["items"] = a["quiz_items"][1:]
@@ -321,13 +321,14 @@ async def test_assessment_not_on_weekly_day(wapi):
 
 
 async def test_quiz_review_only_after_finish(wapi):
+    """0009: 답한 문항은 정답 위치를 바로 준다. 전체 정답·해설(다시 보기)은 끝낸 본인 퀴즈만."""
     await wapi.play_day("W01D1", until="final_test")
     quiz = await wapi.req("POST", "/workout/days/W01D1/final-test", expect=201)
     item = quiz["items"][0]
     ci = await wapi.correct_index(item["id"])
     ans = await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/answers",
                          {"item_id": item["id"], "chosen_index": (ci + 1) % 4})
-    assert ans["is_correct"] is False and ans["correct_index"] is None
+    assert ans["is_correct"] is False and ans["correct_index"] == ci  # PRD S31: 답하면 바로 정답 표시
     path = f"/workout/quizzes/{quiz['quiz_id']}/review"
     assert await wapi.error("GET", path, status=409) == "QUIZ_NOT_FINISHED"
     await wapi.req("POST", f"/workout/quizzes/{quiz['quiz_id']}/finish")
