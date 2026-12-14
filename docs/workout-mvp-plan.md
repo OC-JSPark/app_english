@@ -68,7 +68,7 @@ PRD v1.2 중 **핵심 학습 루프**를 만든다.
 phases.json     [{code:"P1", title, description, week_from, week_to, target_level, can_do:[..3], rubric_threshold, subtitle_default:"ko|en|off"}]
 weeks.json      [{week_no, phase_code, unit_title, situation_ko, can_do:[2-3], ted_talk_code|null, assessment:"none|monthly|final"}]   # 24개
 lexemes.json    [{code:"w0001", kind:"word|expression", text, ipa|null, pos|null, meaning_ko, level:1|2|3|null, freq_rank|null, topic|null,
-                  examples:[{sentence_en, sentence_ko, is_primary:true}]}]                                                       # 800개, 단어마다 대표 예문 정확히 1개
+                  examples:[{sentence_en, sentence_ko, is_primary:true}]}]                                                       # 단어 800(w0001–w0800) + 표현 480(x0001–x0480, kind=expression, pos="phrase", level=null, 13–24주 학습일 8개씩). 대표 예문 정확히 1개(표현은 예문에 표현 그대로 포함 — 빈칸 문제용)
 ted_talks.json  [{code, title, speaker, youtube_id, duration_sec, level,
                   segments:[{seq, start_ms, end_ms, hint_ko, is_benchmark}]}]
 dialogues/W01.json {week_no, title, situation_ko, role_a_name, role_a_desc_ko, role_b_name, role_b_desc_ko,
@@ -84,6 +84,7 @@ days/W01D1.json {code, week_no, day_no, type:"study|weekly_check|monthly_assessm
                           writing_prompt_ko, writing_prompt_en|null}}
 ```
 
+- 13주차 이후 학습일의 `lexeme_codes`는 신규 표현 8개 + 복습 단어(최대 7개)이고, 복습 단어는 `review_lexeme_codes`에도 넣어 `is_new=false`로 적재한다.
 - 학습일이 아닌 Day는 `lexeme_codes`, `ted`, `prompts`를 생략할 수 있다.
 - `days/`에는 **24주 × 7일 = 168개 파일을 모두** 만든다. 콘텐츠가 없는 Day는 `is_ready:false`와 최소 필드(code, week_no, day_no, type)만 넣는다.
 - **저작권**:
