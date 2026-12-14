@@ -9,6 +9,10 @@ class WorkoutStats {
     required this.totalSpeakingSec,
     required this.masteredWords,
     required this.learnedWords,
+    this.masteredExpressions = 0,
+    this.learnedExpressions = 0,
+    this.totalWords = 800,
+    this.totalExpressions = 0,
     required this.overlearnTotal,
     this.dialoguesMemorized = 0,
     this.completedDays = 0,
@@ -25,6 +29,10 @@ class WorkoutStats {
         totalSpeakingSec: intOr(json['total_speaking_sec']),
         masteredWords: intOr(json['mastered_words']),
         learnedWords: intOr(json['learned_words']),
+        masteredExpressions: intOr(json['mastered_expressions']),
+        learnedExpressions: intOr(json['learned_expressions']),
+        totalWords: intOr(json['total_words'], 800),
+        totalExpressions: intOr(json['total_expressions']),
         overlearnTotal: intOr(json['overlearn_total']),
         dialoguesMemorized: intOr(json['dialogues_memorized']),
         completedDays: intOr(json['completed_days']),
@@ -48,6 +56,14 @@ class WorkoutStats {
 
   /// 배운 단어 수
   final int learnedWords;
+
+  /// box ≥ 3 표현 수 / 배운 표현 수 (표현은 13주차부터)
+  final int masteredExpressions;
+  final int learnedExpressions;
+
+  /// 콘텐츠 전체 단어·표현 수(분모). 단어는 공식 800개
+  final int totalWords;
+  final int totalExpressions;
 
   /// 패턴 과잉훈련 누적 횟수
   final int overlearnTotal;
@@ -80,6 +96,10 @@ class WorkoutStats {
         'total_speaking_sec': totalSpeakingSec,
         'mastered_words': masteredWords,
         'learned_words': learnedWords,
+        'mastered_expressions': masteredExpressions,
+        'learned_expressions': learnedExpressions,
+        'total_words': totalWords,
+        'total_expressions': totalExpressions,
         'overlearn_total': overlearnTotal,
         'dialogues_memorized': dialoguesMemorized,
         'completed_days': completedDays,

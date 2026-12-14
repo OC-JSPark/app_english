@@ -171,6 +171,11 @@ class StepScaffold extends ConsumerStatefulWidget {
 class _StepScaffoldState extends ConsumerState<StepScaffold> {
   StepSession? _session;
   bool _finishing = false;
+
+  /// 스텝 화면은 처음엔 AsyncView 안에서, 세션이 생긴 다음 프레임부터는 body에 바로 그려진다.
+  /// 트리 위치가 바뀌어도 State(예: S14에서 막 만든 퀴즈, 플레이어)가 새로 만들어지지 않도록 GlobalKey로 옮긴다.
+  /// (예전엔 첫 프레임 직후 [시작]을 누르면 만든 퀴즈가 사라지고, initState 부수효과가 두 번 실행됐다)
+  final _stepKey = GlobalKey(debugLabel: 'step-body');
   late final TtsService _tts = ref.read(ttsServiceProvider);
 
   @override
@@ -223,9 +228,12 @@ class _StepScaffoldState extends ConsumerState<StepScaffold> {
     setState(() => _finishing = true);
     try {
       final result = await ref.read(dayRepositoryProvider).complete(code);
+      // 완료 **뒤에** 홈도 다시 불러온다(위의 무효화는 완료 전 값이라, 그대로 두면 홈이 '오늘 학습했나요?'로 남았다)
+      ref.invalidate(homeProvider);
       ref.invalidate(dayContentProvider(code));
       ref.invalidate(curriculumProvider);
       ref.invalidate(statsProvider);
+      ref.invalidate(historyProvider);
       if (!mounted) return;
       context.pushReplacement('/day/$code/done', extra: result);
     } catch (e) {
@@ -258,7 +266,7 @@ class _StepScaffoldState extends ConsumerState<StepScaffold> {
         ),
       ),
       body: _session != null
-          ? widget.builder(context, _session!)
+          ? KeyedSubtree(key: _stepKey, child: widget.builder(context, _session!))
           : AsyncView(
               value: dayAsync,
               onRetry: () => ref.invalidate(dayContentProvider(widget.dayCode)),
@@ -281,7 +289,7 @@ class _StepScaffoldState extends ConsumerState<StepScaffold> {
                     WidgetsBinding.instance.addPostFrameCallback((_) {
                       if (mounted) setState(() {});
                     });
-                    return widget.builder(context, s);
+                    return KeyedSubtree(key: _stepKey, child: widget.builder(context, s));
                   },
                 );
               },

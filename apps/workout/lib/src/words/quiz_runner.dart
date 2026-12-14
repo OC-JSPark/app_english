@@ -15,7 +15,7 @@ class QuizOutcome {
 }
 
 String quizTypeLabel(QuizItem item) => switch (item.itemType) {
-      'lexeme' => '단어',
+      'lexeme' => '단어·표현',
       'pattern' => '패턴',
       'segment' => 'TED',
       'dialogue_line' => '대화',

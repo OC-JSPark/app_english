@@ -119,6 +119,9 @@ async def test_full_day_flow(wapi):
 
     stats = await wapi.req("GET", "/workout/stats")
     assert stats["completed_days"] == 1 and stats["learned_words"] == 3 and stats["test_avg"] == 100
+    # 0010: 단어·표현 분리 키 (픽스처 단어는 모두 kind=word)
+    assert stats["learned_expressions"] == 0 and stats["mastered_expressions"] == 0
+    assert stats["total_words"] >= 3 and stats["total_expressions"] >= 0
     hist = await wapi.req("GET", "/workout/history")
     assert hist["items"][0]["day_code"] == "W01D1"
     assert hist["items"][0]["journal_first_line"].startswith("I like the word")

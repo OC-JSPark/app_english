@@ -30,3 +30,10 @@ DialogueLineView lineView(DialogueLine l) =>
 List<DialogueLine> unlockedLines(Dialogue d) => [...d.lines]..sort((a, b) => a.seq.compareTo(b.seq));
 
 Map<String, String> roleNames(Dialogue d) => {'A': d.roleAName ?? 'A', 'B': d.roleBName ?? 'B'};
+
+/// 화면 문구용 이름: 단어(word) / 표현(expression, 13주차부터)
+String lexemeNoun(LexemeKind kind) => kind == LexemeKind.expression ? '표현' : '단어';
+
+/// 오늘의 목록 전체를 가리킬 때: 표현이 섞여 있으면 '단어·표현'
+String lexemesNoun(Iterable<DayLexeme> items) =>
+    items.any((x) => x.kind == LexemeKind.expression) ? '단어·표현' : '단어';

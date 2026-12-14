@@ -673,8 +673,12 @@ class StatsOut(BaseModel):
     streak_longest: int
     total_active_sec: int
     total_speaking_sec: int
-    mastered_words: int = Field(description="box ≥ 3")
-    learned_words: int = Field(description="box가 정해진 단어(S14를 본 단어)")
+    mastered_words: int = Field(description="box ≥ 3인 단어(kind=word만, 0010)")
+    learned_words: int = Field(description="box가 정해진 단어(S14를 본 단어, kind=word만)")
+    mastered_expressions: int = Field(0, description="box ≥ 3인 표현(kind=expression)")
+    learned_expressions: int = Field(0, description="box가 정해진 표현")
+    total_words: int = Field(0, description="콘텐츠의 전체 단어 수(공식 800)")
+    total_expressions: int = Field(0, description="콘텐츠의 전체 표현 수")
     overlearn_total: int = Field(description="S12 패턴 과잉훈련 누적 횟수")
     dialogues_memorized: int = Field(description="Day 5(완성 모드)를 끝낸 주 수")
     completed_days: int

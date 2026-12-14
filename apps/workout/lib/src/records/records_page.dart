@@ -169,7 +169,22 @@ class _StatsSection extends StatelessWidget {
       StatTile(label: '최장 연속', value: '${s.streakLongest}일', icon: Icons.emoji_events_outlined),
       StatTile(label: '누적 학습 시간', value: Formatters.duration(s.totalActive), icon: Icons.timer_outlined),
       StatTile(label: '누적 말하기 시간', value: Formatters.duration(s.totalSpeaking), icon: Icons.mic_none),
-      StatTile(label: '익힌 단어', value: '${s.masteredWords}/800', icon: Icons.menu_book_outlined, caption: '배운 단어 ${s.learnedWords}개'),
+      // 단어(공식 800)와 표현(13주차부터)은 따로 센다(0010). 예전엔 합쳐 세서 800을 넘을 수 있었다.
+      StatTile(
+        key: const ValueKey('stats-words'),
+        label: '익힌 단어',
+        value: '${s.masteredWords}/${s.totalWords}',
+        icon: Icons.menu_book_outlined,
+        caption: '배운 단어 ${s.learnedWords}개',
+      ),
+      if (s.totalExpressions > 0)
+        StatTile(
+          key: const ValueKey('stats-expressions'),
+          label: '익힌 표현',
+          value: '${s.masteredExpressions}/${s.totalExpressions}',
+          icon: Icons.chat_bubble_outline,
+          caption: '배운 표현 ${s.learnedExpressions}개',
+        ),
       StatTile(label: '외운 대화문', value: '${s.dialoguesMemorized}개', icon: Icons.forum_outlined),
       StatTile(label: '패턴 과잉훈련', value: '${s.overlearnTotal}회', icon: Icons.repeat),
       StatTile(

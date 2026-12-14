@@ -134,11 +134,11 @@ class _WordSetsStepState extends ConsumerState<WordSetsStep> {
         ]),
       2 => Column(children: [
           Text(w.meaningKo, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
-          const Text('영어 단어로 말해 보세요'),
+          const Text('영어로 말해 보세요'),
         ]),
       _ => Column(children: [
           Text(w.meaningKo, style: theme.textTheme.headlineSmall, textAlign: TextAlign.center),
-          const Text('단어와 대표 예문을 말해 보세요'),
+          Text(w.kind == LexemeKind.expression ? '표현과 대표 예문을 말해 보세요' : '단어와 대표 예문을 말해 보세요'),
         ]),
     };
     return StepBody(children: [
@@ -550,7 +550,7 @@ class _FinalTestStepState extends ConsumerState<FinalTestStep> {
     final nTed = min(3, d.ted?.segments.length ?? 0);
     final nDialogue = min(3, lines.where((l) => l.speaker == 'B' && bySeq[l.seq - 1]?.speaker == 'A').length);
     final breakdown = [
-      '단어 $nWords',
+      '${lexemesNoun(d.lexemes)} $nWords',
       if (nPatterns > 0) '패턴 $nPatterns',
       if (nTed > 0) 'TED $nTed',
       if (nDialogue > 0) '대화 $nDialogue',

@@ -471,6 +471,9 @@ class _AssessmentPageState extends ConsumerState<AssessmentPage> {
             if (i < qs.length - 1)
               FilledButton(
                 key: const ValueKey('iq-next'),
+                // 테마의 버튼 최소 폭이 무한대(가로 꽉 채움)라 Row 안에서는 폭을 직접 정해 준다.
+                // (안 그러면 레이아웃 예외로 화면이 멈췄다: 인터뷰 단계 진입 시)
+                style: FilledButton.styleFrom(minimumSize: const Size(120, 48)),
                 onPressed: _answered(q) ? () => setState(() => _qIndex = i + 1) : null,
                 child: const Text('다음 질문'),
               ),

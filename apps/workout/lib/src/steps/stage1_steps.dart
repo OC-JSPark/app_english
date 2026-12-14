@@ -104,7 +104,7 @@ class _WordSoundStepState extends ConsumerState<WordSoundStep> {
       return StepBody(children: [
         EmptyState(
           icon: Icons.emoji_events_outlined,
-          title: '단어 카드를 모두 마쳤어요',
+          title: '${lexemesNoun(words)} 카드를 모두 마쳤어요',
           message: '떠올림 $recalled개 · 못 떠올림 ${words.length - recalled}개',
         ),
         TextButton(onPressed: () => _go(0), child: const Text('처음 카드부터 다시 보기')),
@@ -125,12 +125,16 @@ class _WordSoundStepState extends ConsumerState<WordSoundStep> {
             if (!revealed)
               Text('?', style: theme.textTheme.displayMedium)
             else ...[
-              Text(w.text, style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w700)),
+              Text(w.text,
+                  textAlign: TextAlign.center, // 긴 표현은 여러 줄로 감긴다
+                  style: theme.textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w700)),
               if (w.ipa != null) Text(w.ipa!, style: theme.textTheme.titleMedium),
               const SizedBox(height: AppSpacing.xs),
-              Text('${w.pos == null ? '' : '${w.pos} · '}${w.meaningKo}', style: theme.textTheme.titleLarge),
+              // 표현은 품사가 'phrase'뿐이라 뜻만 보여 준다
+              Text('${w.pos == null || w.kind == LexemeKind.expression ? '' : '${w.pos} · '}${w.meaningKo}',
+                  textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
             ],
-            SpeakButton(text: w.text, size: 56, tooltip: '단어 듣기'),
+            SpeakButton(text: w.text, size: 56, tooltip: '${lexemeNoun(w.kind)} 듣기'),
             const SizedBox(height: AppSpacing.sm),
             DrillPlayer(
               key: ValueKey('s1-${w.id}'),
@@ -161,7 +165,7 @@ class _WordSoundStepState extends ConsumerState<WordSoundStep> {
             await tts.speak(w.meaningKo, voice: TtsVoice.ko);
           },
           icon: const Icon(Icons.volume_up),
-          label: const Text('단어 → 뜻 듣기'),
+          label: Text('${lexemeNoun(w.kind)} → 뜻 듣기'),
         ),
         const SizedBox(height: AppSpacing.sm),
         FilledButton(
@@ -237,7 +241,19 @@ class _ExampleSpeakStepState extends ConsumerState<ExampleSpeakStep> {
     final repeats = asInt(card['repeats']);
     return StepBody(children: [
       CardPager(index: _index, count: words.length, onChanged: (i) => setState(() => _index = i)),
-      Align(alignment: Alignment.centerLeft, child: Chip(label: Text('${w.text} · ${w.meaningKo}'))),
+      // Chip은 한 줄이라 긴 표현(예: "could you repeat the question · 질문을…")이 넘친다 → 감기는 상자로
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          key: const ValueKey('s2-target'),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+          decoration: BoxDecoration(
+            border: Border.all(color: theme.colorScheme.outlineVariant),
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          child: Text('${w.text} · ${w.meaningKo}', style: theme.textTheme.labelLarge),
+        ),
+      ),
       const SizedBox(height: AppSpacing.sm),
       AppCard(
         child: DrillPlayer(
@@ -285,16 +301,16 @@ class _HighlightedSentence extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.titleLarge;
-    final forms = inflectionsOf(word);
+    final bold = TextStyle(fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.primary);
+    // 여러 단어 표현도 구 전체를 강조한다(예: "have a sore throat")
     final spans = <TextSpan>[];
-    for (final m in RegExp(r"[A-Za-z']+|[^A-Za-z']+").allMatches(sentence)) {
-      final t = m.group(0)!;
-      final bold = forms.contains(t.toLowerCase());
-      spans.add(TextSpan(
-        text: t,
-        style: bold ? TextStyle(fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.primary) : null,
-      ));
+    var at = 0;
+    for (final (start, end) in lexemeRanges(sentence, word)) {
+      if (start > at) spans.add(TextSpan(text: sentence.substring(at, start)));
+      spans.add(TextSpan(text: sentence.substring(start, end), style: bold));
+      at = end;
     }
+    if (at < sentence.length) spans.add(TextSpan(text: sentence.substring(at)));
     return Text.rich(TextSpan(style: style, children: spans), textAlign: TextAlign.center);
   }
 }

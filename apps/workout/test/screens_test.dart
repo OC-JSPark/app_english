@@ -13,6 +13,7 @@ import 'package:workout/src/profile/profile_pages.dart';
 import 'package:workout/src/records/records_page.dart';
 import 'package:workout/src/session/session_pages.dart';
 import 'package:workout/src/steps/stage3_steps.dart';
+import 'package:workout/src/words/words_pages.dart';
 import 'package:workout/src/session/step_session.dart';
 
 import 'helpers.dart';
@@ -153,6 +154,26 @@ void main() {
     expect(find.text('아직 열리지 않은 Day예요'), findsOneWidget);
   });
 
+  testWidgets('StepScaffold: 로딩 뒤 스텝 화면 State가 한 번만 만들어진다', (tester) async {
+    var inits = 0;
+    await pumpPage(
+      tester,
+      StepScaffold(
+        dayCode: 'W01D1',
+        step: StepKey.wordSound,
+        builder: (_, s) => _InitProbe(onInit: () => inits++),
+      ),
+      overrides: [
+        dayContentProvider('W01D1').overrideWith((ref) async => DayContent.fromJson(dayJson())),
+      ],
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text('probe'), findsOneWidget);
+    expect(inits, 1); // 예전엔 AsyncView → body로 옮겨지며 2번(S14에서 막 만든 퀴즈가 사라짐)
+  });
+
   testWidgets('S14 시작 화면: 문항 수·통과 기준, CTA는 응시 전 꺼짐', (tester) async {
     await pumpPage(
       tester,
@@ -267,6 +288,12 @@ void main() {
     expect(deleted, 1);
   });
 
+  test('단어장: 표현 탭에는 단계 칩이 없다', () {
+    expect(WordFilter.optionsFor(LexemeKind.word), contains(WordFilter.level1));
+    expect(WordFilter.optionsFor(LexemeKind.expression).where((f) => f.isLevel), isEmpty);
+    expect(WordFilter.optionsFor(LexemeKind.expression), contains(WordFilter.mastered));
+  });
+
   testWidgets('기록: 지표 카드와 지난 기록', (tester) async {
     await pumpPage(tester, const RecordsPage(), overrides: [
       statsProvider.overrideWith((ref) async => WorkoutStats.fromJson({
@@ -276,6 +303,10 @@ void main() {
             'total_speaking_sec': 600,
             'mastered_words': 12,
             'learned_words': 30,
+            'mastered_expressions': 4,
+            'learned_expressions': 9,
+            'total_words': 800,
+            'total_expressions': 480,
             'overlearn_total': 180,
             'test_avg': 86.0,
             'test_pass_rate': 0.75,
@@ -295,6 +326,12 @@ void main() {
     expect(find.text('3일'), findsOneWidget);
     expect(find.text('1회 · 루브릭 2.3'), findsOneWidget);
     expect(find.text('12/800'), findsOneWidget);
+    // 단어와 표현은 따로 센다
+    expect(find.text('4/480'), findsOneWidget);
+    expect(find.text('배운 표현 9개'), findsOneWidget);
+    // 지난 기록은 지표 카드·달력 아래라 스크롤해야 만들어진다
+    await tester.scrollUntilVisible(find.text('Week 1 · Day 1 · 인사·자기소개'), 300,
+        scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first);
     expect(find.text('Week 1 · Day 1 · 인사·자기소개'), findsOneWidget);
   });
 }
@@ -338,4 +375,22 @@ class _NoopDayRepo implements DayRepository {
   @override
   Future<StepSaveResult> saveStep(String code, StepKey step, {required Map<String, dynamic> state, int activeSecDelta = 0}) async =>
       StepSaveResult(step: step, completed: false, state: state);
+}
+
+class _InitProbe extends StatefulWidget {
+  const _InitProbe({required this.onInit});
+  final VoidCallback onInit;
+  @override
+  State<_InitProbe> createState() => _InitProbeState();
+}
+
+class _InitProbeState extends State<_InitProbe> {
+  @override
+  void initState() {
+    super.initState();
+    widget.onInit();
+  }
+
+  @override
+  Widget build(BuildContext context) => const Text('probe');
 }

@@ -142,12 +142,36 @@ Set<String> usedLexemes(String text, Iterable<String> lexemes) {
     final l = lex.toLowerCase().trim();
     if (l.isEmpty) continue;
     if (l.contains(' ')) {
-      if (RegExp('\\b${RegExp.escape(l)}\\b').hasMatch(lower)) used.add(lex);
+      if (lexemeRanges(text, lex).isNotEmpty) used.add(lex);
       continue;
     }
     if (inflectionsOf(l).any(tokens.contains)) used.add(lex);
   }
   return used;
+}
+
+/// 문장에서 단어·표현 [lexeme]이 나온 위치(start, end) 목록. 겹치지 않고 앞에서부터 정렬돼 있다.
+///
+/// 서버 `workout._lexeme_regex`와 같은 규칙: `,`/`/`로 나뉜 대안마다 앞뒤 문장부호를 떼고,
+/// 대소문자 무시·단어 경계·공백 여러 개 허용·끝에 -s/-es/-ed/-d/-ing 허용.
+/// 한 단어면 [inflectionsOf] 굴절형(y→ies, 자음 겹침 등)도 찾는다.
+/// 여러 단어 표현(예: "have a sore throat", "I don't feel well")은 구 전체를 하나로 찾는다.
+List<(int, int)> lexemeRanges(String sentence, String lexeme) {
+  final alts = [
+    for (final part in lexeme.split(RegExp(r'\s*[,/]\s*')))
+      if (part.toLowerCase().replaceAll(RegExp(r"^[^a-z0-9']+|[^a-z0-9']+$"), '') case final a when a.isNotEmpty) a,
+  ];
+  if (alts.isEmpty) return const [];
+  final patterns = <String>[
+    for (final a in alts) a.split(RegExp(r'\s+')).map(RegExp.escape).join(r'\s+'),
+    // 한 단어 대안은 굴절형도
+    for (final a in alts)
+      if (!a.contains(' ')) ...inflectionsOf(a).map(RegExp.escape),
+  ];
+  // 긴 것부터 시도해야 "feel dizzy"가 "feel"보다 먼저 잡힌다
+  patterns.sort((x, y) => y.length.compareTo(x.length));
+  final re = RegExp("(?<![A-Za-z0-9'])(?:${patterns.join('|')})(?:s|es|ed|d|ing)?(?![A-Za-z0-9'])", caseSensitive: false);
+  return [for (final m in re.allMatches(sentence)) (m.start, m.end)];
 }
 
 /// 기본 굴절형 목록

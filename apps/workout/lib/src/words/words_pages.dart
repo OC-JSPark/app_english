@@ -22,6 +22,12 @@ enum WordFilter {
   const WordFilter(this.label);
   final String label;
 
+  bool get isLevel => this == level1 || this == level2 || this == level3;
+
+  /// 표현(kind=expression)에는 단계(level)가 없어서 단계 칩을 보여 주지 않는다.
+  static List<WordFilter> optionsFor(LexemeKind kind) =>
+      kind == LexemeKind.expression ? [for (final f in values) if (!f.isLevel) f] : values;
+
   LexemeQuery query(LexemeKind kind, String? q) => LexemeQuery(
         kind: kind,
         q: q == null || q.isEmpty ? null : q,
@@ -64,6 +70,9 @@ class _WordsPageState extends ConsumerState<WordsPage> {
   @override
   Widget build(BuildContext context) {
     final reviewDue = ref.watch(homeProvider).value?.reviewDueCount ?? 0;
+    final kind = _tab == 0 ? LexemeKind.word : LexemeKind.expression;
+    // 표현 탭에서는 단계 필터가 없다 → 단계 칩을 골라 둔 채 넘어오면 '전체'로 본다
+    final filter = kind == LexemeKind.expression && _filter.isLevel ? WordFilter.all : _filter;
     return Scaffold(
       appBar: AppBar(
         title: _searching
@@ -111,7 +120,7 @@ class _WordsPageState extends ConsumerState<WordsPage> {
                 color: Theme.of(context).colorScheme.primaryContainer,
                 child: ListTile(
                   leading: const Icon(Icons.style_outlined),
-                  title: Text('복습할 단어 $reviewDue개'),
+                  title: Text('복습할 단어·표현 $reviewDue개'),
                   trailing: FilledButton(
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                     onPressed: () => context.push('/review'),
@@ -123,14 +132,15 @@ class _WordsPageState extends ConsumerState<WordsPage> {
           if (_tab < 2) ...[
             const SizedBox(height: AppSpacing.sm),
             ChipFilterBar<WordFilter>(
-              options: WordFilter.values,
-              selected: _filter,
+              key: ValueKey('word-filters-$_tab'),
+              options: WordFilter.optionsFor(kind),
+              selected: filter,
               labelOf: (f) => f.label,
               onSelected: (f) => setState(() => _filter = f),
             ),
             Expanded(
               child: _LexemeList(
-                query: _filter.query(_tab == 0 ? LexemeKind.word : LexemeKind.expression, _q),
+                query: filter.query(kind, _q),
                 emptyMessage: _tab == 1 ? '표현은 13주차부터 열려요.' : '조건에 맞는 단어가 없어요.',
               ),
             ),

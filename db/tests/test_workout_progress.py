@@ -267,6 +267,38 @@ def test_stats_after_one_day(wdb):
     assert s["recent_tests"] == [{"day_code": "W01D1", "score": 100}]
 
 
+def test_stats_split_words_and_expressions(wdb):
+    """0010: 단어(word)와 표현(expression)을 따로 센다. 예전엔 합쳐 세서 '익힌 단어 N/800'이 800을 넘을 수 있었다."""
+    d = wdb.day("W01D1")
+    first = d["lexemes"][0]["id"]
+    with wdb.as_admin():
+        wdb.q("UPDATE workout.lexemes SET kind = 'expression' WHERE id = %s", (first,))
+        totals = wdb.q("SELECT count(*) FILTER (WHERE kind = 'word'), count(*) FILTER (WHERE kind = 'expression') "
+                       "FROM workout.lexemes")[0]
+    wdb.play_steps("W01D1")
+    wdb.complete_day("W01D1")
+    s = wdb.one("SELECT workout.get_stats()")
+    assert s["learned_words"] == 2 and s["learned_expressions"] == 1
+    assert s["mastered_words"] == 0 and s["mastered_expressions"] == 0
+    assert (s["total_words"], s["total_expressions"]) == totals
+    # 남의 통계와 섞이지 않는다: 다른(로그인 안 한) 세션은 함수 자체가 막힌다
+    wdb.act(None)
+    assert wdb.error("SELECT workout.get_stats()") == "UNAUTHENTICATED"
+
+
+def test_listen_item_prompt_is_kind_aware(wdb):
+    """0010: 듣기 문항 안내가 표현이면 '들리는 표현을 고르세요'."""
+    with wdb.as_admin():
+        wdb.q("UPDATE workout.lexemes SET kind = 'expression' WHERE id IN "
+              "(SELECT dl.lexeme_id FROM workout.day_lexemes dl JOIN workout.days x ON x.id = dl.day_id "
+              "WHERE x.code = 'W01D1')")
+    wdb.play_steps("W01D1", until="final_test")
+    quiz = wdb.one("SELECT workout.create_final_test('W01D1')")
+    prompts = {p for (p,) in wdb.q("SELECT prompt FROM workout.quiz_items WHERE quiz_session_id = %s AND qtype = 'listen'",
+                                   (quiz,))}
+    assert prompts == {"들리는 표현을 고르세요"}
+
+
 def test_weekly_check_flow_rejected_on_assessment_day(wdb):
     """0008: 0006 임시 규칙 종료. 월간·최종 평가일은 주간 점검 흐름으로 완료할 수 없다(F22 평가 흐름으로)."""
     with wdb.as_admin():

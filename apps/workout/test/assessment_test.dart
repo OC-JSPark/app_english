@@ -160,6 +160,37 @@ void main() {
     expect(find.byKey(const ValueKey('assessment-start')), findsOneWidget);
   });
 
+  testWidgets('인터뷰 단계가 레이아웃 예외 없이 그려진다(다음 질문 버튼이 Row 안)', (tester) async {
+    await pumpPage(tester, const AssessmentPage(weekNo: 4), overrides: [
+      assessmentProvider(4).overrideWith((ref) async => AssessmentDetail.fromJson({
+            ..._assessment(finished: true),
+            'recorded': {'recitation': true, 'roleplay_a': true, 'roleplay_b': true, 'benchmark': false},
+          })),
+      quizReviewProvider('mq').overrideWith((ref) async => QuizReview.fromJson(_review)),
+    ]);
+    await tester.pump();
+    Future<void> tapText(String t) async {
+      final f = find.text(t).first;
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
+      await tester.tap(f);
+      await tester.pumpAndSettle();
+    }
+
+    await tapText('막힘 없음');
+    await tapText('성공'); // 나 = B
+    await tapText('나 = A');
+    await tapText('성공');
+    final cta = find.byKey(const ValueKey('assessment-cta'));
+    await tester.tap(cta); // ① → ②
+    await tester.pumpAndSettle();
+    await tester.tap(cta); // ② (퀴즈 끝남) → ③
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull); // 예전엔 'BoxConstraints forces an infinite width'로 화면이 멈췄다
+    expect(find.text('3. 모의 인터뷰'), findsOneWidget);
+    expect(find.byKey(const ValueKey('iq-next')), findsOneWidget);
+  });
+
   testWidgets('완료한 평가: 결과(기준 미달 → 복습 추천)', (tester) async {
     await pumpPage(tester, const AssessmentPage(weekNo: 4), overrides: [
       assessmentProvider(4).overrideWith((ref) async => AssessmentDetail.fromJson(_assessment(status: 'done', finished: true))),

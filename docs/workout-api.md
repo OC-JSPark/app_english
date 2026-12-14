@@ -464,11 +464,13 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
 ### GET /v1/workout/stats
 ```json
 {"streak_current": 3, "streak_longest": 5, "total_active_sec": 18230, "total_speaking_sec": 1450,
- "mastered_words": 12, "learned_words": 45, "overlearn_total": 180, "dialogues_memorized": 1,
+ "mastered_words": 12, "learned_words": 45, "mastered_expressions": 0, "learned_expressions": 8,
+ "total_words": 800, "total_expressions": 480, "overlearn_total": 180, "dialogues_memorized": 1,
  "completed_days": 6, "test_avg": 84.5, "test_pass_rate": 0.8,
  "completed_dates": ["2026-12-07", "2026-12-08"],
  "recent_tests": [{"day_code": "W01D1", "score": 86}]}
 ```
+- 0010부터 `*_words`는 단어(kind=word)만, `*_expressions`는 표현(kind=expression)만 센다. `total_*`는 콘텐츠 전체 개수(분모).
 
 ### GET /v1/workout/history?page=1
 ```json

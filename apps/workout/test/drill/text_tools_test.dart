@@ -150,4 +150,32 @@ void main() {
     expect(fadedEnglish('I am', FadeLevel.firstLetters), 'I a_');
     expect(fadedEnglish('I am', FadeLevel.meaningOnly), isNull);
   });
+
+  group('lexemeRanges (단어·표현 강조 위치)', () {
+    String hit(String s, String lex) => [for (final (a, b) in lexemeRanges(s, lex)) s.substring(a, b)].join('|');
+
+    test('여러 단어 표현은 구 전체(대소문자·공백 무시)', () {
+      expect(hit('I have a sore throat from talking all day.', 'have a sore throat'), 'have a sore throat');
+      expect(hit("I don't feel well, so I'll go home early.", "I don't feel well"), "I don't feel well");
+      expect(hit('What seems to be the problem with your back?', 'What seems to be the problem'),
+          'What seems to be the problem');
+      expect(hit('Since  Last Night it hurts.', 'since last night'), 'Since  Last Night');
+      expect(hit("I think I've come down with the flu.", 'come down with'), 'come down with');
+    });
+
+    test('한 단어는 굴절형까지, 다른 단어 속은 제외', () {
+      expect(hit('She studies hard. I studied.', 'study'), 'studies|studied');
+      expect(hit('Nice to meet you, Minsu.', 'meet'), 'meet');
+      expect(hit('The meeting is over.', 'meet'), 'meeting');
+      expect(hit('Something new', 'thing'), '');
+    });
+
+    test('쉼표·슬래시 대안', () {
+      expect(hit('Excuse me, sorry!', 'excuse me / sorry'), 'Excuse me|sorry');
+    });
+
+    test('usedLexemes도 표현을 구 단위로 센다', () {
+      expect(usedLexemes('I feel dizzy today.', ['feel dizzy', 'have a fever']), {'feel dizzy'});
+    });
+  });
 }

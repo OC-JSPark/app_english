@@ -1,4 +1,6 @@
-// 통합 테스트 초안: 회원가입 → 온보딩 → 홈 → 오늘의 Day 열기 → (14스텝은 API로 채움) → 기록 탭 확인 → 계정 삭제.
+// 통합 테스트: 회원가입 → 온보딩 → 홈 → 오늘의 Day 열기 → (S1–S13은 API로 채움) → S14 퀴즈를 화면에서
+// (답하면 즉시 정답 초록·오답 빨강, 끝낸 뒤 틀린 문항 눌러 정답·해설) → 세션 완료 → 홈 '오늘 학습 완료' 카드
+// → 녹음 보관함(S3 녹음 1개) 삭제 → 기록 탭 확인 → 계정 삭제.
 //
 // ⚠️ 에뮬레이터 + 실행 중인 로컬 API 서버(8080) + 시드가 적재된 DB가 필요하다. `flutter test`(test/)에는 포함되지 않는다.
 //
@@ -8,18 +10,21 @@
 //
 // 마이크·TTS·YouTube가 필요한 14스텝 화면 조작은 에뮬레이터에서 불안정하므로,
 // 스텝 저장은 앱이 쓰는 것과 같은 ApiClient(토큰 자동 첨부)로 서버 완료 조건을 채운다.
-// 화면 쪽은 진입·표시(홈 CTA, Day 화면, 기록 탭, 계정 삭제)만 확인한다.
+// 녹음 보관함에 보일 S3 녹음은 앱의 RecordingStore에 직접 넣는다(마이크 없이).
 
+import 'dart:io';
 import 'dart:math';
 
 import 'package:factory_data/factory_data.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:factory_ui/factory_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workout/main.dart' as app;
 import 'package:workout/src/app.dart';
 import 'package:workout/src/data/data.dart';
+import 'package:workout/src/drill/audio.dart';
 
 const _password = 'password123';
 const _timeout = Duration(seconds: 30);
@@ -69,20 +74,116 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
 
-    // ── 4. 14스텝 + 종합 테스트 + 완료 (앱의 ApiClient로 서버 완료 조건 채우기) ──
+    // ── 4. S1–S13 (앱의 ApiClient로 서버 완료 조건 채우기) + S3 녹음 1개를 기기 보관함에 ──
     final container = ProviderScope.containerOf(tester.element(find.byType(WorkoutApp)));
     final api = container.read(apiClientProvider);
-    await tester.runAsync(() => _playDay(api, 'W01D1'));
+    await tester.runAsync(() => _playDay(api, 'W01D1', until: 'final_test'));
+    final recId = _uuid();
+    var path = '';
+    await tester.runAsync(() async {
+      path = await container.read(recordingPathsProvider).pathFor(recId);
+      await File(path).create(recursive: true);
+      await File(path).writeAsBytes(List.filled(1024, 0));
+      await container.read(recordingStoreProvider).upsert(Recording(
+            id: recId,
+            userId: container.read(authControllerProvider).value!.id,
+            step: StepKey.dialogueMimmem,
+            refType: SpeakingRefType.dialogue,
+            meta: const {'role': 'B'},
+            dayCode: 'W01D1',
+            weekNo: 1,
+            filePath: path,
+            durationMs: 12000,
+            createdAt: DateTime.now().toUtc(),
+          ));
+    });
     container.invalidate(homeProvider);
-    container.invalidate(statsProvider);
-    container.invalidate(historyProvider);
+    container.invalidate(dayContentProvider('W01D1'));
+    await _pumpUntil(tester, find.descendant(of: cta, matching: find.textContaining('이어서 하기')));
+
+    // ── 5. S14 종합 테스트를 화면에서: 답하면 곧바로 정답(초록)·고른 오답(빨강) ──
+    await tester.tap(cta); // 이어서 하기 → Day 화면 위에 S14
+    final startQuiz = find.widgetWithText(FilledButton, '시작');
+    await _pumpUntil(tester, startQuiz);
+    await tester.tap(startQuiz);
+    await _pumpUntil(tester, find.byType(MultipleChoiceList));
+    var wrongs = 0;
+    var corrects = 0;
+    for (var q = 0; q < 60; q++) {
+      final choice0 = find.byKey(const ValueKey('choice-0'));
+      await _pumpUntil(tester, choice0);
+      await tester.ensureVisible(choice0);
+      await tester.pumpAndSettle();
+      await tester.tap(choice0);
+      // 채점 결과가 올 때까지
+      ChoiceState st() => tester.widget<ChoiceCard>(choice0).state;
+      final end = DateTime.now().add(_timeout);
+      while (st() != ChoiceState.correct && st() != ChoiceState.wrong) {
+        if (DateTime.now().isAfter(end)) throw TestFailure('채점 결과가 오지 않음');
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final cards = tester.widgetList<ChoiceCard>(find.byType(ChoiceCard)).toList();
+      if (st() == ChoiceState.wrong) {
+        wrongs++;
+        // 정답 보기 하나가 초록, 정답 문구도 바로 보인다
+        expect(cards.where((c) => c.state == ChoiceState.correct), hasLength(1));
+        expect(find.byKey(const ValueKey('quiz-correct-answer')), findsOneWidget);
+      } else {
+        corrects++;
+        expect(cards.where((c) => c.state == ChoiceState.wrong), isEmpty);
+      }
+      final nextQ = find.widgetWithText(FilledButton, '다음');
+      final result = find.widgetWithText(FilledButton, '결과 보기');
+      final isLast = result.evaluate().isNotEmpty;
+      final btn = isLast ? result : nextQ;
+      await tester.ensureVisible(btn);
+      await tester.pumpAndSettle();
+      await tester.tap(btn);
+      if (isLast) break;
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+    expect(wrongs + corrects, greaterThan(10));
+    expect(wrongs, greaterThan(0), reason: '0번만 골랐는데 다 맞을 수는 없다');
+
+    // 끝낸 뒤: 틀린 문항을 누르면 정답·해설이 펼쳐진다
+    final wrongTile = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('wrong-'));
+    await _pumpUntil(tester, wrongTile);
+    await tester.ensureVisible(wrongTile.first);
+    await tester.pumpAndSettle();
+    await tester.tap(wrongTile.first);
+    await tester.pumpAndSettle();
+    final answer = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('answer-'));
+    expect(answer, findsOneWidget);
+    expect(find.textContaining('정답: '), findsWidgets);
+
+    // 세션 마치기 → 완료 화면(스트릭) → 홈
+    final finish = find.byKey(const ValueKey('next-step'));
+    await _pumpUntil(tester, finish);
+    await tester.tap(finish);
+    await _pumpUntil(tester, find.text('🔥 1일 연속'));
+    await tester.tap(find.widgetWithText(FilledButton, '홈으로'));
+
+    // ── 6. 홈 '오늘 학습 완료' 카드 → 오늘 녹음 다시 듣기 → 보관함에서 삭제 ──
+    final title = find.byKey(const ValueKey('home-today-title'));
+    await _pumpUntil(tester, find.descendant(of: title, matching: find.text('오늘 학습 완료!'), matchRoot: true));
+    expect(find.descendant(of: cta, matching: find.textContaining('다음 Day 미리 시작')), findsOneWidget);
+    final todayRec = find.byKey(const ValueKey('home-today-recordings'));
+    await tester.ensureVisible(todayRec);
+    await tester.pumpAndSettle();
+    await tester.tap(todayRec);
+    final recTile = find.byKey(ValueKey('recording-$recId'));
+    await _pumpUntil(tester, recTile);
+    expect(find.text('S3 대화문 Mim-Mem'), findsOneWidget);
+    await tester.tap(find.byKey(ValueKey('recording-delete-$recId')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, '삭제').last);
+    await tester.pumpAndSettle();
+    expect(recTile, findsNothing);
+    expect(await tester.runAsync(() => File(path).exists()), isFalse);
+    await tester.pageBack();
     await tester.pumpAndSettle();
 
-    // 홈: 다음 Day로 넘어감
-    await _pumpUntil(tester, cta);
-    expect(find.descendant(of: cta, matching: find.text('오늘 학습 시작')), findsOneWidget);
-
-    // ── 5. 기록 탭: 지난 기록 + 통계 ─────────────────────────────
+    // ── 7. 기록 탭: 지난 기록 + 통계 ─────────────────────────────
     await tester.tap(find.byKey(const ValueKey('nav-records')));
     final streak = find.byKey(const ValueKey('stats-streak-current'));
     await _pumpUntil(tester, streak);
@@ -91,7 +192,7 @@ void main() {
     await _scrollUntilFound(tester, find.byKey(const ValueKey('history-item-W01D1')));
     expect(find.text('아직 기록이 없어요'), findsNothing);
 
-    // ── 6. 계정 삭제 → 웰컴 화면 ─────────────────────────────────
+    // ── 8. 계정 삭제 → 웰컴 화면 ─────────────────────────────────
     await tester.tap(find.byKey(const ValueKey('nav-profile')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const ValueKey('delete-account')), 200);
@@ -181,7 +282,7 @@ String _today() {
 
 /// 서버 완료 조건(docs/workout-api.md 4장)대로 14스텝을 저장하고 종합 테스트를 끝낸 뒤 Day를 완료한다.
 /// backend/tests/conftest.py `Api.play_day`와 같은 순서.
-Future<void> _playDay(ApiClient api, String code) async {
+Future<void> _playDay(ApiClient api, String code, {String? until}) async {
   final base = '/workout/days/$code';
   final d = await api.get(base);
   List<Map<String, dynamic>> list(Object? v) => [for (final x in (v as List? ?? const [])) x as Map<String, dynamic>];
@@ -269,6 +370,7 @@ Future<void> _playDay(ApiClient api, String code) async {
     'segments': {for (final s in segs) s: 'correct'},
   });
 
+  if (until == 'final_test') return;
   // S14: 정답 위치는 앱에 오지 않는다 → 0번을 고른다(점수와 무관하게 finish하면 S14 완료)
   final quiz = await api.post('$base/final-test');
   for (final item in list(quiz['items'])) {
