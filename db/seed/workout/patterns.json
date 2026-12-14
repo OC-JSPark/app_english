@@ -17,37 +17,37 @@
         "cue_en": "fine",
         "answer_en": "I'm fine.",
         "answer_ko": "저는 잘 지내요.",
-        "lexeme_code": "w0242"
+        "lexeme_code": "w0271"
       },
       {
         "cue_en": "busy",
         "answer_en": "I'm busy.",
         "answer_ko": "저는 바빠요.",
-        "lexeme_code": "w0089"
+        "lexeme_code": "w0114"
       },
       {
         "cue_en": "new here",
         "answer_en": "I'm new here.",
         "answer_ko": "저는 여기 처음이에요.",
-        "lexeme_code": "w0476"
+        "lexeme_code": "w0479"
       },
       {
         "cue_en": "glad",
         "answer_en": "I'm glad.",
         "answer_ko": "저는 기뻐요.",
-        "lexeme_code": "w0287"
+        "lexeme_code": "w0310"
       },
       {
         "cue_en": "sorry",
         "answer_en": "I'm sorry.",
         "answer_ko": "미안해요.",
-        "lexeme_code": "w0646"
+        "lexeme_code": "w0638"
       },
       {
         "cue_en": "free now",
         "answer_en": "I'm free now.",
         "answer_ko": "저 지금 시간 있어요.",
-        "lexeme_code": "w0266"
+        "lexeme_code": "w0294"
       }
     ]
   },
@@ -69,37 +69,37 @@
         "cue_en": "come in",
         "answer_en": "Please come in.",
         "answer_ko": "들어오세요.",
-        "lexeme_code": "w0143"
+        "lexeme_code": "w0168"
       },
       {
         "cue_en": "say it again",
         "answer_en": "Please say it again.",
         "answer_ko": "다시 말해 주세요.",
-        "lexeme_code": "w0009"
+        "lexeme_code": "w0012"
       },
       {
         "cue_en": "call me",
         "answer_en": "Please call me.",
         "answer_ko": "저한테 전화해 주세요.",
-        "lexeme_code": "w0098"
+        "lexeme_code": "w0121"
       },
       {
         "cue_en": "help me",
         "answer_en": "Please help me.",
         "answer_ko": "저 좀 도와주세요.",
-        "lexeme_code": "w0330"
+        "lexeme_code": "w0348"
       },
       {
         "cue_en": "speak slowly",
         "answer_en": "Please speak slowly.",
         "answer_ko": "천천히 말해 주세요.",
-        "lexeme_code": "w0650"
+        "lexeme_code": "w0644"
       },
       {
         "cue_en": "ask me",
         "answer_en": "Please ask me.",
         "answer_ko": "저한테 물어보세요.",
-        "lexeme_code": "w0030"
+        "lexeme_code": "w0042"
       }
     ]
   },
@@ -145,7 +145,7 @@
         "cue_en": "place",
         "answer_en": "This place is free.",
         "answer_ko": "이 자리는 비어 있어요.",
-        "lexeme_code": "w0533"
+        "lexeme_code": "w0532"
       }
     ]
   },
@@ -179,7 +179,7 @@
         "cue_en": "a big city",
         "answer_en": "I'm from a big city.",
         "answer_ko": "저는 대도시 출신이에요.",
-        "lexeme_code": "w0128"
+        "lexeme_code": "w0151"
       },
       {
         "cue_en": "a small town",
@@ -191,7 +191,7 @@
         "cue_en": "the same country",
         "answer_en": "I'm from the same country.",
         "answer_ko": "저도 같은 나라 출신이에요.",
-        "lexeme_code": "w0150"
+        "lexeme_code": "w0181"
       }
     ]
   },
@@ -213,19 +213,19 @@
         "cue_en": "an apartment",
         "answer_en": "I live in an apartment.",
         "answer_ko": "저는 아파트에 살아요.",
-        "lexeme_code": "w0024"
+        "lexeme_code": "w0034"
       },
       {
         "cue_en": "a small house",
         "answer_en": "I live in a small house.",
         "answer_ko": "저는 작은 집에 살아요.",
-        "lexeme_code": "w0349"
+        "lexeme_code": "w0367"
       },
       {
         "cue_en": "a big city",
         "answer_en": "I live in a big city.",
         "answer_ko": "저는 대도시에 살아요.",
-        "lexeme_code": "w0128"
+        "lexeme_code": "w0151"
       },
       {
         "cue_en": "Incheon",
@@ -237,13 +237,13 @@
         "cue_en": "this country",
         "answer_en": "I live in this country.",
         "answer_ko": "저는 이 나라에 살아요.",
-        "lexeme_code": "w0150"
+        "lexeme_code": "w0181"
       },
       {
         "cue_en": "a new place",
         "answer_en": "I live in a new place.",
         "answer_ko": "저는 새집에 살아요.",
-        "lexeme_code": "w0476"
+        "lexeme_code": "w0479"
       }
     ]
   },
@@ -265,31 +265,31 @@
         "cue_en": "teacher",
         "answer_en": "I'm a teacher.",
         "answer_ko": "저는 선생님이에요.",
-        "lexeme_code": "w0683"
+        "lexeme_code": null
       },
       {
         "cue_en": "student",
         "answer_en": "I'm a student.",
         "answer_ko": "저는 학생이에요.",
-        "lexeme_code": "w0664"
+        "lexeme_code": null
       },
       {
         "cue_en": "nurse",
         "answer_en": "I'm a nurse.",
         "answer_ko": "저는 간호사예요.",
-        "lexeme_code": "w0492"
+        "lexeme_code": "w0495"
       },
       {
         "cue_en": "doctor",
         "answer_en": "I'm a doctor.",
         "answer_ko": "저는 의사예요.",
-        "lexeme_code": "w0181"
+        "lexeme_code": "w0216"
       },
       {
         "cue_en": "engineer",
         "answer_en": "I'm an engineer.",
         "answer_ko": "저는 엔지니어예요.",
-        "lexeme_code": "w0209"
+        "lexeme_code": null
       }
     ]
   },
@@ -311,7 +311,7 @@
         "cue_en": "a school",
         "answer_en": "I work at a school.",
         "answer_ko": "저는 학교에서 일해요.",
-        "lexeme_code": "w0599"
+        "lexeme_code": "w0590"
       },
       {
         "cue_en": "a hospital",
@@ -323,13 +323,13 @@
         "cue_en": "an office",
         "answer_en": "I work at an office.",
         "answer_ko": "저는 사무실에서 일해요.",
-        "lexeme_code": "w0496"
+        "lexeme_code": "w0498"
       },
       {
         "cue_en": "a restaurant",
         "answer_en": "I work at a restaurant.",
         "answer_ko": "저는 식당에서 일해요.",
-        "lexeme_code": "w0573"
+        "lexeme_code": "w0566"
       },
       {
         "cue_en": "a big company",
@@ -341,7 +341,7 @@
         "cue_en": "home",
         "answer_en": "I work at home.",
         "answer_ko": "저는 집에서 일해요.",
-        "lexeme_code": "w0342"
+        "lexeme_code": "w0359"
       }
     ]
   },
@@ -363,7 +363,7 @@
         "cue_en": "my family",
         "answer_en": "I'm learning English for my family.",
         "answer_ko": "저는 가족을 위해 영어를 배우고 있어요.",
-        "lexeme_code": "w0225"
+        "lexeme_code": "w0255"
       },
       {
         "cue_en": "my future",
@@ -375,7 +375,7 @@
         "cue_en": "fun",
         "answer_en": "I'm learning English for fun.",
         "answer_ko": "저는 재미로 영어를 배우고 있어요.",
-        "lexeme_code": "w0274"
+        "lexeme_code": "w0301"
       },
       {
         "cue_en": "my trip",
@@ -387,13 +387,13 @@
         "cue_en": "my work",
         "answer_en": "I'm learning English for my work.",
         "answer_ko": "저는 업무 때문에 영어를 배우고 있어요.",
-        "lexeme_code": "w0787"
+        "lexeme_code": "w0789"
       },
       {
         "cue_en": "my class",
         "answer_en": "I'm learning English for my class.",
         "answer_ko": "저는 수업 때문에 영어를 배우고 있어요.",
-        "lexeme_code": "w0129"
+        "lexeme_code": "w0152"
       }
     ]
   },
@@ -415,37 +415,37 @@
         "cue_en": "study / day",
         "answer_en": "I study every day.",
         "answer_ko": "저는 매일 공부해요.",
-        "lexeme_code": "w0665"
+        "lexeme_code": "w0661"
       },
       {
         "cue_en": "practice / evening",
         "answer_en": "I practice every evening.",
         "answer_ko": "저는 매일 저녁 연습해요.",
-        "lexeme_code": "w0546"
+        "lexeme_code": "w0246"
       },
       {
         "cue_en": "work / day",
         "answer_en": "I work every day.",
         "answer_ko": "저는 매일 일해요.",
-        "lexeme_code": "w0787"
+        "lexeme_code": "w0789"
       },
       {
         "cue_en": "call my mom / week",
         "answer_en": "I call my mom every week.",
         "answer_ko": "저는 매주 엄마한테 전화해요.",
-        "lexeme_code": "w0098"
+        "lexeme_code": "w0121"
       },
       {
         "cue_en": "get up early / morning",
         "answer_en": "I get up early every morning.",
         "answer_ko": "저는 매일 아침 일찍 일어나요.",
-        "lexeme_code": "w0198"
+        "lexeme_code": "w0234"
       },
       {
         "cue_en": "meet my friends / weekend",
         "answer_en": "I meet my friends every weekend.",
         "answer_ko": "저는 주말마다 친구들을 만나요.",
-        "lexeme_code": "w0268"
+        "lexeme_code": "w0296"
       }
     ]
   },
@@ -467,19 +467,19 @@
         "cue_en": "study",
         "answer_en": "Let's study together.",
         "answer_ko": "같이 공부해요.",
-        "lexeme_code": "w0665"
+        "lexeme_code": "w0661"
       },
       {
         "cue_en": "learn English",
         "answer_en": "Let's learn English together.",
         "answer_ko": "같이 영어 배워요.",
-        "lexeme_code": "w0400"
+        "lexeme_code": "w0414"
       },
       {
         "cue_en": "go home",
         "answer_en": "Let's go home together.",
         "answer_ko": "같이 집에 가요.",
-        "lexeme_code": "w0342"
+        "lexeme_code": "w0359"
       },
       {
         "cue_en": "have lunch",
@@ -497,7 +497,7 @@
         "cue_en": "start",
         "answer_en": "Let's start together.",
         "answer_ko": "같이 시작해요.",
-        "lexeme_code": "w0656"
+        "lexeme_code": "w0652"
       }
     ]
   },
@@ -519,7 +519,7 @@
         "cue_en": "office number",
         "answer_en": "Here's my office number.",
         "answer_ko": "여기 제 사무실 번호예요.",
-        "lexeme_code": "w0491"
+        "lexeme_code": "w0494"
       },
       {
         "cue_en": "email address",
@@ -537,19 +537,19 @@
         "cue_en": "home address",
         "answer_en": "Here's my home address.",
         "answer_ko": "여기 제 집 주소예요.",
-        "lexeme_code": "w0342"
+        "lexeme_code": "w0359"
       },
       {
         "cue_en": "name",
         "answer_en": "Here's my name.",
         "answer_ko": "여기 제 이름이에요.",
-        "lexeme_code": "w0468"
+        "lexeme_code": "w0472"
       },
       {
         "cue_en": "new number",
         "answer_en": "Here's my new number.",
         "answer_ko": "여기 제 새 번호예요.",
-        "lexeme_code": "w0476"
+        "lexeme_code": "w0479"
       }
     ]
   },
@@ -571,37 +571,37 @@
         "cue_en": "two brothers",
         "answer_en": "I have two brothers.",
         "answer_ko": "저는 형제가 둘 있어요.",
-        "lexeme_code": "w0083"
+        "lexeme_code": "w0107"
       },
       {
         "cue_en": "a son",
         "answer_en": "I have a son.",
         "answer_ko": "저는 아들이 하나 있어요.",
-        "lexeme_code": "w0644"
+        "lexeme_code": "w0636"
       },
       {
         "cue_en": "a daughter",
         "answer_en": "I have a daughter.",
         "answer_ko": "저는 딸이 하나 있어요.",
-        "lexeme_code": "w0167"
+        "lexeme_code": "w0201"
       },
       {
         "cue_en": "three kids",
         "answer_en": "I have three kids.",
         "answer_ko": "저는 아이가 셋 있어요.",
-        "lexeme_code": "w0380"
+        "lexeme_code": "w0398"
       },
       {
         "cue_en": "a big family",
         "answer_en": "I have a big family.",
         "answer_ko": "저는 가족이 많아요.",
-        "lexeme_code": "w0063"
+        "lexeme_code": "w0080"
       },
       {
         "cue_en": "one cousin in Busan",
         "answer_en": "I have one cousin in Busan.",
         "answer_ko": "부산에 사촌이 한 명 있어요.",
-        "lexeme_code": "w0152"
+        "lexeme_code": "w0185"
       }
     ]
   },
@@ -623,31 +623,31 @@
         "cue_en": "teacher",
         "answer_en": "She's a teacher.",
         "answer_ko": "그녀는 선생님이에요.",
-        "lexeme_code": "w0683"
+        "lexeme_code": null
       },
       {
         "cue_en": "doctor",
         "answer_en": "She's a doctor.",
         "answer_ko": "그녀는 의사예요.",
-        "lexeme_code": "w0181"
+        "lexeme_code": "w0216"
       },
       {
         "cue_en": "engineer / he",
         "answer_en": "He's an engineer.",
         "answer_ko": "그는 엔지니어예요.",
-        "lexeme_code": "w0209"
+        "lexeme_code": null
       },
       {
         "cue_en": "student",
         "answer_en": "She's a student.",
         "answer_ko": "그녀는 학생이에요.",
-        "lexeme_code": "w0664"
+        "lexeme_code": null
       },
       {
         "cue_en": "cook / he",
         "answer_en": "He's a cook.",
         "answer_ko": "그는 요리사예요.",
-        "lexeme_code": "w0145"
+        "lexeme_code": "w0175"
       }
     ]
   },
@@ -669,31 +669,31 @@
         "cue_en": "a school",
         "answer_en": "She works at a school.",
         "answer_ko": "그녀는 학교에서 일해요.",
-        "lexeme_code": "w0599"
+        "lexeme_code": "w0590"
       },
       {
         "cue_en": "a bank",
         "answer_en": "She works at a bank.",
         "answer_ko": "그녀는 은행에서 일해요.",
-        "lexeme_code": "w0043"
+        "lexeme_code": "w0055"
       },
       {
         "cue_en": "a restaurant",
         "answer_en": "She works at a restaurant.",
         "answer_ko": "그녀는 식당에서 일해요.",
-        "lexeme_code": "w0573"
+        "lexeme_code": "w0566"
       },
       {
         "cue_en": "an office / he",
         "answer_en": "He works at an office.",
         "answer_ko": "그는 사무실에서 일해요.",
-        "lexeme_code": "w0496"
+        "lexeme_code": "w0498"
       },
       {
         "cue_en": "home / he",
         "answer_en": "He works at home.",
         "answer_ko": "그는 집에서 일해요.",
-        "lexeme_code": "w0342"
+        "lexeme_code": "w0359"
       }
     ]
   },
@@ -715,37 +715,37 @@
         "cue_en": "a husband",
         "answer_en": "She has a husband.",
         "answer_ko": "그녀는 남편이 있어요.",
-        "lexeme_code": "w0355"
+        "lexeme_code": "w0374"
       },
       {
         "cue_en": "a baby",
         "answer_en": "She has a baby.",
         "answer_ko": "그녀는 아기가 있어요.",
-        "lexeme_code": "w0035"
+        "lexeme_code": "w0047"
       },
       {
         "cue_en": "a lot of money / he",
         "answer_en": "He has a lot of money.",
         "answer_ko": "그는 돈이 많아요.",
-        "lexeme_code": "w0452"
+        "lexeme_code": "w0458"
       },
       {
         "cue_en": "a big house",
         "answer_en": "She has a big house.",
         "answer_ko": "그녀는 큰 집이 있어요.",
-        "lexeme_code": "w0349"
+        "lexeme_code": "w0367"
       },
       {
         "cue_en": "a problem / he",
         "answer_en": "He has a problem.",
         "answer_ko": "그에게 문제가 있어요.",
-        "lexeme_code": "w0553"
+        "lexeme_code": "w0546"
       },
       {
         "cue_en": "a wife and a son / he",
         "answer_en": "He has a wife and a son.",
         "answer_ko": "그는 아내와 아들이 있어요.",
-        "lexeme_code": "w0775"
+        "lexeme_code": "w0777"
       }
     ]
   },
@@ -773,25 +773,25 @@
         "cue_en": "a small town",
         "answer_en": "They live in a small town.",
         "answer_ko": "그들은 작은 마을에 살아요.",
-        "lexeme_code": "w0633"
+        "lexeme_code": "w0626"
       },
       {
         "cue_en": "the same city",
         "answer_en": "They live in the same city.",
         "answer_ko": "그들은 같은 도시에 살아요.",
-        "lexeme_code": "w0595"
+        "lexeme_code": "w0585"
       },
       {
         "cue_en": "a big house",
         "answer_en": "They live in a big house.",
         "answer_ko": "그들은 큰 집에 살아요.",
-        "lexeme_code": "w0063"
+        "lexeme_code": "w0080"
       },
       {
         "cue_en": "an apartment",
         "answer_en": "They live in an apartment.",
         "answer_ko": "그들은 아파트에 살아요.",
-        "lexeme_code": "w0024"
+        "lexeme_code": "w0034"
       }
     ]
   },
@@ -813,37 +813,37 @@
         "cue_en": "daughter / five",
         "answer_en": "My daughter is five.",
         "answer_ko": "제 딸은 다섯 살이에요.",
-        "lexeme_code": "w0167"
+        "lexeme_code": "w0201"
       },
       {
         "cue_en": "mother / sixty",
         "answer_en": "My mother is sixty.",
         "answer_ko": "어머니는 예순이세요.",
-        "lexeme_code": "w0458"
+        "lexeme_code": "w0463"
       },
       {
         "cue_en": "father / seventy",
         "answer_en": "My father is seventy.",
         "answer_ko": "아버지는 일흔이세요.",
-        "lexeme_code": "w0232"
+        "lexeme_code": "w0261"
       },
       {
         "cue_en": "baby / one",
         "answer_en": "My baby is one.",
         "answer_ko": "우리 아기는 한 살이에요.",
-        "lexeme_code": "w0035"
+        "lexeme_code": "w0047"
       },
       {
         "cue_en": "brother / four years younger",
         "answer_en": "My brother is four years younger.",
         "answer_ko": "남동생은 저보다 네 살 어려요.",
-        "lexeme_code": "w0264"
+        "lexeme_code": "w0292"
       },
       {
         "cue_en": "sister / two years older",
         "answer_en": "My sister is two years older.",
         "answer_ko": "누나는 저보다 두 살 많아요.",
-        "lexeme_code": "w0733"
+        "lexeme_code": "w0732"
       }
     ]
   },
@@ -865,19 +865,19 @@
         "cue_en": "hungry",
         "answer_en": "You must be hungry.",
         "answer_ko": "배고프겠어요.",
-        "lexeme_code": "w0352"
+        "lexeme_code": null
       },
       {
         "cue_en": "busy",
         "answer_en": "You must be busy.",
         "answer_ko": "바쁘겠어요.",
-        "lexeme_code": "w0089"
+        "lexeme_code": "w0114"
       },
       {
         "cue_en": "happy",
         "answer_en": "You must be happy.",
         "answer_ko": "기쁘겠어요.",
-        "lexeme_code": "w0317"
+        "lexeme_code": "w0336"
       },
       {
         "cue_en": "very proud",
@@ -889,7 +889,7 @@
         "cue_en": "a good uncle",
         "answer_en": "You must be a good uncle.",
         "answer_ko": "좋은 삼촌이겠네요.",
-        "lexeme_code": "w0737"
+        "lexeme_code": "w0736"
       }
     ]
   },
@@ -911,25 +911,25 @@
         "cue_en": "my uncle / year",
         "answer_en": "I visit my uncle every year.",
         "answer_ko": "저는 매년 삼촌을 찾아뵈어요.",
-        "lexeme_code": "w0737"
+        "lexeme_code": "w0736"
       },
       {
         "cue_en": "my sister / week",
         "answer_en": "I visit my sister every week.",
         "answer_ko": "저는 매주 언니(누나) 집에 가요.",
-        "lexeme_code": "w0625"
+        "lexeme_code": "w0615"
       },
       {
         "cue_en": "my cousin / summer",
         "answer_en": "I visit my cousin every summer.",
         "answer_ko": "저는 여름마다 사촌을 만나러 가요.",
-        "lexeme_code": "w0152"
+        "lexeme_code": "w0185"
       },
       {
         "cue_en": "my mom / weekend",
         "answer_en": "I visit my mom every weekend.",
         "answer_ko": "저는 주말마다 엄마를 뵈러 가요.",
-        "lexeme_code": "w0451"
+        "lexeme_code": "w0745"
       },
       {
         "cue_en": "my grandmother / month",
@@ -957,31 +957,31 @@
         "cue_en": "eat lunch",
         "answer_en": "We eat lunch together.",
         "answer_ko": "우리는 같이 점심을 먹어요.",
-        "lexeme_code": "w0425"
+        "lexeme_code": "w0435"
       },
       {
         "cue_en": "watch movies",
         "answer_en": "We watch movies together.",
         "answer_ko": "우리는 같이 영화를 봐요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "cook",
         "answer_en": "We cook together.",
         "answer_ko": "우리는 같이 요리해요.",
-        "lexeme_code": "w0145"
+        "lexeme_code": "w0175"
       },
       {
         "cue_en": "play games",
         "answer_en": "We play games together.",
         "answer_ko": "우리는 같이 게임을 해요.",
-        "lexeme_code": "w0277"
+        "lexeme_code": "w0303"
       },
       {
         "cue_en": "drink coffee",
         "answer_en": "We drink coffee together.",
         "answer_ko": "우리는 같이 커피를 마셔요.",
-        "lexeme_code": "w0139"
+        "lexeme_code": "w0163"
       }
     ]
   },
@@ -1003,37 +1003,37 @@
         "cue_en": "have lunch / noon",
         "answer_en": "I have lunch at noon.",
         "answer_ko": "저는 열두 시에 점심을 먹어요.",
-        "lexeme_code": "w0425"
+        "lexeme_code": "w0435"
       },
       {
         "cue_en": "leave home / eight",
         "answer_en": "I leave home at eight.",
         "answer_ko": "저는 여덟 시에 집을 나서요.",
-        "lexeme_code": "w0342"
+        "lexeme_code": "w0359"
       },
       {
         "cue_en": "start work / nine",
         "answer_en": "I start work at nine.",
         "answer_ko": "저는 아홉 시에 일을 시작해요.",
-        "lexeme_code": "w0656"
+        "lexeme_code": "w0652"
       },
       {
         "cue_en": "go to bed / eleven",
         "answer_en": "I go to bed at eleven.",
         "answer_ko": "저는 열한 시에 자요.",
-        "lexeme_code": "w0053"
+        "lexeme_code": "w0068"
       },
       {
         "cue_en": "finish work / six",
         "answer_en": "I finish work at six.",
         "answer_ko": "저는 여섯 시에 일이 끝나요.",
-        "lexeme_code": "w0244"
+        "lexeme_code": "w0273"
       },
       {
         "cue_en": "have dinner / seven",
         "answer_en": "I have dinner at seven.",
         "answer_ko": "저는 일곱 시에 저녁을 먹어요.",
-        "lexeme_code": "w0177"
+        "lexeme_code": "w0213"
       }
     ]
   },
@@ -1055,7 +1055,7 @@
         "cue_en": "the subway",
         "answer_en": "I take the subway.",
         "answer_ko": "저는 지하철을 타요.",
-        "lexeme_code": "w0666"
+        "lexeme_code": "w0663"
       },
       {
         "cue_en": "a taxi",
@@ -1067,19 +1067,19 @@
         "cue_en": "the train",
         "answer_en": "I take the train.",
         "answer_ko": "저는 기차를 타요.",
-        "lexeme_code": "w0722"
+        "lexeme_code": "w0718"
       },
       {
         "cue_en": "the bus to work",
         "answer_en": "I take the bus to work.",
         "answer_ko": "저는 버스를 타고 출근해요.",
-        "lexeme_code": "w0088"
+        "lexeme_code": "w0112"
       },
       {
         "cue_en": "the first train",
         "answer_en": "I take the first train.",
         "answer_ko": "저는 첫차를 타요.",
-        "lexeme_code": "w0246"
+        "lexeme_code": "w0275"
       }
     ]
   },
@@ -1101,31 +1101,31 @@
         "cue_en": "ten minutes",
         "answer_en": "It takes about ten minutes.",
         "answer_ko": "10분쯤 걸려요.",
-        "lexeme_code": "w0688"
+        "lexeme_code": "w0682"
       },
       {
         "cue_en": "an hour",
         "answer_en": "It takes about an hour.",
         "answer_ko": "한 시간쯤 걸려요.",
-        "lexeme_code": "w0348"
+        "lexeme_code": "w0366"
       },
       {
         "cue_en": "half an hour",
         "answer_en": "It takes about half an hour.",
         "answer_ko": "30분쯤 걸려요.",
-        "lexeme_code": "w0313"
+        "lexeme_code": "w0366"
       },
       {
         "cue_en": "twenty minutes",
         "answer_en": "It takes about twenty minutes.",
         "answer_ko": "20분쯤 걸려요.",
-        "lexeme_code": "w0447"
+        "lexeme_code": "w0727"
       },
       {
         "cue_en": "two hours",
         "answer_en": "It takes about two hours.",
         "answer_ko": "두 시간쯤 걸려요.",
-        "lexeme_code": "w0733"
+        "lexeme_code": "w0732"
       }
     ]
   },
@@ -1147,7 +1147,7 @@
         "cue_en": "cook dinner",
         "answer_en": "Sometimes I cook dinner.",
         "answer_ko": "가끔 저녁을 요리해요.",
-        "lexeme_code": "w0145"
+        "lexeme_code": "w0175"
       },
       {
         "cue_en": "walk to work",
@@ -1159,19 +1159,19 @@
         "cue_en": "eat lunch at my desk",
         "answer_en": "Sometimes I eat lunch at my desk.",
         "answer_ko": "가끔 책상에서 점심을 먹어요.",
-        "lexeme_code": "w0202"
+        "lexeme_code": "w0237"
       },
       {
         "cue_en": "get home late",
         "answer_en": "Sometimes I get home late.",
         "answer_ko": "가끔 집에 늦게 들어가요.",
-        "lexeme_code": "w0395"
+        "lexeme_code": "w0412"
       },
       {
         "cue_en": "run in the morning",
         "answer_en": "Sometimes I run in the morning.",
         "answer_ko": "가끔 아침에 달리기를 해요.",
-        "lexeme_code": "w0590"
+        "lexeme_code": "w0579"
       }
     ]
   },
@@ -1199,25 +1199,25 @@
         "cue_en": "drink coffee / start work",
         "answer_en": "I drink coffee before I start work.",
         "answer_ko": "저는 일 시작하기 전에 커피를 마셔요.",
-        "lexeme_code": "w0139"
+        "lexeme_code": "w0163"
       },
       {
         "cue_en": "eat breakfast / leave home",
         "answer_en": "I eat breakfast before I leave home.",
         "answer_ko": "저는 집을 나서기 전에 아침을 먹어요.",
-        "lexeme_code": "w0079"
+        "lexeme_code": "w0103"
       },
       {
         "cue_en": "take a shower / eat",
         "answer_en": "I take a shower before I eat.",
         "answer_ko": "저는 밥 먹기 전에 샤워해요.",
-        "lexeme_code": "w0621"
+        "lexeme_code": "w0671"
       },
       {
         "cue_en": "watch the news / sleep",
         "answer_en": "I watch the news before I sleep.",
         "answer_ko": "저는 자기 전에 뉴스를 봐요.",
-        "lexeme_code": "w0477"
+        "lexeme_code": "w0480"
       }
     ]
   },
@@ -1245,13 +1245,13 @@
         "cue_en": "movies",
         "answer_en": "I watch movies.",
         "answer_ko": "저는 영화를 봐요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "soccer games",
         "answer_en": "I watch soccer games.",
         "answer_ko": "저는 축구 경기를 봐요.",
-        "lexeme_code": "w0640"
+        "lexeme_code": "w0631"
       },
       {
         "cue_en": "videos on my phone",
@@ -1263,7 +1263,7 @@
         "cue_en": "the news at night",
         "answer_en": "I watch the news at night.",
         "answer_ko": "저는 밤에 뉴스를 봐요.",
-        "lexeme_code": "w0481"
+        "lexeme_code": "w0484"
       }
     ]
   },
@@ -1285,31 +1285,31 @@
         "cue_en": "happy",
         "answer_en": "You always look happy.",
         "answer_ko": "늘 행복해 보여요.",
-        "lexeme_code": "w0317"
+        "lexeme_code": "w0336"
       },
       {
         "cue_en": "tired",
         "answer_en": "You always look tired.",
         "answer_ko": "늘 피곤해 보여요.",
-        "lexeme_code": "w0708"
+        "lexeme_code": "w0704"
       },
       {
         "cue_en": "young",
         "answer_en": "You always look young.",
         "answer_ko": "늘 젊어 보여요.",
-        "lexeme_code": "w0797"
+        "lexeme_code": "w0799"
       },
       {
         "cue_en": "great",
         "answer_en": "You always look great.",
         "answer_ko": "늘 멋져 보여요.",
-        "lexeme_code": "w0303"
+        "lexeme_code": "w0322"
       },
       {
         "cue_en": "hungry",
         "answer_en": "You always look hungry.",
         "answer_ko": "늘 배고파 보여요.",
-        "lexeme_code": "w0352"
+        "lexeme_code": null
       }
     ]
   },
@@ -1331,31 +1331,31 @@
         "cue_en": "study / evening",
         "answer_en": "I study in the evening.",
         "answer_ko": "저는 저녁에 공부해요.",
-        "lexeme_code": "w0214"
+        "lexeme_code": "w0246"
       },
       {
         "cue_en": "take a walk / afternoon",
         "answer_en": "I take a walk in the afternoon.",
         "answer_ko": "저는 오후에 산책해요.",
-        "lexeme_code": "w0008"
+        "lexeme_code": "w0011"
       },
       {
         "cue_en": "drink coffee / morning",
         "answer_en": "I drink coffee in the morning.",
         "answer_ko": "저는 아침에 커피를 마셔요.",
-        "lexeme_code": "w0191"
+        "lexeme_code": "w0226"
       },
       {
         "cue_en": "read / evening",
         "answer_en": "I read in the evening.",
         "answer_ko": "저는 저녁에 책을 읽어요.",
-        "lexeme_code": "w0568"
+        "lexeme_code": "w0561"
       },
       {
         "cue_en": "work / afternoon",
         "answer_en": "I work in the afternoon.",
         "answer_ko": "저는 오후에 일해요.",
-        "lexeme_code": "w0787"
+        "lexeme_code": "w0789"
       }
     ]
   },
@@ -1377,31 +1377,31 @@
         "cue_en": "go hiking / Sunday",
         "answer_en": "I go hiking on Sunday.",
         "answer_ko": "저는 일요일에 등산을 가요.",
-        "lexeme_code": "w0335"
+        "lexeme_code": "w0352"
       },
       {
         "cue_en": "watch a movie / Friday",
         "answer_en": "I watch a movie on Friday.",
         "answer_ko": "저는 금요일에 영화를 봐요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "meet my friends / weekends",
         "answer_en": "I meet my friends on weekends.",
         "answer_ko": "저는 주말에 친구들을 만나요.",
-        "lexeme_code": "w0763"
+        "lexeme_code": "w0765"
       },
       {
         "cue_en": "clean my room / Saturday",
         "answer_en": "I clean my room on Saturday.",
         "answer_ko": "저는 토요일에 방을 청소해요.",
-        "lexeme_code": "w0131"
+        "lexeme_code": "w0153"
       },
       {
         "cue_en": "play tennis / Sunday",
         "answer_en": "I play tennis on Sunday.",
         "answer_ko": "저는 일요일에 테니스를 쳐요.",
-        "lexeme_code": "w0537"
+        "lexeme_code": "w0535"
       }
     ]
   },
@@ -1423,31 +1423,31 @@
         "cue_en": "singing",
         "answer_en": "I enjoy singing.",
         "answer_ko": "저는 노래하는 걸 즐겨요.",
-        "lexeme_code": "w0624"
+        "lexeme_code": "w0614"
       },
       {
         "cue_en": "dancing",
         "answer_en": "I enjoy dancing.",
         "answer_ko": "저는 춤추는 걸 즐겨요.",
-        "lexeme_code": "w0163"
+        "lexeme_code": "w0197"
       },
       {
         "cue_en": "playing games",
         "answer_en": "I enjoy playing games.",
         "answer_ko": "저는 게임하는 걸 즐겨요.",
-        "lexeme_code": "w0277"
+        "lexeme_code": "w0303"
       },
       {
         "cue_en": "watching movies",
         "answer_en": "I enjoy watching movies.",
         "answer_ko": "저는 영화 보는 걸 즐겨요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "reading books",
         "answer_en": "I enjoy reading books.",
         "answer_ko": "저는 책 읽는 걸 즐겨요.",
-        "lexeme_code": "w0568"
+        "lexeme_code": "w0561"
       }
     ]
   },
@@ -1469,19 +1469,19 @@
         "cue_en": "playing the guitar",
         "answer_en": "I like playing the guitar.",
         "answer_ko": "저는 기타 치는 걸 좋아해요.",
-        "lexeme_code": "w0309"
+        "lexeme_code": "w0328"
       },
       {
         "cue_en": "watching soccer",
         "answer_en": "I like watching soccer.",
         "answer_ko": "저는 축구 보는 걸 좋아해요.",
-        "lexeme_code": "w0640"
+        "lexeme_code": "w0631"
       },
       {
         "cue_en": "listening to music",
         "answer_en": "I like listening to music.",
         "answer_ko": "저는 음악 듣는 걸 좋아해요.",
-        "lexeme_code": "w0466"
+        "lexeme_code": "w0470"
       },
       {
         "cue_en": "taking pictures",
@@ -1493,7 +1493,7 @@
         "cue_en": "trying new food",
         "answer_en": "I like trying new food.",
         "answer_ko": "저는 새로운 음식을 먹어 보는 걸 좋아해요.",
-        "lexeme_code": "w0728"
+        "lexeme_code": "w0724"
       }
     ]
   },
@@ -1515,31 +1515,31 @@
         "cue_en": "sport / soccer",
         "answer_en": "My favorite sport is soccer.",
         "answer_ko": "제가 제일 좋아하는 운동은 축구예요.",
-        "lexeme_code": "w0653"
+        "lexeme_code": "w0647"
       },
       {
         "cue_en": "season / autumn",
         "answer_en": "My favorite season is autumn.",
         "answer_ko": "제가 제일 좋아하는 계절은 가을이에요.",
-        "lexeme_code": "w0604"
+        "lexeme_code": "w0595"
       },
       {
         "cue_en": "color / blue",
         "answer_en": "My favorite color is blue.",
         "answer_ko": "제가 제일 좋아하는 색은 파란색이에요.",
-        "lexeme_code": "w0142"
+        "lexeme_code": "w0167"
       },
       {
         "cue_en": "game / chess",
         "answer_en": "My favorite game is chess.",
         "answer_ko": "제가 제일 좋아하는 게임은 체스예요.",
-        "lexeme_code": "w0277"
+        "lexeme_code": "w0303"
       },
       {
         "cue_en": "day / Friday",
         "answer_en": "My favorite day is Friday.",
         "answer_ko": "제가 제일 좋아하는 요일은 금요일이에요.",
-        "lexeme_code": "w0168"
+        "lexeme_code": "w0202"
       }
     ]
   },
@@ -1561,31 +1561,31 @@
         "cue_en": "learn the guitar",
         "answer_en": "I want to learn the guitar.",
         "answer_ko": "기타를 배우고 싶어요.",
-        "lexeme_code": "w0400"
+        "lexeme_code": "w0414"
       },
       {
         "cue_en": "play tennis",
         "answer_en": "I want to play tennis.",
         "answer_ko": "테니스를 치고 싶어요.",
-        "lexeme_code": "w0537"
+        "lexeme_code": "w0535"
       },
       {
         "cue_en": "cook for my friends",
         "answer_en": "I want to cook for my friends.",
         "answer_ko": "친구들에게 요리를 해 주고 싶어요.",
-        "lexeme_code": "w0145"
+        "lexeme_code": "w0175"
       },
       {
         "cue_en": "sing a Korean song",
         "answer_en": "I want to sing a Korean song.",
         "answer_ko": "한국 노래를 부르고 싶어요.",
-        "lexeme_code": "w0624"
+        "lexeme_code": "w0614"
       },
       {
         "cue_en": "go to a party",
         "answer_en": "I want to go to a party.",
         "answer_ko": "파티에 가고 싶어요.",
-        "lexeme_code": "w0517"
+        "lexeme_code": "w0519"
       }
     ]
   },
@@ -1607,31 +1607,31 @@
         "cue_en": "Korean music",
         "answer_en": "I like Korean music.",
         "answer_ko": "저는 한국 음악을 좋아해요.",
-        "lexeme_code": "w0466"
+        "lexeme_code": "w0470"
       },
       {
         "cue_en": "old movies",
         "answer_en": "I like old movies.",
         "answer_ko": "저는 옛날 영화를 좋아해요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "sports",
         "answer_en": "I like sports.",
         "answer_ko": "저는 운동을 좋아해요.",
-        "lexeme_code": "w0653"
+        "lexeme_code": "w0647"
       },
       {
         "cue_en": "parties",
         "answer_en": "I like parties.",
         "answer_ko": "저는 파티를 좋아해요.",
-        "lexeme_code": "w0517"
+        "lexeme_code": "w0519"
       },
       {
         "cue_en": "sweet food",
         "answer_en": "I like sweet food.",
         "answer_ko": "저는 단 음식을 좋아해요.",
-        "lexeme_code": "w0256"
+        "lexeme_code": "w0283"
       }
     ]
   },
@@ -1653,31 +1653,31 @@
         "cue_en": "the movies",
         "answer_en": "Let's go to the movies together.",
         "answer_ko": "같이 영화 보러 가요.",
-        "lexeme_code": "w0463"
+        "lexeme_code": "w0468"
       },
       {
         "cue_en": "the park",
         "answer_en": "Let's go to the park together.",
         "answer_ko": "같이 공원에 가요.",
-        "lexeme_code": "w0515"
+        "lexeme_code": "w0516"
       },
       {
         "cue_en": "a restaurant",
         "answer_en": "Let's go to a restaurant together.",
         "answer_ko": "같이 식당에 가요.",
-        "lexeme_code": "w0573"
+        "lexeme_code": "w0566"
       },
       {
         "cue_en": "the beach",
         "answer_en": "Let's go to the beach together.",
         "answer_ko": "같이 해변에 가요.",
-        "lexeme_code": "w0048"
+        "lexeme_code": "w0063"
       },
       {
         "cue_en": "a party",
         "answer_en": "Let's go to a party together.",
         "answer_ko": "같이 파티에 가요.",
-        "lexeme_code": "w0517"
+        "lexeme_code": "w0519"
       }
     ]
   },
@@ -1699,31 +1699,31 @@
         "cue_en": "great",
         "answer_en": "That sounds great!",
         "answer_ko": "좋네요!",
-        "lexeme_code": "w0303"
+        "lexeme_code": "w0322"
       },
       {
         "cue_en": "good",
         "answer_en": "That sounds good!",
         "answer_ko": "좋아요!",
-        "lexeme_code": "w0295"
+        "lexeme_code": "w0316"
       },
       {
         "cue_en": "hard",
         "answer_en": "That sounds hard!",
         "answer_ko": "어렵겠네요!",
-        "lexeme_code": "w0318"
+        "lexeme_code": "w0337"
       },
       {
         "cue_en": "easy",
         "answer_en": "That sounds easy!",
         "answer_ko": "쉽겠네요!",
-        "lexeme_code": "w0201"
+        "lexeme_code": "w0639"
       },
       {
         "cue_en": "wonderful",
         "answer_en": "That sounds wonderful!",
         "answer_ko": "정말 멋지네요!",
-        "lexeme_code": "w0784"
+        "lexeme_code": "w0639"
       }
     ]
   }
