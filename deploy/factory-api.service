@@ -1,0 +1,30 @@
+# 앱 공장 API 서버 (운영용 systemd 서비스)
+# - 설치: deploy/install-services.sh 가 @USER@, @REPO@ 를 이 PC 값으로 바꿔 /etc/systemd/system/ 에 복사한다.
+# - 127.0.0.1(이 PC 안)에서만 받는다. 인터넷 요청은 Cloudflare Tunnel(cloudflared)이 이 PC 안에서 전달한다.
+# - 로그 보기: journalctl -u factory-api -f
+[Unit]
+Description=App Factory API (FastAPI, 127.0.0.1:8080)
+# DB(docker 컨테이너)가 먼저 떠 있어야 한다. 컨테이너는 docker-compose.yml의 restart: unless-stopped 로 자동 시작된다.
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+# DB 컨테이너가 늦게 뜨면 몇 번 실패할 수 있으니 재시작 횟수 제한을 두지 않는다
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@REPO@/backend
+# 운영 모드(fastapi run): 자동 재시작(reload) 없음, 작업자 2개.
+# --proxy-headers + --forwarded-allow-ips 127.0.0.1: 같은 PC의 cloudflared가 넘겨 주는
+# X-Forwarded-For/Proto 를 믿고 실제 접속자 IP·https 를 인식한다(그 외 주소가 보낸 값은 무시).
+ExecStart=@REPO@/.venv/bin/fastapi run app/main.py --host 127.0.0.1 --port 8080 --workers 2 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=5s
+
+# 기본 보안 옵션
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

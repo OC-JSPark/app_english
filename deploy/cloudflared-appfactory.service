@@ -1,0 +1,18 @@
+# (선택) 앱 공장 전용 Cloudflare Tunnel 서비스.
+# 이 PC에는 이미 다른 터널용 cloudflared.service 가 있을 수 있다. 그 터널에 경로만 추가하면 이 파일은 필요 없다.
+# 따로 터널을 만들 때만 사용: 토큰은 /etc/cloudflared/appfactory.token 파일에 토큰 문자열만 한 줄로 둔다(root 소유, 권한 600, git에 올리지 않음).
+# 참고: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/cloudflared-parameters/run-parameters/
+[Unit]
+Description=cloudflared tunnel for App Factory
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+TimeoutStartSec=15
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run --token-file /etc/cloudflared/appfactory.token
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

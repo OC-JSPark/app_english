@@ -1,0 +1,11 @@
+# 매일 새벽 4시(이 PC 시각)에 DB 백업. PC가 꺼져 있었으면 켜진 뒤 한 번 실행(Persistent).
+[Unit]
+Description=Daily App Factory DB backup
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

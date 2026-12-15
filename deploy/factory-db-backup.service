@@ -1,0 +1,11 @@
+# 앱 공장 DB 백업 1회 실행 (factory-db-backup.timer 가 매일 부른다)
+# 수동 실행: sudo systemctl start factory-db-backup   /  결과: journalctl -u factory-db-backup
+[Unit]
+Description=App Factory DB backup (pg_dump)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=@USER@
+ExecStart=@REPO@/deploy/backup-db.sh

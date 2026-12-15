@@ -40,6 +40,8 @@ app_english/
 │  ├─ seed/<app>/          앱 콘텐츠 시드(JSON). seed_loader.py가 검증 후 적재 (workout: + interview_questions.json)
 │  ├─ seed_loader.py       시드 검증·적재기 (melos run db:seed)
 │  └─ tests/               DB 보안·함수 테스트 (fixtures/ = 테스트용 최소 시드)
+├─ deploy/             운영 서버용 systemd 서비스(factory-api, DB 백업 타이머, 선택: 전용 cloudflared)·백업 스크립트
+├─ install.md          새 PC 설치 + 운영 서버(이 PC, Cloudflare Tunnel) 구축·백업·업데이트 안내서
 └─ docs/               PRD.md(workout 기획서), workout-api.md(API 예시), 개인정보처리방침 등
 ```
 
@@ -90,6 +92,8 @@ app_english/
 | `melos run db:test` | DB 보안·함수 테스트 (RLS·권한·새 표 자동 잠금·앱 규칙) |
 | `melos run api:dev` | API 서버 실행 (http://localhost:8080, 문서: /docs) |
 | `melos run api:test` | 서버 테스트 (DB가 떠 있으면 회원가입~로그아웃 전체 흐름까지) |
+
+운영 서버(이 PC + Cloudflare Tunnel + 도메인)·백업·업데이트·새 PC 설치는 **`install.md`** 를 따른다(운영 API는 systemd `factory-api`가 127.0.0.1:8080에서 실행 — 켜져 있으면 `api:dev`와 포트가 겹친다).
 
 처음 세팅 순서: `cp db/.env.example db/.env`(비밀번호 수정) → `cp backend/.env.example backend/.env`(`openssl rand -hex 32`로 JWT_SECRET) → `cp apps/workout/.env.example apps/workout/.env` → `melos run setup` → `melos run db:up` → `melos run db:migrate` → `melos run db:seed` → `melos run api:dev` → `melos run emulator` → `melos run workout:run`
 
