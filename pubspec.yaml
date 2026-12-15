@@ -74,6 +74,11 @@ melos:
       # PATH 앞에 Android SDK의 CMake를 둔다 (다른 도구의 가짜 cmake가 잡혀 빌드가 깨지는 것 방지)
       run: cd apps/workout && PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH" flutter run --dart-define-from-file=.env
 
+    workout:build:
+      description: 'workout 설치 파일 만들기 → dist/. 예) melos run workout:build -- example.com both  (apk|aab|both, 기본 apk) / LAN 시험용: -- --lan 192.168.0.10 / 미리보기: 끝에 --dry-run'
+      # 인자는 스크립트 뒤에 그대로 붙는다 (db:new와 같은 방식). 자세한 설명: install.md 2절·6절
+      run: deploy/build-app.sh
+
     emulator:
       description: 안드로이드 에뮬레이터(factory_pixel) 실행 (소프트웨어 그래픽 — 이 PC의 GPU에서 꺼지는 문제 회피)
       run: setsid nohup $HOME/Android/Sdk/emulator/emulator -avd factory_pixel -gpu swiftshader_indirect -no-snapshot-save -no-audio >/dev/null 2>&1 < /dev/null &

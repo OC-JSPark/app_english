@@ -9,7 +9,7 @@ plugins {
 
 // 출시 서명: android/key.properties(비밀값, git에 안 올림)가 있으면 그 업로드 키로 서명한다.
 // 없으면 디버그 키로 서명한다 → 로컬 테스트용 release 빌드는 되지만 Google Play에는 올릴 수 없다.
-// 공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app (install.md 5절)
+// 공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app (install.md 6-2절)
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 val hasReleaseKey = keystorePropertiesFile.exists()
@@ -71,7 +71,7 @@ android {
             } else {
                 logger.warn(
                     "경고: android/key.properties가 없어 release 빌드를 디버그 키로 서명합니다. " +
-                        "Google Play에 올릴 수 없습니다. (install.md 5절 참고)",
+                        "Google Play에 올릴 수 없습니다. (install.md 6-2절 참고)",
                 )
                 signingConfig = signingConfigs.getByName("debug")
             }

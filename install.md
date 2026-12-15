@@ -2,7 +2,12 @@
 
 이 문서는 **개발자가 아니어도** 순서대로 따라 하면 되도록 썼다.
 회색 상자 안의 명령은 터미널(Ctrl+Alt+T)에 **그대로 복사해 붙여 넣고 Enter**를 누르면 된다.
-각 단계 끝의 **"확인"** 을 해 보고, 예상과 다르면 맨 아래 [7. 문제 해결](#7-문제-해결)을 본다.
+각 단계 끝의 **"확인"** 을 해 보고, 예상과 다르면 맨 아래 [8. 문제 해결](#8-문제-해결)을 본다.
+
+> **이 문서는 웹사이트를 만드는 안내가 아니다.**
+> 만드는 것은 **안드로이드 휴대폰에 설치하는 앱(APK 파일)** 과, 그 앱이 인터넷으로 접속하는 **서버(이 PC)** 다.
+> 중간에 Cloudflare 웹사이트(대시보드)에 들어가는 단계가 있지만, 그건 **처음 설정할 때 한 번만** 쓰는 관리 화면이다.
+> 앱 사용자는 웹 화면을 전혀 보지 않는다. 휴대폰 앱만 쓴다.
 
 > 문서 안의 `example.com`은 **내가 산 도메인**으로 바꿔 읽는다. (예: `myenglish.com`이면 `api.example.com` → `api.myenglish.com`)
 > 경로 `~/src_claude/app_english`는 이 저장소 위치다. 다른 곳에 받았다면 그 경로로 바꾼다.
@@ -11,27 +16,62 @@
 
 ---
 
-## 1. 전체 그림
+## 1. 전체 구조 — 무엇이 어디서 돌아가나
 
 ```
-[휴대폰 앱]
-   │  https://api.example.com/v1/...   (HTTPS 암호화)
-   ▼
-[Cloudflare]  ← 도메인·인증서(HTTPS)·보안(요청 횟수 제한 등)을 맡는 회사
-   │  Cloudflare Tunnel (이 PC가 먼저 Cloudflare에 바깥으로 연결해 둔 통로)
-   ▼
-[이 PC]  cloudflared 프로그램
-   │  http://localhost:8080   (PC 안에서만)
-   ▼
-[이 PC]  API 서버 (FastAPI, 127.0.0.1:8080)  ← systemd 서비스 factory-api
-   │  127.0.0.1:54329
-   ▼
-[이 PC]  데이터베이스 PostgreSQL 16 (docker 컨테이너 app_factory_postgres)
+ ┌───────────────────────────────┐
+ │ 휴대폰 (안드로이드)            │
+ │  workout 앱  ← APK 파일로 설치 │
+ │  · 녹음 파일은 여기에만 저장   │──── 개인정보처리방침·계정 삭제 안내 열기 ───▶ GitHub Pages
+ └──────────────┬────────────────┘     (https://oc-jspark.github.io/app_english/…, 무료 정적 문서)
+                │ https://api.example.com/v1/...   (HTTPS = 암호화된 인터넷 통신)
+                ▼
+ ┌───────────────────────────────┐
+ │ Cloudflare (인터넷 회사)       │  도메인 주인 확인, HTTPS 인증서, 공격 막기(요청 횟수 제한 등)
+ │  "api.example.com" 입구        │
+ └──────────────┬────────────────┘
+                │ Cloudflare Tunnel  — 이 PC가 먼저 Cloudflare 쪽으로 "나가는" 통로를 열어 두고,
+                │                      요청은 그 통로를 거꾸로 타고 들어온다 (공유기 설정 필요 없음)
+ ═══════════════╪══════════════════ 여기부터 이 PC 안 ═══════════════════════════
+                ▼
+   cloudflared 프로그램 (터널 담당, systemd 서비스)
+                │ http://localhost:8080   (PC 안에서만)
+                ▼
+   API 서버 FastAPI  127.0.0.1:8080   (systemd 서비스 factory-api, 부팅 시 자동 시작)
+                │ 127.0.0.1:54329   (PC 안에서만)
+                ▼
+   데이터베이스 PostgreSQL 16  (docker 컨테이너 app_factory_postgres, 매일 새벽 4시 백업)
 ```
 
-- **공유기 포트포워딩·고정 IP가 필요 없다.** 이 PC가 Cloudflare 쪽으로 **나가는** 연결만 만들기 때문이다.
-  그래서 방화벽은 "들어오는 연결 전부 막기"로 둬도 된다.
-- API 서버와 DB는 **이 PC 안(127.0.0.1)에서만** 접속을 받는다. 인터넷에서 직접 들어올 수 없다.
+**휴대폰** — 사용자는 앱(APK)을 설치해 쓴다. 앱 안에는 "서버 주소는 `https://api.example.com`"이라는 정보가 빌드할 때 들어간다(6절).
+앱이 로그인·학습 기록 저장 같은 일을 할 때마다 이 주소로 요청을 보낸다.
+**말하기 연습 녹음 파일은 휴대폰 안에만 저장**되고 서버로 보내지 않는다(서버에는 녹음 길이·시각 같은 정보만 간다).
+로그인 정보(토큰)도 휴대폰의 보안 저장소에 둔다.
+
+**Cloudflare** — 도메인(`example.com`)을 사고, `api.example.com`으로 온 요청을 이 PC로 넘겨 주는 회사다.
+HTTPS 인증서를 무료로 붙여 주고, 비밀번호 마구 대입 같은 공격을 앞에서 막는다.
+이 PC는 Cloudflare Tunnel로 Cloudflare에 **먼저 연결해 두기만** 하므로, 공유기 포트포워딩·고정 IP가 필요 없고 방화벽은 "들어오는 연결 전부 막기"로 둬도 된다.
+
+**이 PC** — 실제 서버다. cloudflared(터널), API 서버(FastAPI), 데이터베이스(PostgreSQL, docker)가 모두 여기서 24시간 돈다.
+API 서버와 DB는 **이 PC 안(127.0.0.1)에서만** 접속을 받는다. 인터넷에서는 Cloudflare 터널을 거쳐서만 API 서버에 닿고, DB에는 직접 닿을 수 없다.
+회원 정보(이메일, 비밀번호는 해시로만), 학습 기록, 녹음 메타데이터가 이 DB에 저장된다.
+
+**GitHub Pages** — Google Play가 요구하는 "개인정보처리방침", "계정 삭제 안내" 문서를 공개하는 무료 정적 페이지다.
+앱의 설정 화면에서 이 주소를 연다. 서버(이 PC)와는 관계없고, 이 PC가 꺼져 있어도 열린다.
+
+> **웹 화면(대시보드)은 처음 설정 때 한 번만 쓰고, 실제 사용은 휴대폰 앱에서 합니다.**
+> Cloudflare 대시보드(dash.cloudflare.com)는 도메인 구매·터널 연결·보안 규칙을 정할 때 나(운영자)만 들어간다.
+> 서버에는 사용자가 보는 웹페이지가 없다. 브라우저로 `https://api.example.com/health`를 여는 것은 "서버가 살아 있나" 확인용일 뿐이다.
+
+### 무엇이 어디에 저장되나
+
+| 정보 | 저장 위치 | 인터넷으로 나가나 |
+|---|---|---|
+| 녹음 음성 파일, 녹음 목록 | 휴대폰(앱 전용 공간) | 안 나감 |
+| 로그인 토큰 | 휴대폰 보안 저장소 (서버에는 해시만) | 로그인할 때 HTTPS로 |
+| 회원 정보·학습 기록·녹음 메타데이터 | 이 PC의 DB (+ 매일 백업 `~/backups/app_factory/`) | 앱 ↔ 서버 사이 HTTPS로만 |
+| 서버 비밀값(`db/.env`, `backend/.env`), 터널 토큰, 앱 서명 키 | 이 PC (git에 안 올림) | 안 나감 |
+| 개인정보처리방침 문서 | GitHub Pages | 공개 문서 |
 
 ### 비용
 
@@ -40,24 +80,110 @@
 | 도메인 (Cloudflare Registrar) | `.com` 기준 **1년 약 10~11달러(약 1만 5천 원)** | Cloudflare는 도매가 그대로 받는다. 정확한 값은 구매 화면 가격을 본다. 매년 자동 갱신(기본 켜짐) |
 | Cloudflare 계정·DNS·HTTPS 인증서 | 무료 (Free 요금제) | |
 | Cloudflare Tunnel | 무료 | |
+| GitHub Pages | 무료 | |
 | 이 PC 전기료·인터넷 | 기존 비용 | PC를 24시간 켜 둬야 한다 |
-| (별도) Google Play 개발자 등록 | 1회 25달러 | 앱 출시할 때 |
+| APK 직접 설치(나·친구 휴대폰) | 무료 | 2-2절 |
+| (선택) Google Play 개발자 등록 | 1회 25달러 | Play 스토어에 올릴 때만 (2-3절) |
 
 ---
 
-## 2. 새 PC에 처음부터 설치하기 (개발 도구)
+## 2. 전체 진행 순서 (처음부터 "내 휴대폰 앱이 도메인으로 동작"까지)
+
+### 2-1. 체크리스트
+
+위에서부터 하나씩 한다. 각 줄의 절에 자세한 방법이 있다.
+
+- [ ] **0. (선택) 도메인 사기 전에 집 와이파이로 먼저 시험** — [6-5절 LAN 테스트용 APK](#6-5-lan-테스트용-apk-도메인-사기-전-같은-와이파이에서-시험)
+- [ ] **1. 서버 준비 (이 PC)** — 운영용 비밀값 → DB 켜기·표 만들기·콘텐츠 넣기 → API 서버 상시 실행 ([4절](#4-운영-서버-만들기-이-pc))
+      확인: `curl http://127.0.0.1:8080/health` → `{"status":"ok"}`
+- [ ] **2. Cloudflare 가입·도메인 구매** ([5-1](#5-1-cloudflare-가입과-도메인-구매)) → **HTTPS 설정** ([5-2](#5-2-httpsssltls-설정)) — 대시보드에서 한 번만
+- [ ] **3. 터널 연결** ([5-3](#5-3-cloudflare-tunnel-만들기)) → **`api.example.com` 주소 연결** ([5-4](#5-4-공개-주소-apiexamplecom-연결)) → **보안 규칙** ([5-5](#5-5-권장-보안-설정))
+- [ ] **4. 휴대폰 브라우저로 서버 확인** — 휴대폰 **와이파이를 끄고(데이터망으로)** Chrome에서 `https://api.example.com/health` 열기
+      → 화면에 `{"status":"ok"}` 글자만 보이면 성공. (이건 확인용이다. 앱 사용자가 이 화면을 볼 일은 없다)
+- [ ] **5. 앱 빌드 (도메인을 넣어서)** — 이 PC에서:
+      ```bash
+      cd ~/src_claude/app_english
+      melos run workout:build -- example.com apk      # 결과: dist/workout-<버전>-example.com.apk
+      ```
+      ([6-1절](#6-1-한-번에-빌드하기-deploybuild-appsh). Play 스토어에 올릴 거면 먼저 서명 키 [6-2절](#6-2-출시-서명-키-만들기-처음-한-번만))
+- [ ] **6. 휴대폰에 APK 설치** — USB 케이블(`adb install`) 또는 파일 보내기 → "알 수 없는 앱 설치" 허용 → Play 프로텍트 경고 넘기기 ([2-2절](#2-2-휴대폰에-apk-설치하기))
+- [ ] **7. 앱에서 회원가입·로그인** — 와이파이를 끈 상태(데이터망)에서 가입 → 학습 몇 개 진행 → 앱을 껐다 켜도 기록이 남아 있는지 본다
+- [ ] **8. 서버 쪽 확인** — 이 PC에서 `journalctl -u factory-api -n 20` → `POST /v1/auth/signup ... 201` 같은 줄이 보이면 휴대폰 요청이 PC까지 온 것
+- [ ] **9. 운영 준비** — 백업 확인·PC 절전 끄기·보안 점검표 ([7절](#7-운영))
+- [ ] **10. (선택) 친구에게 나눠 주기 / Play 스토어 출시** ([2-3절](#2-3-apk와-aab-무엇을-쓰나))
+
+### 2-2. 휴대폰에 APK 설치하기
+
+APK는 안드로이드 앱 설치 파일이다. Play 스토어를 거치지 않고 직접 설치하는 것을 "사이드로드"라고 한다.
+두 방법 중 하나를 고른다.
+
+#### 방법 A. USB 케이블로 설치 (`adb install`, 가장 확실함)
+
+1. 휴대폰에서 **개발자 옵션** 켜기: **설정 → 휴대전화 정보 → 소프트웨어 정보 → "빌드번호"를 7번 연속 누르기**
+   (삼성 기준. 다른 휴대폰은 설정 → 휴대전화 정보 → 빌드 번호)
+2. **설정 → 개발자 옵션 → USB 디버깅** 켜기
+3. USB 케이블로 PC에 연결 → 휴대폰에 "USB 디버깅을 허용하시겠습니까?" → **허용** ("이 컴퓨터에서 항상 허용" 체크)
+4. PC 터미널에서:
+   ```bash
+   adb devices                                       # 목록에 기기 하나가 "device"로 보여야 한다
+   cd ~/src_claude/app_english
+   adb install -r dist/workout-0.1.0-1-example.com.apk   # 파일 이름은 ls dist/ 로 확인
+   ```
+   `Success`가 나오면 휴대폰 앱 목록에 workout이 생긴다. (`-r` = 이미 있으면 데이터는 두고 새 버전으로 바꾸기)
+   - `unauthorized`로 보이면 휴대폰 화면의 허용 창을 누른다. 에뮬레이터가 켜져 있으면 기기가 두 개라 `adb -d install ...`(`-d` = 실제 USB 기기)로 한다.
+   - 이 방법은 Play 프로텍트 경고나 "알 수 없는 앱" 설정이 필요 없다.
+
+#### 방법 B. 파일을 휴대폰으로 보내서 설치 (케이블 없이, 친구에게 줄 때)
+
+1. `dist/` 안의 `.apk` 파일을 **Google Drive**에 올리거나 이메일에 첨부한다.
+   (카카오톡은 APK 파일 전송을 막는 경우가 있다. 막히면 Google Drive를 쓴다.)
+2. 휴대폰에서 Drive 앱(또는 "내 파일" 앱의 다운로드 폴더)으로 그 파일을 눌러 연다.
+3. **"출처를 알 수 없는 앱 설치" 허용** — 처음 한 번 "보안을 위해 이 출처의 알 수 없는 앱을 설치할 수 없습니다" 창이 뜬다 → **설정** → 지금 쓰는 앱(Drive, 내 파일, Chrome 등)의 **"이 출처 허용"** 켜기 → 뒤로 가기 → **설치**.
+   (삼성: 설정 → 애플리케이션 → 오른쪽 위 ⋮ → 특별한 접근 → 출처를 알 수 없는 앱 설치. 설치가 끝나면 다시 꺼 두는 것을 권한다.)
+4. **Play 프로텍트 경고** — "Play 프로텍트에서 차단함 / 안전하지 않은 앱일 수 있습니다"가 뜰 수 있다.
+   Google이 모르는 개발자(나)가 서명한 앱이라 뜨는 **일반적인 경고**다(바이러스가 있다는 뜻이 아니다).
+   **세부정보 더보기 → 무시하고 설치**(문구는 기기마다 조금 다름)를 누른다. "앱 검사를 위해 보내기"는 보내지 않아도 된다.
+   > 참고: Google은 2026년부터 나라별로 단계적으로 "개발자 인증(developer verification)"이 안 된 앱의 직접 설치를 제한하고 있다.
+   > 작성일 기준 한국은 아직 대상이 아닌 것으로 알려져 있지만, 설치가 막히면 https://developer.android.com/developer-verification 최신 안내를 보고,
+   > 내 휴대폰은 방법 A(`adb install`)로 설치한다.
+
+#### 업데이트·재설치할 때 주의
+
+- 새로 빌드한 APK는 같은 방법으로 설치하면 **기존 데이터(녹음 포함)를 유지한 채 업데이트**된다. 단 **같은 서명 키로 서명된 APK끼리만** 그렇다.
+- 서명 키가 다른 APK(예: 디버그 키 APK ↔ 업로드 키 APK, 내가 직접 설치한 앱 ↔ Play 스토어에서 받은 앱)로 바꾸려면
+  "기존 패키지와 충돌" 오류가 나며, **앱을 먼저 지워야 한다. 이때 휴대폰에만 있는 녹음 파일도 같이 지워진다.** (서버의 계정·학습 기록은 남는다)
+- 앱 버전을 올리려면 `apps/workout/pubspec.yaml`의 `version: 0.1.0+1`에서 `+` 뒤 숫자를 하나 올린다(Play 스토어는 이 숫자가 꼭 커져야 받는다).
+
+### 2-3. APK와 AAB, 무엇을 쓰나
+
+| | **APK** (`.apk`) | **AAB** (`.aab`, App Bundle) |
+|---|---|---|
+| 무엇 | 휴대폰에 **바로 설치**되는 파일 | **Google Play에 올리는 전용** 파일. 휴대폰에 직접 설치할 수 없다 |
+| 언제 | 내 휴대폰 시험, 친구 몇 명에게 파일로 나눠 주기 | Play 스토어 출시(내부 테스트 트랙 포함) |
+| 필요한 것 | 없음 (서명 키 없으면 디버그 키로 서명돼도 설치는 됨) | **업로드 키**(6-2절) + **Play Console 개발자 계정(1회 25달러)** |
+| 업데이트 | 새 APK를 다시 보내 설치해야 함 | Play 스토어가 자동 업데이트 |
+| 빌드 | `melos run workout:build -- example.com apk` | `melos run workout:build -- example.com aab` (둘 다: `both`) |
+
+- Play 스토어의 **내부 테스트**(최대 100명, 심사 대기 거의 없음)로 지인에게 배포하면 Play 프로텍트 경고 없이 설치된다.
+  새 개인 개발자 계정은 **정식 출시 전에 비공개 테스트(일정 인원·기간)를 거쳐야 한다**는 규칙이 있으니 Play Console 안내를 따른다.
+  (https://support.google.com/googleplay/android-developer/answer/14151465)
+- Play 스토어 앱과 직접 설치한 APK는 서명이 달라 서로 덮어 설치되지 않는다(2-2절 주의).
+
+---
+
+## 3. 새 PC에 처음부터 설치하기 (개발 도구)
 
 > 이 PC에는 이미 다 설치돼 있다. **새 PC로 옮기거나 다시 설치할 때만** 이 절을 따른다.
 > 대상: Ubuntu 22.04/24.04 (이 PC는 Ubuntu 22.04, 커널 6.8)
 
-### 2-1. 기본 도구
+### 3-1. 기본 도구
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y git curl unzip xz-utils zip libglu1-mesa clang cmake ninja-build pkg-config openssl
 ```
 
-### 2-2. Docker (DB를 돌리는 프로그램)
+### 3-2. Docker (DB를 돌리는 프로그램)
 
 공식 문서: https://docs.docker.com/engine/install/ubuntu/ (apt 저장소 방식)
 
@@ -75,7 +201,7 @@ sudo systemctl enable --now docker   # PC 켜질 때 docker 자동 시작
 **로그아웃 후 다시 로그인**(또는 재부팅)해야 docker 그룹이 적용된다.
 확인: `docker run --rm hello-world` → "Hello from Docker!"가 나오면 성공.
 
-### 2-3. uv (Python 도구)
+### 3-3. uv (Python 도구)
 
 공식 문서: https://docs.astral.sh/uv/getting-started/installation/
 
@@ -85,7 +211,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 터미널을 새로 연 뒤 확인: `uv --version`
 
-### 2-4. JDK 17, Flutter, Android SDK
+### 3-4. JDK 17, Flutter, Android SDK
 
 공식 문서: https://docs.flutter.dev/get-started/install/linux/android
 
@@ -125,7 +251,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 확인: `flutter doctor` → Flutter, Android toolchain 항목이 초록색 체크.
 
-### 2-5. melos, gh, Shorebird
+### 3-5. melos, gh, Shorebird
 
 ```bash
 dart pub global activate melos        # melos 명령 (~/.pub-cache/bin)
@@ -140,7 +266,7 @@ curl --proto '=https' --tlsv1.2 https://raw.githubusercontent.com/shorebirdtech/
 shorebird --version
 ```
 
-### 2-6. 저장소 받기와 개발 환경 확인
+### 3-6. 저장소 받기와 개발 환경 확인
 
 ```bash
 mkdir -p ~/src_claude && cd ~/src_claude
@@ -156,9 +282,9 @@ cd app_english
 
 ---
 
-## 3. 운영 서버 만들기 (이 PC)
+## 4. 운영 서버 만들기 (이 PC)
 
-### 3-1. 운영용 비밀값 준비
+### 4-1. 운영용 비밀값 준비
 
 비밀값 파일 두 개를 만든다. **이 파일들은 절대 git에 올리지 않는다**(`.gitignore`에 이미 들어 있음).
 
@@ -218,7 +344,7 @@ chmod 600 db/.env backend/.env
 >
 > 참고: 2026-12-15 현재 이 PC의 `db/.env`, `backend/.env`는 이미 예시값이 아닌 무작위 값으로 바뀌어 있다.
 
-### 3-2. DB 켜기·표 만들기·콘텐츠 넣기
+### 4-2. DB 켜기·표 만들기·콘텐츠 넣기
 
 ```bash
 cd ~/src_claude/app_english
@@ -238,7 +364,7 @@ docker ps --format '{{.Names}}  {{.Status}}  {{.Ports}}' | grep app_factory
 DB 자동 시작: `db/docker-compose.yml`에 `restart: unless-stopped`가 있어서 **PC를 켜면 docker가 DB를 알아서 다시 켠다**
 (단, `melos run db:down`으로 직접 끈 경우는 다시 `melos run db:up` 해야 함).
 
-### 3-3. API 서버를 운영 모드로 상시 실행 (systemd 서비스)
+### 4-3. API 서버를 운영 모드로 상시 실행 (systemd 서비스)
 
 개발할 때 쓰는 `melos run api:dev`(`fastapi dev`)는 **코드가 바뀌면 자동 재시작하는 개발용**이고 `0.0.0.0`(모든 네트워크)에서 받는다.
 운영에서는 대신 `fastapi run`(자동 재시작 없음, 작업자 2개)을 **127.0.0.1에서만** 받게 하고, systemd가 다음을 맡는다.
@@ -252,10 +378,11 @@ DB 자동 시작: `db/docker-compose.yml`에 `restart: unless-stopped`가 있어
 | 파일 | 하는 일 |
 |---|---|
 | `deploy/factory-api.service` | API 서버 서비스 (127.0.0.1:8080, `--proxy-headers --forwarded-allow-ips 127.0.0.1`) |
-| `deploy/factory-db-backup.service` + `.timer` | 매일 새벽 4시 DB 백업 (6-1절) |
+| `deploy/factory-db-backup.service` + `.timer` | 매일 새벽 4시 DB 백업 (7-1절) |
 | `deploy/backup-db.sh` | 백업 스크립트 |
 | `deploy/install-services.sh` | 위 파일들을 이 PC 경로·사용자에 맞춰 설치 |
-| `deploy/cloudflared-appfactory.service` | (선택) 앱 공장 전용 터널을 따로 만들 때만 (4-3절 B) |
+| `deploy/cloudflared-appfactory.service` | (선택) 앱 공장 전용 터널을 따로 만들 때만 (5-3절 B) |
+| `deploy/build-app.sh` | (서버와 별개) 휴대폰에 설치할 앱 파일(APK/AAB) 만들기 → `dist/` (6절) |
 
 설치 전에 개발 서버가 켜져 있으면 끈다(같은 8080 포트를 쓰기 때문). 개발 서버를 띄운 터미널에서 Ctrl+C.
 
@@ -290,9 +417,9 @@ cloudflared는 실제 접속자 IP와 `https` 여부를 `X-Forwarded-For`/`X-For
 
 ---
 
-## 4. Cloudflare 설정 (도메인 + 터널 + HTTPS + 보안)
+## 5. Cloudflare 설정 (도메인 + 터널 + HTTPS + 보안)
 
-### 4-1. Cloudflare 가입과 도메인 구매
+### 5-1. Cloudflare 가입과 도메인 구매
 
 공식 문서: https://developers.cloudflare.com/registrar/get-started/register-domain/
 
@@ -310,7 +437,7 @@ cloudflared는 실제 접속자 IP와 `https` 여부를 `X-Forwarded-For`/`X-For
 확인: 대시보드 첫 화면(계정 홈)의 도메인 목록에 새 도메인이 보이고, 상태가 **Active** 가 된다(몇 분~최대 몇 시간).
 Cloudflare에서 산 도메인은 DNS도 자동으로 Cloudflare가 맡으므로 따로 "사이트 추가"를 할 필요가 없다.
 
-### 4-2. HTTPS(SSL/TLS) 설정
+### 5-2. HTTPS(SSL/TLS) 설정
 
 1. 대시보드에서 도메인 선택 → **SSL/TLS → Overview**.
    암호화 모드는 **Automatic SSL/TLS(자동, 권장)** 를 그대로 둔다.
@@ -321,12 +448,12 @@ Cloudflare에서 산 도메인은 DNS도 자동으로 Cloudflare가 맡으므로
    - **Minimum TLS Version**: `TLS 1.2`
    - **Automatic HTTPS Rewrites**: 켜기(기본)
 
-### 4-3. Cloudflare Tunnel 만들기
+### 5-3. Cloudflare Tunnel 만들기
 
 공식 문서: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-remote-tunnel/
 
 > ⚠️ **이 PC에는 이미 다른 프로젝트의 터널(`cloudflared.service`, 실행 중)이 하나 있다.** (2026-12-15 확인, cloudflared 2026.11.1 apt 패키지)
-> - **A. 그 터널이 같은 Cloudflare 계정에 있다면(권장, 가장 쉬움)**: 새 터널을 만들지 말고 그 터널에 **경로만 추가**한다 → 4-4절로 바로 간다.
+> - **A. 그 터널이 같은 Cloudflare 계정에 있다면(권장, 가장 쉬움)**: 새 터널을 만들지 말고 그 터널에 **경로만 추가**한다 → 5-4절로 바로 간다.
 > - **B. 다른 계정이거나 따로 관리하고 싶다면**: 아래 "B 방법"을 따른다. 이때 대시보드가 보여 주는 `sudo cloudflared service install ...` 명령은 **실행하지 않는다**
 >   (이미 있는 `cloudflared.service`와 이름이 겹쳐 실패하거나 기존 터널을 건드릴 수 있음).
 > - **새 PC(터널 없음)**: 아래 "새 PC" 방법을 따른다.
@@ -372,7 +499,7 @@ systemctl status cloudflared-appfactory --no-pager   # B 방법
 → `active (running)`, 로그에 `Registered tunnel connection`이 보이면 성공.
 (회사 등 방화벽이 심한 곳이면 바깥으로 나가는 7844 포트가 열려 있어야 한다.)
 
-### 4-4. 공개 주소 `api.example.com` 연결
+### 5-4. 공개 주소 `api.example.com` 연결
 
 1. **Networking → Tunnels** → 사용할 터널 이름 클릭 (A 방법이면 기존 터널, 아니면 `app-factory`).
 2. **Routes** 탭(옛 화면: **Public Hostname** 탭) → **Add route** → **Published application**(옛 화면: **Add a public hostname**).
@@ -387,11 +514,12 @@ systemctl status cloudflared-appfactory --no-pager   # B 방법
 ```bash
 curl https://api.example.com/health
 ```
-→ `{"status":"ok"}` 이면 **인터넷에서 서버에 접속되는 것**이다. 브라우저로 `https://api.example.com/health`를 열어 봐도 된다.
+→ `{"status":"ok"}` 이면 **인터넷에서 서버에 접속되는 것**이다. 휴대폰 브라우저로 `https://api.example.com/health`를 열어 봐도 된다(2-1 체크리스트 4번).
+이 주소는 확인용이다. 서버에는 사람이 보는 웹페이지가 없고, 실제 사용은 휴대폰 앱이 이 주소로 요청을 보내는 방식이다.
 
 > 주소 하나(`api.`)만 쓰는 이유: 하위 도메인이 두 단계(`a.b.example.com`)이면 유료 인증서가 필요하다.
 
-### 4-5. 권장 보안 설정
+### 5-5. 권장 보안 설정
 
 #### (1) 로그인 API 요청 횟수 제한 (무료 1개 규칙)
 
@@ -414,7 +542,7 @@ for i in $(seq 1 15); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https:
 
 #### (2) 운영에서 API 문서(`/docs`) 숨기기
 
-**1차 방어 — 서버에서 끄기**: 운영 `backend/.env`에 `ENABLE_DOCS=false`를 넣는다(3-1절). 그러면 서버가 `/docs`, `/redoc`, `/openapi.json`을 아예 만들지 않아 **404**가 된다.
+**1차 방어 — 서버에서 끄기**: 운영 `backend/.env`에 `ENABLE_DOCS=false`를 넣는다(4-1절). 그러면 서버가 `/docs`, `/redoc`, `/openapi.json`을 아예 만들지 않아 **404**가 된다.
 (앱은 이 주소들을 쓰지 않는다. 문서를 보고 싶으면 개발 PC에서 `ENABLE_DOCS=true`(기본값)로 `melos run api:dev`를 띄워 본다.)
 
 ```bash
@@ -444,36 +572,56 @@ Bot Fight Mode는 사람이 아닌 프로그램 요청에 확인 과제를 내�
 
 ---
 
-## 5. 앱을 운영 서버에 연결해 출시용으로 빌드
+## 6. 앱 빌드해서 휴대폰에 넣기
 
-### 5-1. 운영용 앱 환경값 파일
+앱(APK/AAB)을 만들 때 **"어느 서버에 접속할지"가 앱 안에 박힌다.** 그래서 도메인을 정한 뒤 빌드한다.
 
-`apps/workout/.env`는 개발용(에뮬레이터 → `http://10.0.2.2:8080`)으로 둔다. 운영용은 **별도 파일 `apps/workout/.env.prod`** 를 만든다.
+| 파일 | 서버 주소 | 쓰는 곳 |
+|---|---|---|
+| `apps/workout/.env` | `http://10.0.2.2:8080` (에뮬레이터 → 이 PC) | 개발: `melos run workout:run` |
+| `apps/workout/.env.prod` | `https://api.example.com` | 휴대폰용 출시 빌드 (6-1) — 스크립트가 자동으로 만든다 |
+| `apps/workout/.env.lan` | `http://<PC의 LAN IP>:8080` | 같은 와이파이 시험용 debug APK (6-5) — 스크립트가 자동으로 만든다 |
+
 (`.env.*`는 `.gitignore`로 커밋되지 않는다. 다만 이 값들은 앱 안에 그대로 들어가 누구나 볼 수 있는 **공개값**이다. 비밀값은 넣지 않는다.)
 
+### 6-1. 한 번에 빌드하기 (`deploy/build-app.sh`)
+
 ```bash
-cd ~/src_claude/app_english/apps/workout
-cat > .env.prod <<'EOF'
-APP_ID=workout
-AUTH_URL=https://api.example.com/v1/auth
-DATA_API_URL=https://api.example.com/v1
-PRIVACY_POLICY_URL=https://oc-jspark.github.io/app_english/privacy-policy.html
-ACCOUNT_DELETION_URL=https://oc-jspark.github.io/app_english/account-deletion.html
-EOF
+cd ~/src_claude/app_english
+melos run workout:build -- example.com apk     # 휴대폰 설치용 APK
+melos run workout:build -- example.com aab     # Play 스토어용 AAB
+melos run workout:build -- example.com both    # 둘 다
+# melos 없이 직접: deploy/build-app.sh example.com both
 ```
 
-`example.com`을 내 도메인으로 바꾼다. 개인정보처리방침·계정 삭제 안내 주소(GitHub Pages)는 실제로 열리는지 브라우저에서 확인한다.
+스크립트가 하는 일:
 
-### 5-2. 출시 빌드
+1. `apps/workout/.env.example`을 바탕으로 `apps/workout/.env.prod`를 만든다.
+   `AUTH_URL=https://api.example.com/v1/auth`, `DATA_API_URL=https://api.example.com/v1`로 바꾸고, `APP_ID`와 개인정보처리방침·계정 삭제 안내 주소(GitHub Pages)는 그대로 둔다.
+2. `flutter build apk --release` / `flutter build appbundle --release`를 `--dart-define-from-file=.env.prod`로 실행한다
+   (pyenv 가짜 cmake 문제를 피하려고 SDK CMake를 PATH 앞에 둔다).
+3. 결과를 저장소 맨 위 **`dist/`** 폴더에 `workout-<버전>-<도메인>.apk` / `.aab` 이름으로 복사하고, 크기와 **어떤 키로 서명했는지** 보여 준다.
+   - `apps/workout/android/key.properties`가 있으면 **업로드 키**(Play 스토어에 올릴 수 있음)
+   - 없으면 **디버그 키**(내 휴대폰·친구에게 직접 설치는 되지만 Play 스토어에는 못 올림)
+   - `dist/`는 git에 올라가지 않는다.
 
-공식 문서: https://docs.flutter.dev/deployment/android
+빌드 전에 무엇을 할지만 보고 싶으면 끝에 `--dry-run`을 붙인다(아무것도 만들지 않음):
+`melos run workout:build -- example.com both --dry-run`
 
-#### 출시 서명 키 만들기 (처음 한 번만)
+빌드는 몇 분 걸린다. **같은 앱을 다른 빌드·테스트(에뮬레이터 실행 포함)와 동시에 빌드하지 않는다**(8절 `GeneratedPluginRegistrant` 오류).
+끝나면 [2-2절](#2-2-휴대폰에-apk-설치하기)대로 휴대폰에 설치한다.
+
+확인: 휴대폰 **와이파이를 끄고(데이터망으로)** 앱에서 회원가입·로그인이 되는지 본다. 개인정보처리방침 링크(설정 화면)가 열리는지도 본다.
+
+### 6-2. 출시 서명 키 만들기 (처음 한 번만)
+
+공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app
 
 Google Play에 올리는 앱은 **나만 가진 서명 키(업로드 키)** 로 서명해야 한다.
 `apps/workout/android/app/build.gradle.kts`는 이미 준비돼 있어서, **`apps/workout/android/key.properties` 파일이 있으면 그 키로 서명**한다.
 이 파일이 없어도 빌드는 되지만 개발용 디버그 키로 서명된다(그 파일은 **Google Play에 올릴 수 없다**).
-공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app
+
+> 직접 설치(APK)만 할 거라도 처음부터 업로드 키로 서명해 두면, 나중에 키를 바꿀 때 앱을 지웠다 다시 깔 일(2-2절 주의)이 없다.
 
 1. **키 파일 만들기** — 터미널에 아래를 그대로 붙여넣는다(`keytool`은 JDK 17에 들어 있다).
    ```bash
@@ -506,48 +654,86 @@ Google Play에 올리는 앱은 **나만 가진 서명 키(업로드 키)** 로 
    JAVA_HOME=~/.local/jdk-17 ./gradlew -q :app:signingReport | grep -A3 "Variant: release$"
    ```
    `Config: release`, `Alias: upload`가 나오면 내 키다. `Config: debug`면 `key.properties`가 없거나 위치가 틀린 것이다.
-   (이때 Gradle은 `경고: android/key.properties가 없어 ...`를 출력한다. `flutter build`는 평소 Gradle 로그를 숨기므로 `-v`를 붙여야 보인다.)
+   (`deploy/build-app.sh`도 시작할 때 "서명: 업로드 키 / 디버그 키"를 보여 준다.)
    빌드한 뒤 결과 파일로도 확인할 수 있다:
-   `~/.local/jdk-17/bin/keytool -printcert -jarfile ../build/app/outputs/bundle/release/app-release.aab` → 소유자(Owner)가 1번에서 넣은 이름.
+   `~/.local/jdk-17/bin/keytool -printcert -jarfile dist/workout-<버전>-example.com.aab` → 소유자(Owner)가 1번에서 넣은 이름.
 4. **백업** — `upload-keystore.jks`와 비밀번호를 **PC 밖 안전한 곳 두 군데 이상**(비밀번호 관리자, 암호화한 USB 등)에 보관한다.
    잃어버리면 같은 앱의 업데이트를 올릴 수 없다(Play App Signing을 쓰면 Play Console에서 업로드 키 재설정을 요청할 수 있지만 며칠 걸린다).
    `key.properties`, `*.jks`, `*.keystore`는 `.gitignore`에 있어 git에 올라가지 않는다. **메신저·이메일·클라우드 공유 폴더에도 올리지 않는다.**
 
 > 처음 Play Console에 앱을 만들 때 **Play App Signing**(기본값, 권장)을 쓴다. 그러면 Google이 실제 배포 키를 보관하고, 내 키는 "업로드 키" 역할만 한다.
 
-#### 빌드
+### 6-3. (선택) Shorebird로 출시 빌드 — 나중에 코드 푸시로 고칠 수 있게
 
-Shorebird(나중에 코드 푸시로 고칠 수 있게) 출시 빌드 — 권장:
+Play 스토어에 올릴 AAB를 Shorebird로 만들면, 나중에 Dart 코드만 고친 수정은 스토어 심사 없이 "패치"로 보낼 수 있다.
+먼저 6-1의 스크립트를 한 번 실행해 `apps/workout/.env.prod`를 만들어 둔 뒤:
 
 ```bash
 cd ~/src_claude/app_english/apps/workout
 PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH" shorebird release android -- --dart-define-from-file=.env.prod
 ```
 
-Shorebird 없이 일반 빌드:
+결과 파일: `apps/workout/build/app/outputs/bundle/release/app-release.aab` → Google Play Console에 올린다.
+나중에 패치할 때도 **같은 파일**을 넘긴다: `shorebird patch android -- --dart-define-from-file=.env.prod`
 
-```bash
-cd ~/src_claude/app_english/apps/workout
-PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH" flutter build appbundle --release --dart-define-from-file=.env.prod
+### 6-4. http 허용은 개발용(debug)에만
+
+`apps/workout/android/app/src/debug/AndroidManifest.xml`에만 `usesCleartextTraffic="true"`(암호화 안 된 `http://` 허용)가 있다.
+**release 빌드에는 들어가지 않으므로** 출시 앱은 `https://`로만 통신한다. `src/main/AndroidManifest.xml`에 이 설정을 넣지 않는다.
+그래서 6-5의 LAN 시험용 앱(`http://`)은 **debug 빌드로만** 만들 수 있다.
+
+### 6-5. LAN 테스트용 APK (도메인 사기 전, 같은 와이파이에서 시험)
+
+도메인·Cloudflare 없이, **휴대폰과 이 PC가 같은 와이파이(공유기)에 있을 때만** 내 휴대폰에서 앱을 써 보는 방법이다.
+
+```
+휴대폰 (같은 와이파이) ── http://192.168.0.10:8080 ──▶ 이 PC 개발 서버 (melos run api:dev, 0.0.0.0:8080) ──▶ DB
 ```
 
-결과 파일: `apps/workout/build/app/outputs/bundle/release/app-release.aab` → Google Play Console에 올린다.
+1. **이 PC의 LAN IP 확인**
+   ```bash
+   hostname -I      # 맨 앞 값. 보통 192.168.x.x 또는 10.x.x.x (172.17~ 로 시작하는 건 docker용이라 아님)
+   ```
+2. **개발 서버 켜기** — 운영 서비스는 `127.0.0.1`에서만 받아서 휴대폰이 닿지 않는다. 운영 서비스를 멈추고 개발 서버(`0.0.0.0` = 모든 네트워크)를 켠다.
+   ```bash
+   sudo systemctl stop factory-api          # 운영 서비스를 설치한 경우만
+   cd ~/src_claude/app_english
+   melos run api:dev                        # 이 터미널은 켜 둔다
+   ```
+3. **방화벽에서 8080을 같은 와이파이에만 열기** (`sudo ufw status`가 `inactive`면 건너뛴다)
+   ```bash
+   sudo ufw allow from 192.168.0.0/24 to any port 8080 proto tcp   # 1번 IP의 앞 세 자리 + .0/24
+   ```
+4. **휴대폰 브라우저로 확인** — 휴대폰을 같은 와이파이에 연결하고 Chrome에서 `http://192.168.0.10:8080/health`
+   → `{"status":"ok"}`면 성공. 안 열리면: IP 오타, 방화벽, 공유기의 "AP 격리/게스트 와이파이"(기기끼리 통신 차단) 설정을 확인한다.
+5. **APK 만들기** (PC에서, 다른 터미널)
+   ```bash
+   cd ~/src_claude/app_english
+   melos run workout:build -- --lan 192.168.0.10       # 결과: dist/workout-lan-debug.apk
+   ```
+   `apps/workout/.env.lan`(서버 주소 `http://192.168.0.10:8080`)을 만들고 `flutter build apk --debug`로 빌드한다.
+6. **설치** — [2-2절](#2-2-휴대폰에-apk-설치하기)과 같다. 앱에서 회원가입·로그인해 본다.
+7. **시험이 끝나면 되돌리기**
+   ```bash
+   # 개발 서버 터미널에서 Ctrl+C
+   sudo ufw delete allow from 192.168.0.0/24 to any port 8080 proto tcp
+   sudo systemctl start factory-api          # 운영 서비스를 쓰는 경우
+   ```
 
-나중에 Dart 코드만 고쳐 배포(패치)할 때도 **같은 파일**을 넘긴다:
-`shorebird patch android -- --dart-define-from-file=.env.prod`
+알아 둘 점:
 
-### 5-3. http 허용은 개발용에만
-
-`apps/workout/android/app/src/debug/AndroidManifest.xml`에만 `usesCleartextTraffic="true"`가 있다.
-**release 빌드에는 들어가지 않으므로** 출시 앱은 `https://`로만 통신한다. `src/main/AndroidManifest.xml`에 이 설정을 넣지 않는다.
-
-확인: 출시 빌드를 휴대폰에 설치해(내부 테스트 트랙 등) **와이파이를 끄고 데이터망으로** 회원가입·로그인이 되는지 본다.
+- **운영 서비스(127.0.0.1:8080)로 바꾸면 이 APK는 더 이상 접속되지 않는다.** 집 밖(데이터망)에서도 안 된다. 시험 전용이다.
+- PC의 IP가 바뀌면(공유기가 새로 나눠 줌) 다시 빌드해야 한다.
+- debug 빌드라 파일이 크고(수십~백 MB 이상) 화면이 조금 느릴 수 있다. 실제 속도는 출시 빌드(6-1)로 본다.
+- 개발 서버도 **운영과 같은 DB**를 쓴다. 시험으로 만든 계정·기록은 그대로 남는다(필요하면 앱 설정에서 회원 탈퇴).
+- 개발 서버는 API 문서(`/docs`)가 켜져 있고 암호화(HTTPS)가 없다. 믿을 수 있는 집 와이파이에서만 쓰고, 끝나면 7번대로 닫는다.
+- 이 APK와 출시 APK는 서명 키가 같을 때만(업로드 키 없이 둘 다 디버그 키) 덮어 설치된다. 아니면 지우고 다시 설치(2-2절 주의).
 
 ---
 
-## 6. 운영
+## 7. 운영
 
-### 6-1. 백업
+### 7-1. 백업
 
 `install-services.sh`가 **매일 새벽 4시 자동 백업**을 켠다. PC가 그 시각에 꺼져 있었으면 켜진 뒤 한 번 실행한다.
 
@@ -588,9 +774,9 @@ sudo systemctl start factory-api
 curl http://127.0.0.1:8080/health
 ```
 
-새 PC로 옮기는 경우: 2절 설치 → `db/.env`, `backend/.env`를 옛 PC와 **같은 값**으로 → `melos run db:up` → `melos run db:migrate`(API 계정 생성) → 위 "실제 사고 복구" 명령.
+새 PC로 옮기는 경우: 3절 설치 → `db/.env`, `backend/.env`를 옛 PC와 **같은 값**으로 → `melos run db:up` → `melos run db:migrate`(API 계정 생성) → 위 "실제 사고 복구" 명령.
 
-### 6-2. 업데이트 (새 코드 반영)
+### 7-2. 업데이트 (새 코드 반영)
 
 ```bash
 cd ~/src_claude/app_english
@@ -606,7 +792,10 @@ journalctl -u factory-api -n 50            # 8) 에러 없는지
 
 `deploy/` 안의 서비스 파일이 바뀌었으면 `sudo deploy/install-services.sh`를 다시 실행한다.
 
-### 6-3. 상태 확인·감시
+**앱(휴대폰 쪽) 코드가 바뀌었으면** 서버 업데이트와 별개로 앱을 다시 빌드해 설치해야 휴대폰에 반영된다:
+`pubspec.yaml`의 버전 `+` 뒤 숫자를 올리고 → `melos run workout:build -- example.com apk` → 2-2절대로 설치(덮어 설치, 데이터 유지).
+
+### 7-3. 상태 확인·감시
 
 | 무엇 | 명령 / 방법 |
 |---|---|
@@ -625,7 +814,7 @@ printf '[Journal]\nMaxRetentionSec=30day\n' | sudo tee /etc/systemd/journald.con
 sudo systemctl restart systemd-journald
 ```
 
-### 6-4. PC가 꺼지거나 잠들면
+### 7-4. PC가 꺼지거나 잠들면
 
 **이 PC가 꺼지거나 절전(잠자기)에 들어가면 앱이 서버에 접속할 수 없다.** 사용자는 로그인·학습 기록 저장이 안 된다.
 
@@ -641,7 +830,7 @@ sudo systemctl restart systemd-journald
 4. **알아 둘 한계**: 가정용 인터넷이 끊기거나 정전이 길면 그동안 서비스가 멈춘다. OS 업데이트로 재부팅하는 동안(1~2분)도 멈춘다.
    사용자가 많아지거나 끊김 없는 운영이 필요해지면 클라우드 서버로 옮기는 것을 검토한다(이 구조 그대로 옮길 수 있다).
 
-### 6-5. 보안 점검표
+### 7-5. 보안 점검표
 
 - [ ] **OS 자동 보안 업데이트**
   ```bash
@@ -664,32 +853,37 @@ sudo systemctl restart systemd-journald
 - [ ] `JWT_SECRET`은 64글자 무작위 값. 유출이 의심되면 새 값으로 바꾸고 재시작(모든 사용자 재로그인).
 - [ ] API 서버는 `127.0.0.1:8080`에서만 받는지: `ss -ltnp | grep 8080` → `127.0.0.1:8080`
 - [ ] Cloudflare 계정에 **2단계 인증** 켜기(대시보드 → My Profile → Authentication). 도메인·터널이 모두 이 계정에 달려 있다.
-- [ ] 운영 `backend/.env`에 `ENABLE_DOCS=false`(3-1) + `/docs` 바깥 접근 차단(4-5 (2)), 로그인 요청 횟수 제한(4-5 (1)).
-- [ ] 백업이 매일 생기는지, PC 밖 사본이 있는지, 복구 연습을 했는지(6-1).
+- [ ] 운영 `backend/.env`에 `ENABLE_DOCS=false`(4-1) + `/docs` 바깥 접근 차단(5-5 (2)), 로그인 요청 횟수 제한(5-5 (1)).
+- [ ] 백업이 매일 생기는지, PC 밖 사본이 있는지, 복구 연습을 했는지(7-1).
 - [ ] 도메인 자동 갱신 켜짐, 결제 카드 유효기간 확인.
 
 ---
 
-## 7. 문제 해결
+## 8. 문제 해결
 
 | 증상 | 원인 / 해결 |
 |---|---|
 | `curl https://api.example.com/health` 가 **502 / 1033 에러** | 터널은 됐는데 서버가 꺼져 있거나 터널이 안 붙음. `systemctl status factory-api`, `systemctl status cloudflared`(또는 `cloudflared-appfactory`). 대시보드 터널 상태가 Healthy인지, 경로의 Service URL이 `http://localhost:8080`인지 확인 |
-| `curl` 이 **Could not resolve host** | DNS 아직 반영 전(몇 분 대기) 또는 4-4절 경로를 안 만듦. 대시보드 **DNS → Records**에 `api` CNAME이 있는지 |
+| `curl` 이 **Could not resolve host** | DNS 아직 반영 전(몇 분 대기) 또는 5-4절 경로를 안 만듦. 대시보드 **DNS → Records**에 `api` CNAME이 있는지 |
 | `factory-api` 가 계속 재시작 (`activating (auto-restart)`) | `journalctl -u factory-api -n 50`으로 에러 확인. 흔한 원인: DB 꺼짐(`melos run db:up`), `.env` 값 오류, `.venv` 없음(`melos run setup`) |
-| 로그에 `password authentication failed for user "factory_api"` | `db/.env`의 `APP_API_DB_PASSWORD`와 DB 안 비밀번호가 다름 → 3-1절 `ALTER ROLE` |
+| 로그에 `password authentication failed for user "factory_api"` | `db/.env`의 `APP_API_DB_PASSWORD`와 DB 안 비밀번호가 다름 → 4-1절 `ALTER ROLE` |
 | `address already in use` (8080) | 개발 서버(`melos run api:dev`)가 켜져 있음. 그 터미널에서 Ctrl+C 후 `sudo systemctl restart factory-api`. 누가 쓰는지: `ss -ltnp \| grep 8080` |
 | 앱에서 로그인 시 `UNKNOWN_APP`/앱 오류 | `backend/.env`의 `ALLOWED_APP_IDS`에 앱 이름이 없음 → 추가 후 `sudo systemctl restart factory-api` |
-| 출시 앱이 서버에 **아예 연결 안 됨** | 빌드할 때 `--dart-define-from-file=.env.prod`를 빠뜨림(개발용 `10.0.2.2` 주소로 빌드됨) 또는 주소가 `http://`. 반드시 `https://api.<도메인>` |
-| 로그인할 때 가끔 **429** | 4-5 (1) 요청 횟수 제한에 걸림. 10초 뒤 다시 시도. 정상 사용자가 자주 걸리면 숫자를 늘린다 |
+| 출시 앱이 서버에 **아예 연결 안 됨** | ① 휴대폰 브라우저로 `https://api.<도메인>/health`가 열리는지 먼저 본다(안 열리면 서버·터널 문제 → 위 줄들). ② 열리는데 앱만 안 되면 빌드할 때 도메인이 틀렸거나 `--dart-define-from-file=.env.prod`를 빠뜨림(개발용 `10.0.2.2` 주소로 빌드됨). `melos run workout:build -- <도메인>`으로 다시 빌드. 주소는 반드시 `https://api.<도메인>` |
+| 휴대폰에서 APK가 **설치되지 않음** / "기존 패키지와 충돌" | 서명 키가 다른 같은 앱이 이미 있다(디버그 키 ↔ 업로드 키, 직접 설치 ↔ Play 스토어). 앱을 지우고 다시 설치(녹음 파일도 지워짐). 2-2절 |
+| "보안을 위해 … 알 수 없는 앱을 설치할 수 없습니다" | 파일을 연 앱(Drive·내 파일·Chrome)에 "출처를 알 수 없는 앱 설치" 허용. 2-2절 방법 B |
+| "Play 프로텍트에서 차단함" | 내가 서명한 앱이라 뜨는 일반 경고. 세부정보 더보기 → 무시하고 설치. 또는 USB `adb install`(2-2절 방법 A) |
+| `adb devices`에 기기가 없음 / `unauthorized` | USB 디버깅 켜기·휴대폰 화면의 허용 누르기·케이블이 충전 전용이 아닌지 확인. 기기가 여러 개면 `adb -d install ...` |
+| LAN 시험 APK가 연결 안 됨 | 휴대폰 브라우저로 `http://<PC IP>:8080/health` 확인. 개발 서버(`melos run api:dev`)가 켜져 있는지, 방화벽(`sudo ufw status`), 같은 와이파이인지, PC IP가 바뀌지 않았는지. 운영 서비스(127.0.0.1)로는 접속 불가. 6-5절 |
+| 로그인할 때 가끔 **429** | 5-5 (1) 요청 횟수 제한에 걸림. 10초 뒤 다시 시도. 정상 사용자가 자주 걸리면 숫자를 늘린다 |
 | `docker ps`에 DB가 없음 (재부팅 후) | `melos run db:down`으로 끈 적이 있으면 자동 시작 안 됨 → `melos run db:up`. docker 자체 확인: `systemctl status docker` |
-| `cloudflared service install` 이 **already installed** 오류 | 이 PC엔 이미 `cloudflared.service`가 있다. 4-3절 A(기존 터널에 경로 추가) 또는 B(`cloudflared-appfactory.service`) |
+| `cloudflared service install` 이 **already installed** 오류 | 이 PC엔 이미 `cloudflared.service`가 있다. 5-3절 A(기존 터널에 경로 추가) 또는 B(`cloudflared-appfactory.service`) |
 | 백업 실패 `permission denied ... docker.sock` | 백업 사용자가 docker 그룹이 아님: `sudo usermod -aG docker $USER` 후 재부팅 |
-| 빌드가 `.pyenv/bin/cmake` 때문에 실패 | 2-6절. `PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH"`를 앞에 붙이고 `rm -rf ~/.pub-cache/hosted/pub.dev/jni-*/android/.cxx` |
+| 빌드가 `.pyenv/bin/cmake` 때문에 실패 | 3-6절. `PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH"`를 앞에 붙이고 `rm -rf ~/.pub-cache/hosted/pub.dev/jni-*/android/.cxx` |
 | release 빌드가 `GeneratedPluginRegistrant.java: package dev.flutter.plugins.integration_test does not exist`로 실패 | `GeneratedPluginRegistrant.java`가 debug/통합 테스트용(개발 의존성 integration_test 포함)으로 남아 있음. 대개 **같은 앱을 동시에 다른 빌드(예: `flutter test integration_test`)와 함께 빌드**해서 생긴다. 빌드는 한 번에 하나만 하고, `cd apps/workout && flutter clean` 후 다시 빌드(release 빌드는 이 파일을 개발 의존성 없이 다시 만든다) |
 | release 빌드가 `:webview_flutter_android:lintVitalAnalyzeRelease` … `NoSuchMethodError 'List.removeLast()'`로 실패 | AGP 9.3의 lint가 JDK 17에서 플러그인 소스를 분석하다 죽는 lint 버그(lint 내부가 JDK 21 API 사용). `apps/<앱>/android/app/build.gradle.kts`에 `lint { checkReleaseBuilds = false }`(release 때 lintVital 생략)가 있어야 한다. 새 앱도 workout 것을 복사 |
 | 에뮬레이터가 앱 켜자마자 꺼짐 | `melos run emulator`로 켠다(`-gpu swiftshader_indirect`) |
-| PC가 밤에 잠들어 서버가 끊김 | 6-4절 절전 끄기 |
+| PC가 밤에 잠들어 서버가 끊김 | 7-4절 절전 끄기 |
 
 ---
 
@@ -706,4 +900,6 @@ sudo systemctl restart systemd-journald
 - Docker 설치: https://docs.docker.com/engine/install/ubuntu/ · https://docs.docker.com/engine/install/linux-postinstall/
 - uv 설치: https://docs.astral.sh/uv/getting-started/installation/
 - Flutter 설치·Android 출시: https://docs.flutter.dev/get-started/install/linux/android · https://docs.flutter.dev/deployment/android
+- 안드로이드 개발자 옵션·USB 디버깅: https://developer.android.com/studio/debug/dev-options · adb: https://developer.android.com/tools/adb
+- Android 개발자 인증(직접 설치 제한): https://developer.android.com/developer-verification
 - Shorebird: https://docs.shorebird.dev/

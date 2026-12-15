@@ -32,6 +32,8 @@ __pycache__/
 .ruff_cache/
 
 # ── 기타 ──
+# 빌드해서 모은 앱 설치 파일 (deploy/build-app.sh)
+/dist/
 .DS_Store
 coverage/
 

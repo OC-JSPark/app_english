@@ -40,8 +40,9 @@ app_english/
 │  ├─ seed/<app>/          앱 콘텐츠 시드(JSON). seed_loader.py가 검증 후 적재 (workout: + interview_questions.json)
 │  ├─ seed_loader.py       시드 검증·적재기 (melos run db:seed)
 │  └─ tests/               DB 보안·함수 테스트 (fixtures/ = 테스트용 최소 시드)
-├─ deploy/             운영 서버용 systemd 서비스(factory-api, DB 백업 타이머, 선택: 전용 cloudflared)·백업 스크립트
-├─ install.md          새 PC 설치 + 운영 서버(이 PC, Cloudflare Tunnel) 구축·백업·업데이트 안내서
+├─ deploy/             운영 서버용 systemd 서비스(factory-api, DB 백업 타이머, 선택: 전용 cloudflared)·백업 스크립트·앱 설치 파일 빌드(build-app.sh)
+├─ dist/               (git 제외) build-app.sh가 만든 APK/AAB 모음
+├─ install.md          전체 구조(휴대폰 앱 → 도메인 → Cloudflare Tunnel → 이 PC) + 진행 순서 + 새 PC 설치 + 운영 서버 구축·앱 빌드·백업·업데이트 안내서
 └─ docs/               PRD.md(workout 기획서), workout-api.md(API 예시), 개인정보처리방침 등
 ```
 
@@ -85,6 +86,7 @@ app_english/
 | `melos run test` | Dart·Flutter 테스트 + 서버 테스트 |
 | `melos run emulator` | 안드로이드 에뮬레이터(`factory_pixel`) 켜기 |
 | `melos run workout:run` | workout 앱 실행 (`apps/workout/.env` 주입) |
+| `melos run workout:build -- <도메인> [apk\|aab\|both]` | 휴대폰 설치용 출시 빌드 → `dist/` (`apps/workout/.env.prod` 자동 생성, 서버 `https://api.<도메인>`). `-- --lan <PC IP>` = 같은 와이파이 시험용 debug APK. 끝에 `--dry-run`이면 미리보기만 (install.md 6절) |
 | `melos run db:up` / `db:down` | 로컬 PostgreSQL 켜기/끄기 (포트 54329) |
 | `melos run db:migrate` | 마이그레이션 최신 적용 |
 | `melos run db:new -- "설명"` | 새 마이그레이션 파일 생성 |
@@ -115,9 +117,10 @@ app_english/
    - import 경로의 `package:workout/` → `package:<app>/`
 5. **환경값** — `apps/<app>/.env.example` 만들고 `.env`로 복사: `APP_ID=<app>`, `AUTH_URL=http://10.0.2.2:8080/v1/auth`, `DATA_API_URL=http://10.0.2.2:8080/v1`
 6. **안드로이드 개발용 http 허용** — `apps/<app>/android/app/src/debug/AndroidManifest.xml`에 `<application android:usesCleartextTraffic="true" />` (workout 것 복사. debug 빌드에만 적용)
-   **출시 서명** — workout의 `android/app/build.gradle.kts` 서명 부분(`key.properties` 읽기·`signingConfigs`·release `signingConfig`)과 `android/key.properties.example`을 복사(키 만들기는 install.md 5절. 없으면 디버그 키로 서명 + 경고)
+   **출시 서명** — workout의 `android/app/build.gradle.kts` 서명 부분(`key.properties` 읽기·`signingConfigs`·release `signingConfig`)과 `android/key.properties.example`을 복사(키 만들기는 install.md 6-2절. 없으면 디버그 키로 서명 + 경고)
 7. **서버에 앱 등록** — `backend/.env`와 `backend/.env.example`의 `ALLOWED_APP_IDS`에 `,<app>` 추가 → 서버 재시작
-8. **melos 실행 명령** — 루트 `pubspec.yaml`의 `scripts:`에 `workout:run`을 복사해 `<app>:run` 추가(경로만 바꿈)
+8. **melos 실행 명령** — 루트 `pubspec.yaml`의 `scripts:`에 `workout:run`을 복사해 `<app>:run` 추가(경로만 바꿈).
+   설치 파일 빌드는 `workout:build`를 복사해 `<app>:build`, `run: APP=<app> deploy/build-app.sh`
 9. **앱 전용 DB 표·API가 필요하면** (6절 참고) 스키마 `<app>` 마이그레이션(표 + SELECT 권한 + 쓰기 함수) + `db/tests/test_<app>_*.py`
    + `backend/app/routers/<app>/` 패키지(`schemas.py` + 라우터들, `main.py`에 등록) + `backend/tests/test_<app>_*.py`.
    콘텐츠가 있으면 `db/seed/<app>/` + 적재 함수(`<app>_admin.load_seed`) + `seed_loader.py`/melos `db:seed` 확장
