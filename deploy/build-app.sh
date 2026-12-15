@@ -2,16 +2,21 @@
 # 앱 설치 파일(APK/AAB) 만들기 (기본 workout. 다른 앱은 APP=<앱> 을 앞에) — install.md 2절·6절
 #
 # 사용법 (저장소 루트에서):
+#   deploy/build-app.sh --host <서버 주소> [apk|aab|both] [--dry-run]
+#       예) deploy/build-app.sh --host engedu.aivem.xyz both   → APK + AAB (이 PC의 실제 설정)
+#       주소를 적힌 그대로 쓴다: 앱이 https://<서버 주소>/v1 에 접속 (api. 를 붙이지 않음).
+#       이미 가진 도메인의 하위 주소(engedu.aivem.xyz 같은)를 쓸 때는 이 방법. install.md 5-0절
 #   deploy/build-app.sh <도메인> [apk|aab|both] [--dry-run]
-#       예) deploy/build-app.sh example.com          → 출시용 APK (기본값 apk)
-#           deploy/build-app.sh example.com both     → APK + AAB
-#       앱이 https://api.<도메인>/v1 서버에 접속하도록 apps/workout/.env.prod를 만들고 release 빌드한다.
+#       예) deploy/build-app.sh example.com both     → APK + AAB (기본값 apk)
+#       새로 산 도메인(맨 위 주소)용: 앱이 https://api.<도메인>/v1 서버에 접속.
+#   두 방법 모두 apps/workout/.env.prod를 만들고 release 빌드한다.
 #   deploy/build-app.sh --lan <PC의 LAN IP> [--dry-run]
 #       예) deploy/build-app.sh --lan 192.168.0.10
 #       도메인 없이 같은 와이파이에서 시험하는 debug APK (http://<IP>:8080). apps/workout/.env.lan 사용.
 #   --dry-run : 실제로 빌드하지 않고 무엇을 할지만 보여 준다(.env 파일도 만들지 않음).
 #
-# melos로: melos run workout:build -- example.com both
+# melos로: melos run workout:build -- --host engedu.aivem.xyz both
+#          melos run workout:build -- example.com both
 #          melos run workout:build -- --lan 192.168.0.10
 #
 # 결과는 저장소 맨 위 dist/ 폴더에 복사된다 (git에 올라가지 않음).
@@ -24,14 +29,14 @@ DIST="$REPO/dist"
 CMAKE_BIN="$HOME/Android/Sdk/cmake/3.22.1/bin"
 
 usage() {
-  sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   exit "${1:-1}"
 }
 
 # ── 인자 읽기 ─────────────────────────────────────────────
 DRY_RUN=0
 MODE=""        # prod | lan
-DOMAIN=""
+HOST=""        # 앱이 접속할 서버 주소 (예: engedu.aivem.xyz, api.example.com)
 LAN_IP=""
 KIND=""
 args=()
@@ -57,13 +62,36 @@ if [ "$1" = "--lan" ]; then
   KIND=apk
 else
   MODE=prod
-  DOMAIN="${1,,}"          # 소문자로
-  DOMAIN="${DOMAIN#https://}"; DOMAIN="${DOMAIN#http://}"; DOMAIN="${DOMAIN%/}"
-  DOMAIN="${DOMAIN#api.}"   # 실수로 api.까지 넣어도 받아 준다
-  KIND="${2:-apk}"
-  [ $# -le 2 ] || { echo "오류: 인자가 너무 많습니다." >&2; usage 1; }
-  if ! [[ "$DOMAIN" =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$ ]]; then
-    echo "오류: 도메인 형식이 아닙니다: '$1'  (예: example.com — https://, api. 없이)" >&2
+  clean_name() {   # 소문자로, https:// 와 끝의 / 는 떼어 준다
+    local n="${1,,}"
+    n="${n#https://}"; n="${n#http://}"; n="${n%/}"
+    printf '%s' "$n"
+  }
+  if [ "$1" = "--host" ]; then
+    # 주소를 적힌 그대로 사용 (api. 를 붙이지 않음)
+    [ $# -ge 2 ] || { echo "오류: --host 뒤에 서버 주소를 주세요. 예) --host engedu.aivem.xyz" >&2; exit 1; }
+    HOST="$(clean_name "$2")"
+    KIND="${3:-apk}"
+    [ $# -le 3 ] || { echo "오류: 인자가 너무 많습니다." >&2; usage 1; }
+    NAME_HINT="예: engedu.aivem.xyz — https:// 없이"
+  else
+    # 도메인 방식: api.<도메인>
+    DOMAIN="$(clean_name "$1")"
+    DOMAIN="${DOMAIN#api.}"   # 실수로 api.까지 넣어도 받아 준다
+    HOST="api.$DOMAIN"
+    KIND="${2:-apk}"
+    [ $# -le 2 ] || { echo "오류: 인자가 너무 많습니다." >&2; usage 1; }
+    NAME_HINT="예: example.com — https://, api. 없이. 하위 주소를 그대로 쓰려면 --host"
+    # 점이 2개 이상(예: engedu.aivem.xyz)이면 api.engedu.aivem.xyz 는 두 단계 하위 주소라
+    # Cloudflare 무료 인증서가 덮지 않는다 → --host 를 쓰라고 알려 준다.
+    # (example.co.kr 처럼 원래 점이 2개인 도메인도 있으므로 멈추지는 않고 경고만)
+    if [[ "$DOMAIN" == *.*.* ]]; then
+      echo "⚠️  경고: '$DOMAIN' 이(가) 하위 주소라면 api.$DOMAIN 은 Cloudflare 무료 인증서가 덮지 않습니다." >&2
+      echo "    하위 주소를 그대로 쓰려면:  deploy/build-app.sh --host $DOMAIN $KIND   (example.co.kr 같은 도메인이면 무시)" >&2
+    fi
+  fi
+  if ! [[ "$HOST" =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$ ]]; then
+    echo "오류: 서버 주소 형식이 아닙니다: '$HOST'  ($NAME_HINT)" >&2
     exit 1
   fi
   case "$KIND" in apk|aab|both) ;; *) echo "오류: 종류는 apk, aab, both 중 하나: '$KIND'" >&2; exit 1 ;; esac
@@ -96,7 +124,7 @@ fi
 # ── 환경값 파일 만들기 (.env.example을 바탕으로 서버 주소만 바꾼다) ──
 if [ "$MODE" = prod ]; then
   ENV_FILE="$APP_DIR/.env.prod"
-  BASE_URL="https://api.$DOMAIN/v1"
+  BASE_URL="https://$HOST/v1"
 else
   ENV_FILE="$APP_DIR/.env.lan"
   BASE_URL="http://$LAN_IP:8080/v1"
@@ -117,7 +145,7 @@ run() {
 
 echo "════════════════════════════════════════════"
 if [ "$MODE" = prod ]; then
-  echo " 출시용 빌드: $KIND   서버: https://api.$DOMAIN"
+  echo " 출시용 빌드: $KIND   서버: https://$HOST"
 else
   echo " LAN 시험용 debug APK   서버: http://$LAN_IP:8080"
 fi
@@ -152,11 +180,11 @@ if [ "$MODE" = lan ]; then
 else
   if [ "$KIND" = apk ] || [ "$KIND" = both ]; then
     run flutter build apk --release --dart-define-from-file="$ENV_NAME"
-    outputs+=("$APP_DIR/build/app/outputs/flutter-apk/app-release.apk|$DIST/$APP-$VERSION_FILE-$DOMAIN.apk")
+    outputs+=("$APP_DIR/build/app/outputs/flutter-apk/app-release.apk|$DIST/$APP-$VERSION_FILE-$HOST.apk")
   fi
   if [ "$KIND" = aab ] || [ "$KIND" = both ]; then
     run flutter build appbundle --release --dart-define-from-file="$ENV_NAME"
-    outputs+=("$APP_DIR/build/app/outputs/bundle/release/app-release.aab|$DIST/$APP-$VERSION_FILE-$DOMAIN.aab")
+    outputs+=("$APP_DIR/build/app/outputs/bundle/release/app-release.aab|$DIST/$APP-$VERSION_FILE-$HOST.aab")
   fi
 fi
 
@@ -188,7 +216,7 @@ else
 fi
 if [ "$MODE" = prod ]; then
   echo " 서명: $SIGN_DESC"
-  echo " 앱이 접속할 서버: https://api.$DOMAIN  — 휴대폰 브라우저로 https://api.$DOMAIN/health 가 열리는지 먼저 확인"
+  echo " 앱이 접속할 서버: https://$HOST  — 휴대폰 브라우저로 https://$HOST/health 가 열리는지 먼저 확인"
 else
   echo " 서명: 디버그 키 (debug 빌드 — 시험 전용)"
   echo " 앱이 접속할 서버: http://$LAN_IP:8080  — 개발 서버(melos run api:dev)가 켜져 있고"

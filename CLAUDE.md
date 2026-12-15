@@ -86,7 +86,7 @@ app_english/
 | `melos run test` | Dart·Flutter 테스트 + 서버 테스트 |
 | `melos run emulator` | 안드로이드 에뮬레이터(`factory_pixel`) 켜기 |
 | `melos run workout:run` | workout 앱 실행 (`apps/workout/.env` 주입) |
-| `melos run workout:build -- <도메인> [apk\|aab\|both]` | 휴대폰 설치용 출시 빌드 → `dist/` (`apps/workout/.env.prod` 자동 생성, 서버 `https://api.<도메인>`). `-- --lan <PC IP>` = 같은 와이파이 시험용 debug APK. 끝에 `--dry-run`이면 미리보기만 (install.md 6절) |
+| `melos run workout:build -- --host engedu.aivem.xyz [apk\|aab\|both]` | 휴대폰 설치용 출시 빌드 → `dist/` (`apps/workout/.env.prod` 자동 생성, 서버 `https://engedu.aivem.xyz` — 운영 주소. `--host`는 주소를 그대로 쓴다. `-- <도메인>`이면 `https://api.<도메인>`. 두 단계 하위 주소는 Cloudflare 무료 인증서가 안 덮으므로 `api.engedu...` 금지). `-- --lan <PC IP>` = 같은 와이파이 시험용 debug APK. 끝에 `--dry-run`이면 미리보기만 (install.md 6절) |
 | `melos run db:up` / `db:down` | 로컬 PostgreSQL 켜기/끄기 (포트 54329) |
 | `melos run db:migrate` | 마이그레이션 최신 적용 |
 | `melos run db:new -- "설명"` | 새 마이그레이션 파일 생성 |

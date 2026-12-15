@@ -9,7 +9,11 @@
 > 중간에 Cloudflare 웹사이트(대시보드)에 들어가는 단계가 있지만, 그건 **처음 설정할 때 한 번만** 쓰는 관리 화면이다.
 > 앱 사용자는 웹 화면을 전혀 보지 않는다. 휴대폰 앱만 쓴다.
 
-> 문서 안의 `example.com`은 **내가 산 도메인**으로 바꿔 읽는다. (예: `myenglish.com`이면 `api.example.com` → `api.myenglish.com`)
+> **이 PC(운영자)의 실제 서버 주소는 `engedu.aivem.xyz` 이다.** 이미 가진 도메인 `aivem.xyz`의 하위 주소를 쓰므로
+> **도메인을 새로 사지 않는다.** → 먼저 [5-0절 "이 PC의 실제 설정"](#5-0-이-pc의-실제-설정-engeduaivemxyz)을 본다.
+> 문서 곳곳의 `api.example.com`은 **`engedu.aivem.xyz`로 바꿔 읽는다.** (`api.`를 붙이지 않는다 — 5-0절 인증서 설명)
+>
+> (일반 안내) 도메인을 새로 사는 경우에는 `example.com`을 **내가 산 도메인**으로 바꿔 읽는다. (예: `myenglish.com`이면 `api.example.com` → `api.myenglish.com`)
 > 경로 `~/src_claude/app_english`는 이 저장소 위치다. 다른 곳에 받았다면 그 경로로 바꾼다.
 
 작성 기준일: 2026-12-15. Cloudflare 화면 메뉴 이름은 자주 바뀐다. 다르면 각 절의 **공식 문서 링크**를 먼저 본다.
@@ -24,11 +28,11 @@
  │  workout 앱  ← APK 파일로 설치 │
  │  · 녹음 파일은 여기에만 저장   │──── 개인정보처리방침·계정 삭제 안내 열기 ───▶ GitHub Pages
  └──────────────┬────────────────┘     (https://oc-jspark.github.io/app_english/…, 무료 정적 문서)
-                │ https://api.example.com/v1/...   (HTTPS = 암호화된 인터넷 통신)
+                │ https://engedu.aivem.xyz/v1/...   (HTTPS = 암호화된 인터넷 통신)
                 ▼
  ┌───────────────────────────────┐
  │ Cloudflare (인터넷 회사)       │  도메인 주인 확인, HTTPS 인증서, 공격 막기(요청 횟수 제한 등)
- │  "api.example.com" 입구        │
+ │  "engedu.aivem.xyz" 입구       │
  └──────────────┬────────────────┘
                 │ Cloudflare Tunnel  — 이 PC가 먼저 Cloudflare 쪽으로 "나가는" 통로를 열어 두고,
                 │                      요청은 그 통로를 거꾸로 타고 들어온다 (공유기 설정 필요 없음)
@@ -43,12 +47,12 @@
    데이터베이스 PostgreSQL 16  (docker 컨테이너 app_factory_postgres, 매일 새벽 4시 백업)
 ```
 
-**휴대폰** — 사용자는 앱(APK)을 설치해 쓴다. 앱 안에는 "서버 주소는 `https://api.example.com`"이라는 정보가 빌드할 때 들어간다(6절).
+**휴대폰** — 사용자는 앱(APK)을 설치해 쓴다. 앱 안에는 "서버 주소는 `https://engedu.aivem.xyz`"라는 정보가 빌드할 때 들어간다(6절).
 앱이 로그인·학습 기록 저장 같은 일을 할 때마다 이 주소로 요청을 보낸다.
 **말하기 연습 녹음 파일은 휴대폰 안에만 저장**되고 서버로 보내지 않는다(서버에는 녹음 길이·시각 같은 정보만 간다).
 로그인 정보(토큰)도 휴대폰의 보안 저장소에 둔다.
 
-**Cloudflare** — 도메인(`example.com`)을 사고, `api.example.com`으로 온 요청을 이 PC로 넘겨 주는 회사다.
+**Cloudflare** — 도메인(`aivem.xyz`)의 DNS를 맡고, `engedu.aivem.xyz`로 온 요청을 이 PC로 넘겨 주는 회사다. (새로 시작하는 경우에는 여기서 도메인도 산다)
 HTTPS 인증서를 무료로 붙여 주고, 비밀번호 마구 대입 같은 공격을 앞에서 막는다.
 이 PC는 Cloudflare Tunnel로 Cloudflare에 **먼저 연결해 두기만** 하므로, 공유기 포트포워딩·고정 IP가 필요 없고 방화벽은 "들어오는 연결 전부 막기"로 둬도 된다.
 
@@ -60,8 +64,8 @@ API 서버와 DB는 **이 PC 안(127.0.0.1)에서만** 접속을 받는다. 인�
 앱의 설정 화면에서 이 주소를 연다. 서버(이 PC)와는 관계없고, 이 PC가 꺼져 있어도 열린다.
 
 > **웹 화면(대시보드)은 처음 설정 때 한 번만 쓰고, 실제 사용은 휴대폰 앱에서 합니다.**
-> Cloudflare 대시보드(dash.cloudflare.com)는 도메인 구매·터널 연결·보안 규칙을 정할 때 나(운영자)만 들어간다.
-> 서버에는 사용자가 보는 웹페이지가 없다. 브라우저로 `https://api.example.com/health`를 여는 것은 "서버가 살아 있나" 확인용일 뿐이다.
+> Cloudflare 대시보드(dash.cloudflare.com)는 터널 연결·보안 규칙을 정할 때(새로 시작하면 도메인 구매도) 나(운영자)만 들어간다.
+> 서버에는 사용자가 보는 웹페이지가 없다. 브라우저로 `https://engedu.aivem.xyz/health`를 여는 것은 "서버가 살아 있나" 확인용일 뿐이다.
 
 ### 무엇이 어디에 저장되나
 
@@ -77,7 +81,7 @@ API 서버와 DB는 **이 PC 안(127.0.0.1)에서만** 접속을 받는다. 인�
 
 | 항목 | 비용 | 비고 |
 |---|---|---|
-| 도메인 (Cloudflare Registrar) | `.com` 기준 **1년 약 10~11달러(약 1만 5천 원)** | Cloudflare는 도매가 그대로 받는다. 정확한 값은 구매 화면 가격을 본다. 매년 자동 갱신(기본 켜짐) |
+| 도메인 | **이 PC: 추가 비용 없음** (이미 가진 `aivem.xyz`의 하위 주소 `engedu` 사용) | (새로 살 때) Cloudflare Registrar `.com` 기준 1년 약 10~11달러. 매년 자동 갱신(기본 켜짐) |
 | Cloudflare 계정·DNS·HTTPS 인증서 | 무료 (Free 요금제) | |
 | Cloudflare Tunnel | 무료 | |
 | GitHub Pages | 무료 | |
@@ -93,17 +97,23 @@ API 서버와 DB는 **이 PC 안(127.0.0.1)에서만** 접속을 받는다. 인�
 
 위에서부터 하나씩 한다. 각 줄의 절에 자세한 방법이 있다.
 
-- [ ] **0. (선택) 도메인 사기 전에 집 와이파이로 먼저 시험** — [6-5절 LAN 테스트용 APK](#6-5-lan-테스트용-apk-도메인-사기-전-같은-와이파이에서-시험)
+> **이 PC는 2·3번 대부분이 이미 되어 있다**(2026-12-15 확인): `aivem.xyz`가 Cloudflare에 있고, 기존 터널에 `engedu.aivem.xyz` 주소가 연결돼
+> `https://engedu.aivem.xyz/health`가 열린다. 남은 일은 [5-0절](#5-0-이-pc의-실제-설정-engeduaivemxyz)의 "해야 할 일"만 하면 된다.
+
+- [ ] **0. (선택) 인터넷 연결 전에 집 와이파이로 먼저 시험** — [6-5절 LAN 테스트용 APK](#6-5-lan-테스트용-apk-도메인-사기-전-같은-와이파이에서-시험)
 - [ ] **1. 서버 준비 (이 PC)** — 운영용 비밀값 → DB 켜기·표 만들기·콘텐츠 넣기 → API 서버 상시 실행 ([4절](#4-운영-서버-만들기-이-pc))
       확인: `curl http://127.0.0.1:8080/health` → `{"status":"ok"}`
-- [ ] **2. Cloudflare 가입·도메인 구매** ([5-1](#5-1-cloudflare-가입과-도메인-구매)) → **HTTPS 설정** ([5-2](#5-2-httpsssltls-설정)) — 대시보드에서 한 번만
-- [ ] **3. 터널 연결** ([5-3](#5-3-cloudflare-tunnel-만들기)) → **`api.example.com` 주소 연결** ([5-4](#5-4-공개-주소-apiexamplecom-연결)) → **보안 규칙** ([5-5](#5-5-권장-보안-설정))
-- [ ] **4. 휴대폰 브라우저로 서버 확인** — 휴대폰 **와이파이를 끄고(데이터망으로)** Chrome에서 `https://api.example.com/health` 열기
+- [ ] **2. Cloudflare·도메인** — **이 PC: 건너뜀**(`aivem.xyz` 이미 있음) → HTTPS 설정만 확인 ([5-2](#5-2-httpsssltls-설정)).
+      (새로 시작하는 경우: 가입·도메인 구매 [5-1](#5-1-cloudflare-가입과-도메인-구매))
+- [ ] **3. 터널 연결** — **이 PC: [5-0절](#5-0-이-pc의-실제-설정-engeduaivemxyz)대로 기존 터널의 `engedu.aivem.xyz` 주소만 확인·수정** → **보안 규칙** ([5-5](#5-5-권장-보안-설정))
+      (새로 시작하는 경우: [5-3](#5-3-cloudflare-tunnel-만들기) → [5-4](#5-4-공개-주소-apiexamplecom-연결))
+- [ ] **4. 휴대폰 브라우저로 서버 확인** — 휴대폰 **와이파이를 끄고(데이터망으로)** Chrome에서 `https://engedu.aivem.xyz/health` 열기
       → 화면에 `{"status":"ok"}` 글자만 보이면 성공. (이건 확인용이다. 앱 사용자가 이 화면을 볼 일은 없다)
-- [ ] **5. 앱 빌드 (도메인을 넣어서)** — 이 PC에서:
+- [ ] **5. 앱 빌드 (서버 주소를 넣어서)** — 이 PC에서:
       ```bash
       cd ~/src_claude/app_english
-      melos run workout:build -- example.com apk      # 결과: dist/workout-<버전>-example.com.apk
+      melos run workout:build -- --host engedu.aivem.xyz both
+      # 결과: dist/workout-<버전>-engedu.aivem.xyz.apk  (+ .aab)
       ```
       ([6-1절](#6-1-한-번에-빌드하기-deploybuild-appsh). Play 스토어에 올릴 거면 먼저 서명 키 [6-2절](#6-2-출시-서명-키-만들기-처음-한-번만))
 - [ ] **6. 휴대폰에 APK 설치** — USB 케이블(`adb install`) 또는 파일 보내기 → "알 수 없는 앱 설치" 허용 → Play 프로텍트 경고 넘기기 ([2-2절](#2-2-휴대폰에-apk-설치하기))
@@ -127,7 +137,7 @@ APK는 안드로이드 앱 설치 파일이다. Play 스토어를 거치지 않�
    ```bash
    adb devices                                       # 목록에 기기 하나가 "device"로 보여야 한다
    cd ~/src_claude/app_english
-   adb install -r dist/workout-0.1.0-1-example.com.apk   # 파일 이름은 ls dist/ 로 확인
+   adb install -r dist/workout-0.1.0-1-engedu.aivem.xyz.apk   # 파일 이름은 ls dist/ 로 확인
    ```
    `Success`가 나오면 휴대폰 앱 목록에 workout이 생긴다. (`-r` = 이미 있으면 데이터는 두고 새 버전으로 바꾸기)
    - `unauthorized`로 보이면 휴대폰 화면의 허용 창을 누른다. 에뮬레이터가 켜져 있으면 기기가 두 개라 `adb -d install ...`(`-d` = 실제 USB 기기)로 한다.
@@ -162,7 +172,7 @@ APK는 안드로이드 앱 설치 파일이다. Play 스토어를 거치지 않�
 | 언제 | 내 휴대폰 시험, 친구 몇 명에게 파일로 나눠 주기 | Play 스토어 출시(내부 테스트 트랙 포함) |
 | 필요한 것 | 없음 (서명 키 없으면 디버그 키로 서명돼도 설치는 됨) | **업로드 키**(6-2절) + **Play Console 개발자 계정(1회 25달러)** |
 | 업데이트 | 새 APK를 다시 보내 설치해야 함 | Play 스토어가 자동 업데이트 |
-| 빌드 | `melos run workout:build -- example.com apk` | `melos run workout:build -- example.com aab` (둘 다: `both`) |
+| 빌드 | `melos run workout:build -- --host engedu.aivem.xyz apk` | `melos run workout:build -- --host engedu.aivem.xyz aab` (둘 다: `both`) |
 
 - Play 스토어의 **내부 테스트**(최대 100명, 심사 대기 거의 없음)로 지인에게 배포하면 Play 프로텍트 경고 없이 설치된다.
   새 개인 개발자 계정은 **정식 출시 전에 비공개 테스트(일정 인원·기간)를 거쳐야 한다**는 규칙이 있으니 Play Console 안내를 따른다.
@@ -419,7 +429,81 @@ cloudflared는 실제 접속자 IP와 `https` 여부를 `X-Forwarded-For`/`X-For
 
 ## 5. Cloudflare 설정 (도메인 + 터널 + HTTPS + 보안)
 
+> **이 PC는 5-0절만 보면 된다.** 5-1(도메인 구매)·5-3(터널 만들기)·5-4는 **새로 시작하는 경우**의 일반 안내다.
+> 5-2(HTTPS)·5-5(보안 규칙)는 이 PC도 한다(도메인 자리에 `aivem.xyz`를 고른다).
+
+### 5-0. 이 PC의 실제 설정 (`engedu.aivem.xyz`)
+
+**왜 `api.engedu.aivem.xyz`가 아니라 `engedu.aivem.xyz` 인가 — 무료 HTTPS 인증서 범위**
+
+Cloudflare 무료 인증서(Universal SSL)는 **맨 위 주소(`aivem.xyz`)와 한 단계 하위 주소(`*.aivem.xyz`, 예: `engedu.aivem.xyz`)만** 덮는다.
+`api.engedu.aivem.xyz`처럼 **두 단계** 하위 주소는 "덮지 않으며 올바른 인증서를 내보내지 않는다"고 공식 문서에 적혀 있다(유료 Advanced Certificate Manager가 필요).
+공식 문서: https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/ (2026-12-15 확인)
+그래서 **API 서버 주소 = `engedu.aivem.xyz` 그 자체**로 한다. 앱이 접속하는 주소:
+
+| 값 | 주소 |
+|---|---|
+| `AUTH_URL` | `https://engedu.aivem.xyz/v1/auth` |
+| `DATA_API_URL` | `https://engedu.aivem.xyz/v1` |
+| 개인정보처리방침·계정 삭제 안내 | 그대로 GitHub Pages (`https://oc-jspark.github.io/app_english/...`) — 서버 주소와 무관 |
+
+**현재 상태 (2026-12-15, 이 PC에서 읽기만 해서 확인)**
+
+- `aivem.xyz`는 이미 Cloudflare에 있다 → **도메인 구매(5-1) 필요 없음.**
+- 이 PC의 `cloudflared.service`(실행 중)는 **대시보드에서 관리하는 터널**(토큰 방식)이다. 그래서 PC에는 `config.yml`이 없고,
+  공개 주소 목록은 **대시보드**에 있다. 이 터널에 이미 다음 주소가 연결돼 있다:
+
+  | 공개 주소 | 넘겨주는 곳 (Service URL) |
+  |---|---|
+  | `aivem.xyz` | `http://10.10.40.53:80` (다른 프로젝트) |
+  | `engedu.aivem.xyz` | `http://10.10.40.53:8080` ← 앱 공장 API |
+  | (그 밖 모두) | `http_status:404` (맨 마지막 "나머지 전부" 규칙) |
+
+- `curl https://engedu.aivem.xyz/health` → `{"status":"ok"}`, 인증서 정상. **즉 인터넷 연결은 이미 된다.**
+
+**해야 할 일 (손으로, 대시보드에서)**
+
+1. **Service URL을 `http://localhost:8080`으로 바꾸기 (중요)**
+   지금 값 `http://10.10.40.53:8080`은 개발 서버(`melos run api:dev`, 모든 네트워크에서 받음)일 때만 된다.
+   운영 서비스 `factory-api`(4-3절)는 **127.0.0.1에서만** 받으므로, 그대로 두면 운영 서비스로 바꾸는 순간 **502 오류**가 난다.
+   또 서버가 "127.0.0.1(=cloudflared)이 보낸 머리글만 믿는다"(4-3절)로 설정돼 있어서, localhost로 받아야 로그에 실제 접속자 IP가 찍힌다.
+   - Cloudflare 대시보드 → **Networking → Tunnels**(또는 **Zero Trust → Networks → Tunnels**) → 이 PC의 터널 이름 클릭
+   - **Routes** 탭(옛 화면: **Public Hostname**) → `engedu.aivem.xyz` 줄의 **⋯ → Edit**
+   - **Service URL**: `http://localhost:8080` (옛 화면: Type `HTTP`, URL `localhost:8080`), Path는 비움 → **Save**
+   - 대시보드에서 바꾼 값은 터널이 몇 초 안에 스스로 받아 간다. **cloudflared를 재시작할 필요 없다.**
+   - `aivem.xyz` 줄(다른 프로젝트)은 건드리지 않는다.
+2. **확인** (이 PC 또는 휴대폰 데이터망에서):
+   ```bash
+   curl https://engedu.aivem.xyz/health        # → {"status":"ok"}
+   ```
+   운영 서비스로 바꾼 뒤(4-3절 `sudo deploy/install-services.sh`)에도 한 번 더 확인한다.
+3. **보안 규칙** — 5-5절. 도메인 선택 화면에서 **`aivem.xyz`** 를 고른다.
+   **주의: 규칙은 `aivem.xyz` 전체(다른 프로젝트 사이트 포함)에 걸린다.**
+   - 요청 횟수 제한: 무료 요금제는 조건에 **경로(Path)만** 쓸 수 있고(주소 이름으로 구분 불가) **규칙이 1개뿐**이다.
+     `/v1/auth/`로 시작하는 경로에만 걸리므로 다른 사이트에는 보통 영향이 없다.
+     이미 `aivem.xyz`에 요청 횟수 제한 규칙이 1개 있다면 새로 못 만든다 → 그 규칙 조건에 `/v1/auth/`를 **OR로 추가**한다.
+   - `/docs` 숨기기 규칙은 `http.host eq "engedu.aivem.xyz"` 로 쓴다(다른 사이트에는 영향 없음).
+   - HTTPS 설정(5-2절)의 Always Use HTTPS·최소 TLS 1.2도 `aivem.xyz` 전체에 적용된다. 다른 사이트가 http만 쓰는 게 아니라면 그대로 켜도 된다.
+4. **앱 빌드**:
+   ```bash
+   cd ~/src_claude/app_english
+   melos run workout:build -- --host engedu.aivem.xyz both
+   ```
+   `--host`는 주소를 **적힌 그대로** 쓴다(`api.`를 붙이지 않음). 결과: `dist/workout-<버전>-engedu.aivem.xyz.apk` / `.aab` (6-1절)
+
+> 참고 — 대시보드 대신 **설정 파일(`config.yml`)로 관리하는 터널**이라면(이 PC는 아님), `ingress:` 목록에서
+> 맨 마지막 `- service: http_status:404`(나머지 전부) **보다 위에** 아래 두 줄을 넣고 `sudo systemctl restart cloudflared` 한다.
+> 규칙은 위에서부터 차례로 맞춰 보기 때문에, 404 규칙 아래에 넣으면 절대 닿지 않는다.
+> ```yaml
+>   - hostname: engedu.aivem.xyz
+>     service: http://localhost:8080
+> ```
+> 그리고 DNS는 `cloudflared tunnel route dns <터널이름> engedu.aivem.xyz`로 만든다.
+> (공식 문서: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/configure-tunnels/local-management/configuration-file/)
+
 ### 5-1. Cloudflare 가입과 도메인 구매
+
+> **이 PC는 건너뛴다** — `aivem.xyz`가 이미 있다(5-0절). 도메인을 새로 사는 경우에만 본다.
 
 공식 문서: https://developers.cloudflare.com/registrar/get-started/register-domain/
 
@@ -453,6 +537,7 @@ Cloudflare에서 산 도메인은 DNS도 자동으로 Cloudflare가 맡으므로
 공식 문서: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-remote-tunnel/
 
 > ⚠️ **이 PC에는 이미 다른 프로젝트의 터널(`cloudflared.service`, 실행 중)이 하나 있다.** (2026-12-15 확인, cloudflared 2026.11.1 apt 패키지)
+> - **이 PC는 A 방법으로 이미 되어 있다**: 그 터널에 `engedu.aivem.xyz`가 연결돼 있다 → **5-0절만 하면 되고 이 절은 건너뛴다.**
 > - **A. 그 터널이 같은 Cloudflare 계정에 있다면(권장, 가장 쉬움)**: 새 터널을 만들지 말고 그 터널에 **경로만 추가**한다 → 5-4절로 바로 간다.
 > - **B. 다른 계정이거나 따로 관리하고 싶다면**: 아래 "B 방법"을 따른다. 이때 대시보드가 보여 주는 `sudo cloudflared service install ...` 명령은 **실행하지 않는다**
 >   (이미 있는 `cloudflared.service`와 이름이 겹쳐 실패하거나 기존 터널을 건드릴 수 있음).
@@ -501,6 +586,8 @@ systemctl status cloudflared-appfactory --no-pager   # B 방법
 
 ### 5-4. 공개 주소 `api.example.com` 연결
 
+> **이 PC는 5-0절**(`engedu.aivem.xyz`, Subdomain `engedu` / Domain `aivem.xyz`). 아래는 도메인을 새로 산 경우의 일반 안내다.
+
 1. **Networking → Tunnels** → 사용할 터널 이름 클릭 (A 방법이면 기존 터널, 아니면 `app-factory`).
 2. **Routes** 탭(옛 화면: **Public Hostname** 탭) → **Add route** → **Published application**(옛 화면: **Add a public hostname**).
 3. 입력:
@@ -517,7 +604,9 @@ curl https://api.example.com/health
 → `{"status":"ok"}` 이면 **인터넷에서 서버에 접속되는 것**이다. 휴대폰 브라우저로 `https://api.example.com/health`를 열어 봐도 된다(2-1 체크리스트 4번).
 이 주소는 확인용이다. 서버에는 사람이 보는 웹페이지가 없고, 실제 사용은 휴대폰 앱이 이 주소로 요청을 보내는 방식이다.
 
-> 주소 하나(`api.`)만 쓰는 이유: 하위 도메인이 두 단계(`a.b.example.com`)이면 유료 인증서가 필요하다.
+> 주소 하나(`api.`)만 쓰는 이유: 하위 도메인이 두 단계(`a.b.example.com`)이면 유료 인증서가 필요하다
+> (https://developers.cloudflare.com/ssl/edge-certificates/universal-ssl/limitations/).
+> 그래서 이미 하위 주소인 `engedu.aivem.xyz` 같은 경우에는 `api.`를 붙이지 않고 그 주소를 그대로 쓴다(5-0절, 빌드는 `--host`).
 
 ### 5-5. 권장 보안 설정
 
@@ -526,7 +615,8 @@ curl https://api.example.com/health
 비밀번호를 마구 대입하는 공격을 늦춘다. 공식 문서: https://developers.cloudflare.com/waf/rate-limiting-rules/
 무료 요금제 조건: 규칙 1개, 기준은 IP, 측정 시간 10초, 차단 시간 10초.
 
-1. 도메인 선택 → **Security → Security rules**(옛 화면: **Security → WAF → Rate limiting rules**) → **Create rule → Rate limiting rule**.
+1. 도메인 선택(**이 PC: `aivem.xyz`**) → **Security → Security rules**(옛 화면: **Security → WAF → Rate limiting rules**) → **Create rule → Rate limiting rule**.
+   (무료 요금제는 조건에 경로만 쓸 수 있어 `aivem.xyz` 아래 모든 주소의 `/v1/auth/` 경로에 걸린다 — 5-0절 3번)
 2. 이름: `auth-rate-limit`
 3. 조건(If incoming requests match): **Field** `URI Path`, **Operator** `starts with`, **Value** `/v1/auth/`
    (또는 Edit expression: `starts_with(http.request.uri.path, "/v1/auth/")`)
@@ -537,7 +627,7 @@ curl https://api.example.com/health
 
 확인: 아래를 실행하면 마지막 몇 줄에서 `429`가 나온다(정상 사용자는 10초에 10번 로그인하지 않는다).
 ```bash
-for i in $(seq 1 15); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://api.example.com/v1/auth/login -H 'content-type: application/json' -d '{}'; done
+for i in $(seq 1 15); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://engedu.aivem.xyz/v1/auth/login -H 'content-type: application/json' -d '{}'; done
 ```
 
 #### (2) 운영에서 API 문서(`/docs`) 숨기기
@@ -558,12 +648,12 @@ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/docs   # → 404
 2. 이름: `hide-api-docs`
 3. **Edit expression**에 붙여넣기:
    ```
-   (http.host eq "api.example.com" and (http.request.uri.path in {"/docs" "/docs/oauth2-redirect" "/redoc" "/openapi.json"}))
+   (http.host eq "engedu.aivem.xyz" and (http.request.uri.path in {"/docs" "/docs/oauth2-redirect" "/redoc" "/openapi.json"}))
    ```
-   (`api.example.com`을 내 주소로 바꾼다)
+   (이 PC의 주소. 도메인을 새로 산 경우에는 `api.example.com` 같은 내 주소로 바꾼다)
 4. Action: **Block** → **Deploy**.
 
-확인: `curl -s -o /dev/null -w "%{http_code}\n" https://api.example.com/docs` → `403`.
+확인: `curl -s -o /dev/null -w "%{http_code}\n" https://engedu.aivem.xyz/docs` → `403`.
 
 #### (3) Bot Fight Mode — 켜지 않는다
 
@@ -574,39 +664,49 @@ Bot Fight Mode는 사람이 아닌 프로그램 요청에 확인 과제를 내�
 
 ## 6. 앱 빌드해서 휴대폰에 넣기
 
-앱(APK/AAB)을 만들 때 **"어느 서버에 접속할지"가 앱 안에 박힌다.** 그래서 도메인을 정한 뒤 빌드한다.
+앱(APK/AAB)을 만들 때 **"어느 서버에 접속할지"가 앱 안에 박힌다.** 그래서 서버 주소를 정한 뒤 빌드한다. (이 PC: `engedu.aivem.xyz`)
 
 | 파일 | 서버 주소 | 쓰는 곳 |
 |---|---|---|
 | `apps/workout/.env` | `http://10.0.2.2:8080` (에뮬레이터 → 이 PC) | 개발: `melos run workout:run` |
-| `apps/workout/.env.prod` | `https://api.example.com` | 휴대폰용 출시 빌드 (6-1) — 스크립트가 자동으로 만든다 |
+| `apps/workout/.env.prod` | `https://engedu.aivem.xyz` (이 PC) | 휴대폰용 출시 빌드 (6-1) — 스크립트가 자동으로 만든다 |
 | `apps/workout/.env.lan` | `http://<PC의 LAN IP>:8080` | 같은 와이파이 시험용 debug APK (6-5) — 스크립트가 자동으로 만든다 |
 
 (`.env.*`는 `.gitignore`로 커밋되지 않는다. 다만 이 값들은 앱 안에 그대로 들어가 누구나 볼 수 있는 **공개값**이다. 비밀값은 넣지 않는다.)
 
 ### 6-1. 한 번에 빌드하기 (`deploy/build-app.sh`)
 
+**이 PC (서버 주소 `engedu.aivem.xyz`):**
 ```bash
 cd ~/src_claude/app_english
-melos run workout:build -- example.com apk     # 휴대폰 설치용 APK
-melos run workout:build -- example.com aab     # Play 스토어용 AAB
-melos run workout:build -- example.com both    # 둘 다
-# melos 없이 직접: deploy/build-app.sh example.com both
+melos run workout:build -- --host engedu.aivem.xyz apk     # 휴대폰 설치용 APK
+melos run workout:build -- --host engedu.aivem.xyz aab     # Play 스토어용 AAB
+melos run workout:build -- --host engedu.aivem.xyz both    # 둘 다
+# melos 없이 직접: deploy/build-app.sh --host engedu.aivem.xyz both
 ```
+
+주소를 넣는 방법은 두 가지다:
+
+| 쓰는 법 | 앱이 접속하는 주소 | 언제 |
+|---|---|---|
+| `--host engedu.aivem.xyz` | `https://engedu.aivem.xyz/v1` (적힌 그대로) | 이미 가진 도메인의 하위 주소를 쓸 때 (**이 PC**) |
+| `example.com` | `https://api.example.com/v1` (앞에 `api.`를 붙임) | 도메인을 새로 사서 맨 위 주소를 넣을 때 |
+
+`engedu.aivem.xyz`처럼 이미 하위 주소인 것을 `--host` 없이 넣으면 `api.engedu.aivem.xyz`가 되어 무료 인증서가 안 맞는다는 **경고**가 나온다(5-0절).
 
 스크립트가 하는 일:
 
 1. `apps/workout/.env.example`을 바탕으로 `apps/workout/.env.prod`를 만든다.
-   `AUTH_URL=https://api.example.com/v1/auth`, `DATA_API_URL=https://api.example.com/v1`로 바꾸고, `APP_ID`와 개인정보처리방침·계정 삭제 안내 주소(GitHub Pages)는 그대로 둔다.
+   `AUTH_URL=https://engedu.aivem.xyz/v1/auth`, `DATA_API_URL=https://engedu.aivem.xyz/v1`로 바꾸고, `APP_ID`와 개인정보처리방침·계정 삭제 안내 주소(GitHub Pages)는 그대로 둔다.
 2. `flutter build apk --release` / `flutter build appbundle --release`를 `--dart-define-from-file=.env.prod`로 실행한다
    (pyenv 가짜 cmake 문제를 피하려고 SDK CMake를 PATH 앞에 둔다).
-3. 결과를 저장소 맨 위 **`dist/`** 폴더에 `workout-<버전>-<도메인>.apk` / `.aab` 이름으로 복사하고, 크기와 **어떤 키로 서명했는지** 보여 준다.
+3. 결과를 저장소 맨 위 **`dist/`** 폴더에 `workout-<버전>-<서버 주소>.apk` / `.aab` 이름(예: `workout-0.1.0-1-engedu.aivem.xyz.apk`)으로 복사하고, 크기와 **어떤 키로 서명했는지** 보여 준다.
    - `apps/workout/android/key.properties`가 있으면 **업로드 키**(Play 스토어에 올릴 수 있음)
    - 없으면 **디버그 키**(내 휴대폰·친구에게 직접 설치는 되지만 Play 스토어에는 못 올림)
    - `dist/`는 git에 올라가지 않는다.
 
 빌드 전에 무엇을 할지만 보고 싶으면 끝에 `--dry-run`을 붙인다(아무것도 만들지 않음):
-`melos run workout:build -- example.com both --dry-run`
+`melos run workout:build -- --host engedu.aivem.xyz both --dry-run`
 
 빌드는 몇 분 걸린다. **같은 앱을 다른 빌드·테스트(에뮬레이터 실행 포함)와 동시에 빌드하지 않는다**(8절 `GeneratedPluginRegistrant` 오류).
 끝나면 [2-2절](#2-2-휴대폰에-apk-설치하기)대로 휴대폰에 설치한다.
@@ -656,7 +756,7 @@ Google Play에 올리는 앱은 **나만 가진 서명 키(업로드 키)** 로 
    `Config: release`, `Alias: upload`가 나오면 내 키다. `Config: debug`면 `key.properties`가 없거나 위치가 틀린 것이다.
    (`deploy/build-app.sh`도 시작할 때 "서명: 업로드 키 / 디버그 키"를 보여 준다.)
    빌드한 뒤 결과 파일로도 확인할 수 있다:
-   `~/.local/jdk-17/bin/keytool -printcert -jarfile dist/workout-<버전>-example.com.aab` → 소유자(Owner)가 1번에서 넣은 이름.
+   `~/.local/jdk-17/bin/keytool -printcert -jarfile dist/workout-<버전>-engedu.aivem.xyz.aab` → 소유자(Owner)가 1번에서 넣은 이름.
 4. **백업** — `upload-keystore.jks`와 비밀번호를 **PC 밖 안전한 곳 두 군데 이상**(비밀번호 관리자, 암호화한 USB 등)에 보관한다.
    잃어버리면 같은 앱의 업데이트를 올릴 수 없다(Play App Signing을 쓰면 Play Console에서 업로드 키 재설정을 요청할 수 있지만 며칠 걸린다).
    `key.properties`, `*.jks`, `*.keystore`는 `.gitignore`에 있어 git에 올라가지 않는다. **메신저·이메일·클라우드 공유 폴더에도 올리지 않는다.**
@@ -786,26 +886,26 @@ uv sync --all-packages                     # 3) Python 의존성 맞추기
 melos run db:migrate                       # 4) DB 변경 적용
 melos run db:seed                          # 5) 콘텐츠가 바뀌었으면
 sudo systemctl restart factory-api         # 6) 서버 재시작
-curl https://api.example.com/health        # 7) 확인
+curl https://engedu.aivem.xyz/health       # 7) 확인
 journalctl -u factory-api -n 50            # 8) 에러 없는지
 ```
 
 `deploy/` 안의 서비스 파일이 바뀌었으면 `sudo deploy/install-services.sh`를 다시 실행한다.
 
 **앱(휴대폰 쪽) 코드가 바뀌었으면** 서버 업데이트와 별개로 앱을 다시 빌드해 설치해야 휴대폰에 반영된다:
-`pubspec.yaml`의 버전 `+` 뒤 숫자를 올리고 → `melos run workout:build -- example.com apk` → 2-2절대로 설치(덮어 설치, 데이터 유지).
+`pubspec.yaml`의 버전 `+` 뒤 숫자를 올리고 → `melos run workout:build -- --host engedu.aivem.xyz apk` → 2-2절대로 설치(덮어 설치, 데이터 유지).
 
 ### 7-3. 상태 확인·감시
 
 | 무엇 | 명령 / 방법 |
 |---|---|
-| 바깥에서 서버 살아 있나 | `curl https://api.example.com/health` |
+| 바깥에서 서버 살아 있나 | `curl https://engedu.aivem.xyz/health` |
 | API 서버 | `systemctl status factory-api --no-pager` |
 | 터널 | `systemctl status cloudflared --no-pager` + 대시보드 **Networking → Tunnels** 상태 Healthy |
 | DB | `docker ps \| grep app_factory` → `(healthy)` |
 | 디스크 남은 공간 | `df -h ~` (80% 넘으면 오래된 백업·로그 정리) |
 
-**자동 알림(권장, 무료)**: UptimeRobot 같은 외부 감시 서비스에 `https://api.example.com/health`를 5분 간격으로 등록하면, 서버가 죽었을 때 이메일로 알려 준다.
+**자동 알림(권장, 무료)**: UptimeRobot 같은 외부 감시 서비스에 `https://engedu.aivem.xyz/health`를 5분 간격으로 등록하면, 서버가 죽었을 때 이메일로 알려 준다.
 
 로그 보관 기간 정하기: 서버 로그(접속 IP 포함)는 journald에 쌓인다. 개인정보처리방침의 "서버 로그 보관 기간"과 맞추려면 예를 들어 30일로:
 ```bash
@@ -825,7 +925,7 @@ sudo systemctl restart systemd-journald
    확인: `systemctl status suspend.target` → `masked`.
    화면 설정(설정 → 전원)에서 "자동 절전"도 끔으로 둔다. 화면 끄기(화면 보호기)는 괜찮다.
 2. **정전 뒤 자동 켜짐**: PC BIOS/UEFI 설정에서 "Restore on AC Power Loss" / "AC Power Recovery"를 **Power On**으로(메인보드마다 이름 다름).
-3. **재부팅 뒤 자동 복구 확인**: 한 번 `sudo reboot` 해 보고, **로그인하지 않은 상태로** 다른 기기에서 `curl https://api.example.com/health`가 되는지 본다.
+3. **재부팅 뒤 자동 복구 확인**: 한 번 `sudo reboot` 해 보고, **로그인하지 않은 상태로** 다른 기기에서 `curl https://engedu.aivem.xyz/health`가 되는지 본다.
    (docker → DB, factory-api, cloudflared 모두 부팅 시 자동 시작으로 설정돼 있다.)
 4. **알아 둘 한계**: 가정용 인터넷이 끊기거나 정전이 길면 그동안 서비스가 멈춘다. OS 업데이트로 재부팅하는 동안(1~2분)도 멈춘다.
    사용자가 많아지거나 끊김 없는 운영이 필요해지면 클라우드 서버로 옮기는 것을 검토한다(이 구조 그대로 옮길 수 있다).
@@ -863,13 +963,13 @@ sudo systemctl restart systemd-journald
 
 | 증상 | 원인 / 해결 |
 |---|---|
-| `curl https://api.example.com/health` 가 **502 / 1033 에러** | 터널은 됐는데 서버가 꺼져 있거나 터널이 안 붙음. `systemctl status factory-api`, `systemctl status cloudflared`(또는 `cloudflared-appfactory`). 대시보드 터널 상태가 Healthy인지, 경로의 Service URL이 `http://localhost:8080`인지 확인 |
-| `curl` 이 **Could not resolve host** | DNS 아직 반영 전(몇 분 대기) 또는 5-4절 경로를 안 만듦. 대시보드 **DNS → Records**에 `api` CNAME이 있는지 |
+| `curl https://engedu.aivem.xyz/health` 가 **502 / 1033 에러** | 터널은 됐는데 서버가 꺼져 있거나 터널이 안 붙음. `systemctl status factory-api`, `systemctl status cloudflared`(또는 `cloudflared-appfactory`). 대시보드 터널 상태가 Healthy인지, 경로의 Service URL이 `http://localhost:8080`인지 확인 (이 PC: `http://10.10.40.53:8080`으로 남아 있으면 운영 서비스에서는 502 → 5-0절 1번) |
+| `curl` 이 **Could not resolve host** | DNS 아직 반영 전(몇 분 대기) 또는 경로를 안 만듦(5-0/5-4절). 대시보드 **DNS → Records**에 `engedu`(새 도메인이면 `api`) CNAME이 있는지 |
 | `factory-api` 가 계속 재시작 (`activating (auto-restart)`) | `journalctl -u factory-api -n 50`으로 에러 확인. 흔한 원인: DB 꺼짐(`melos run db:up`), `.env` 값 오류, `.venv` 없음(`melos run setup`) |
 | 로그에 `password authentication failed for user "factory_api"` | `db/.env`의 `APP_API_DB_PASSWORD`와 DB 안 비밀번호가 다름 → 4-1절 `ALTER ROLE` |
 | `address already in use` (8080) | 개발 서버(`melos run api:dev`)가 켜져 있음. 그 터미널에서 Ctrl+C 후 `sudo systemctl restart factory-api`. 누가 쓰는지: `ss -ltnp \| grep 8080` |
 | 앱에서 로그인 시 `UNKNOWN_APP`/앱 오류 | `backend/.env`의 `ALLOWED_APP_IDS`에 앱 이름이 없음 → 추가 후 `sudo systemctl restart factory-api` |
-| 출시 앱이 서버에 **아예 연결 안 됨** | ① 휴대폰 브라우저로 `https://api.<도메인>/health`가 열리는지 먼저 본다(안 열리면 서버·터널 문제 → 위 줄들). ② 열리는데 앱만 안 되면 빌드할 때 도메인이 틀렸거나 `--dart-define-from-file=.env.prod`를 빠뜨림(개발용 `10.0.2.2` 주소로 빌드됨). `melos run workout:build -- <도메인>`으로 다시 빌드. 주소는 반드시 `https://api.<도메인>` |
+| 출시 앱이 서버에 **아예 연결 안 됨** | ① 휴대폰 브라우저로 `https://engedu.aivem.xyz/health`가 열리는지 먼저 본다(안 열리면 서버·터널 문제 → 위 줄들). ② 열리는데 앱만 안 되면 빌드할 때 주소가 틀렸거나 `--dart-define-from-file=.env.prod`를 빠뜨림(개발용 `10.0.2.2` 주소로 빌드됨). `melos run workout:build -- --host engedu.aivem.xyz both`로 다시 빌드. `--host` 없이 `engedu.aivem.xyz`만 넣으면 `api.engedu.aivem.xyz`(인증서 안 맞음)가 되니 주의 |
 | 휴대폰에서 APK가 **설치되지 않음** / "기존 패키지와 충돌" | 서명 키가 다른 같은 앱이 이미 있다(디버그 키 ↔ 업로드 키, 직접 설치 ↔ Play 스토어). 앱을 지우고 다시 설치(녹음 파일도 지워짐). 2-2절 |
 | "보안을 위해 … 알 수 없는 앱을 설치할 수 없습니다" | 파일을 연 앱(Drive·내 파일·Chrome)에 "출처를 알 수 없는 앱 설치" 허용. 2-2절 방법 B |
 | "Play 프로텍트에서 차단함" | 내가 서명한 앱이라 뜨는 일반 경고. 세부정보 더보기 → 무시하고 설치. 또는 USB `adb install`(2-2절 방법 A) |
@@ -877,6 +977,7 @@ sudo systemctl restart systemd-journald
 | LAN 시험 APK가 연결 안 됨 | 휴대폰 브라우저로 `http://<PC IP>:8080/health` 확인. 개발 서버(`melos run api:dev`)가 켜져 있는지, 방화벽(`sudo ufw status`), 같은 와이파이인지, PC IP가 바뀌지 않았는지. 운영 서비스(127.0.0.1)로는 접속 불가. 6-5절 |
 | 로그인할 때 가끔 **429** | 5-5 (1) 요청 횟수 제한에 걸림. 10초 뒤 다시 시도. 정상 사용자가 자주 걸리면 숫자를 늘린다 |
 | `docker ps`에 DB가 없음 (재부팅 후) | `melos run db:down`으로 끈 적이 있으면 자동 시작 안 됨 → `melos run db:up`. docker 자체 확인: `systemctl status docker` |
+| 브라우저·앱에서 **인증서 오류**(`api.engedu.aivem.xyz` 등) | 두 단계 하위 주소는 Cloudflare 무료 인증서가 덮지 않는다. `engedu.aivem.xyz`를 그대로 쓰고 `--host`로 다시 빌드(5-0절) |
 | `cloudflared service install` 이 **already installed** 오류 | 이 PC엔 이미 `cloudflared.service`가 있다. 5-3절 A(기존 터널에 경로 추가) 또는 B(`cloudflared-appfactory.service`) |
 | 백업 실패 `permission denied ... docker.sock` | 백업 사용자가 docker 그룹이 아님: `sudo usermod -aG docker $USER` 후 재부팅 |
 | 빌드가 `.pyenv/bin/cmake` 때문에 실패 | 3-6절. `PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH"`를 앞에 붙이고 `rm -rf ~/.pub-cache/hosted/pub.dev/jni-*/android/.cxx` |
