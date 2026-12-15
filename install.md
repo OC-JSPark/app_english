@@ -198,6 +198,7 @@ openssl rand -hex 32   # JWT_SECRET 용 (64글자)
 | `JWT_ACCESS_TTL_MINUTES` | `30` |
 | `JWT_REFRESH_TTL_DAYS` | `30` |
 | `ALLOWED_APP_IDS` | `workout` (앱이 늘면 `workout,diary` 처럼 쉼표로) |
+| `ENABLE_DOCS` | **`false`** — API 문서(`/docs`, `/redoc`, `/openapi.json`)를 끈다(404). 개발 PC에서는 `true`(기본값) |
 
 파일 권한을 나만 읽게:
 
@@ -413,8 +414,16 @@ for i in $(seq 1 15); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https:
 
 #### (2) 운영에서 API 문서(`/docs`) 숨기기
 
-지금 서버 코드에는 `/docs`, `/redoc`, `/openapi.json`을 끄는 설정이 **없다**(개발에 필요해서 늘 켜져 있음).
-앱은 이 주소들을 쓰지 않으므로, Cloudflare에서 바깥 접근만 막는다(PC 안의 `http://127.0.0.1:8080/docs`는 그대로 쓸 수 있음).
+**1차 방어 — 서버에서 끄기**: 운영 `backend/.env`에 `ENABLE_DOCS=false`를 넣는다(3-1절). 그러면 서버가 `/docs`, `/redoc`, `/openapi.json`을 아예 만들지 않아 **404**가 된다.
+(앱은 이 주소들을 쓰지 않는다. 문서를 보고 싶으면 개발 PC에서 `ENABLE_DOCS=true`(기본값)로 `melos run api:dev`를 띄워 본다.)
+
+```bash
+grep ENABLE_DOCS ~/src_claude/app_english/backend/.env      # → ENABLE_DOCS=false
+sudo systemctl restart factory-api
+curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8080/docs   # → 404
+```
+
+**2차 방어 — Cloudflare 규칙**: 설정 실수로 서버 쪽이 켜져도 바깥에서는 못 보도록 아래 규칙도 **같이** 둔다.
 공식 문서: https://developers.cloudflare.com/waf/custom-rules/ (무료 요금제 5개 규칙)
 
 1. **Security → Security rules → Create rule → Custom rule**(옛 화면: **WAF → Custom rules**).
@@ -459,9 +468,54 @@ EOF
 
 공식 문서: https://docs.flutter.dev/deployment/android
 
-> ⚠️ **출시 전에 꼭**: 지금 `apps/workout/android/app/build.gradle.kts`의 release 빌드는 **디버그 키로 서명**하도록 되어 있다(Flutter 기본 템플릿).
-> Google Play에 올리려면 업로드 키(keystore)를 만들고 서명 설정을 바꿔야 한다(위 공식 문서의 "Sign the app" 절).
-> keystore 파일·비밀번호는 비밀값이다(`*.jks`, `key.properties`는 이미 `.gitignore`에 있음). **잃어버리지 않게 따로 백업**한다.
+#### 출시 서명 키 만들기 (처음 한 번만)
+
+Google Play에 올리는 앱은 **나만 가진 서명 키(업로드 키)** 로 서명해야 한다.
+`apps/workout/android/app/build.gradle.kts`는 이미 준비돼 있어서, **`apps/workout/android/key.properties` 파일이 있으면 그 키로 서명**한다.
+이 파일이 없어도 빌드는 되지만 개발용 디버그 키로 서명된다(그 파일은 **Google Play에 올릴 수 없다**).
+공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app
+
+1. **키 파일 만들기** — 터미널에 아래를 그대로 붙여넣는다(`keytool`은 JDK 17에 들어 있다).
+   ```bash
+   ~/.local/jdk-17/bin/keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA \
+           -storetype JKS -keysize 2048 -validity 10000 -alias upload
+   ```
+   - 다른 PC라 이 경로에 없으면 `flutter doctor -v`에서 `Java binary at:` 뒤 경로의 마지막 `java`를 `keytool`로 바꿔 쓴다.
+   - **keystore 비밀번호**를 두 번 묻는다 → `openssl rand -hex 16`으로 만든 영문·숫자 값을 쓰고 비밀번호 관리자에 적어 둔다.
+   - 이름·조직·도시 등을 묻는다 → 아무 값이나 넣어도 된다(앱 사용자에게 보이지 않는다). 마지막 `[no]:` 질문에는 `yes`.
+   - 키 비밀번호를 따로 물으면 그냥 Enter(= keystore 비밀번호와 같게).
+   - 결과: 홈 폴더에 `upload-keystore.jks` 파일이 생긴다. **이 파일은 저장소 폴더 안에 두지 않는다.**
+2. **설정 파일 만들기**
+   ```bash
+   cd ~/src_claude/app_english/apps/workout/android
+   cp key.properties.example key.properties
+   nano key.properties      # 저장 Ctrl+O → Enter, 나가기 Ctrl+X
+   chmod 600 key.properties ~/upload-keystore.jks
+   ```
+   내용(꺾쇠 `<>` 없이):
+   ```properties
+   storePassword=1번에서 정한 비밀번호
+   keyPassword=1번에서 정한 비밀번호
+   keyAlias=upload
+   storeFile=/home/jspark/upload-keystore.jks
+   ```
+   `storeFile`은 **전체 경로**로 쓴다(`~` 쓰지 않음. 내 홈 경로는 `echo $HOME`으로 확인).
+3. **확인** — 어떤 키로 서명되는지 본다(빌드 없이 몇십 초):
+   ```bash
+   cd ~/src_claude/app_english/apps/workout/android
+   JAVA_HOME=~/.local/jdk-17 ./gradlew -q :app:signingReport | grep -A3 "Variant: release$"
+   ```
+   `Config: release`, `Alias: upload`가 나오면 내 키다. `Config: debug`면 `key.properties`가 없거나 위치가 틀린 것이다.
+   (이때 Gradle은 `경고: android/key.properties가 없어 ...`를 출력한다. `flutter build`는 평소 Gradle 로그를 숨기므로 `-v`를 붙여야 보인다.)
+   빌드한 뒤 결과 파일로도 확인할 수 있다:
+   `~/.local/jdk-17/bin/keytool -printcert -jarfile ../build/app/outputs/bundle/release/app-release.aab` → 소유자(Owner)가 1번에서 넣은 이름.
+4. **백업** — `upload-keystore.jks`와 비밀번호를 **PC 밖 안전한 곳 두 군데 이상**(비밀번호 관리자, 암호화한 USB 등)에 보관한다.
+   잃어버리면 같은 앱의 업데이트를 올릴 수 없다(Play App Signing을 쓰면 Play Console에서 업로드 키 재설정을 요청할 수 있지만 며칠 걸린다).
+   `key.properties`, `*.jks`, `*.keystore`는 `.gitignore`에 있어 git에 올라가지 않는다. **메신저·이메일·클라우드 공유 폴더에도 올리지 않는다.**
+
+> 처음 Play Console에 앱을 만들 때 **Play App Signing**(기본값, 권장)을 쓴다. 그러면 Google이 실제 배포 키를 보관하고, 내 키는 "업로드 키" 역할만 한다.
+
+#### 빌드
 
 Shorebird(나중에 코드 푸시로 고칠 수 있게) 출시 빌드 — 권장:
 
@@ -610,7 +664,7 @@ sudo systemctl restart systemd-journald
 - [ ] `JWT_SECRET`은 64글자 무작위 값. 유출이 의심되면 새 값으로 바꾸고 재시작(모든 사용자 재로그인).
 - [ ] API 서버는 `127.0.0.1:8080`에서만 받는지: `ss -ltnp | grep 8080` → `127.0.0.1:8080`
 - [ ] Cloudflare 계정에 **2단계 인증** 켜기(대시보드 → My Profile → Authentication). 도메인·터널이 모두 이 계정에 달려 있다.
-- [ ] `/docs` 바깥 접근 차단(4-5 (2)), 로그인 요청 횟수 제한(4-5 (1)).
+- [ ] 운영 `backend/.env`에 `ENABLE_DOCS=false`(3-1) + `/docs` 바깥 접근 차단(4-5 (2)), 로그인 요청 횟수 제한(4-5 (1)).
 - [ ] 백업이 매일 생기는지, PC 밖 사본이 있는지, 복구 연습을 했는지(6-1).
 - [ ] 도메인 자동 갱신 켜짐, 결제 카드 유효기간 확인.
 

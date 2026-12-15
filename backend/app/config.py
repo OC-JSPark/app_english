@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     jwt_refresh_ttl_days: int = 30
     allowed_app_ids: str = "workout"
 
+    # API 문서(/docs, /redoc, /openapi.json). 개발은 켜 두고, 운영 backend/.env에서는 ENABLE_DOCS=false
+    enable_docs: bool = True
+
     @property
     def database_url(self) -> URL:
         return URL.create(

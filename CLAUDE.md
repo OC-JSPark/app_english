@@ -52,7 +52,7 @@ app_english/
 2. **비밀값은 `.env`로만** 관리하고 git에 올리지 않는다. `.env.example`은 항상 최신으로 유지·커밋한다.
    - `apps/<앱>/.env` — 앱 바이너리에 그대로 들어간다(`--dart-define-from-file`). **공개돼도 되는 값만**: `APP_ID`, `AUTH_URL`, `DATA_API_URL`
    - `db/.env` — **DB 주소·계정은 여기에만.** (관리자 계정 = 마이그레이션용, API 계정 = 서버용)
-   - `backend/.env` — 서버 비밀값(`JWT_SECRET`)과 `ALLOWED_APP_IDS`. 서버는 DB 접속 정보를 `db/.env`에서 읽는다
+   - `backend/.env` — 서버 비밀값(`JWT_SECRET`)과 `ALLOWED_APP_IDS`, `ENABLE_DOCS`(API 문서. 운영은 `false`). 서버는 DB 접속 정보를 `db/.env`에서 읽는다
 3. **DB 보안**
    - 모든 표는 RLS가 켜지고 강제된다(FORCE). 이벤트 트리거가 **새 표를 만들면 자동으로 잠근다.**
    - 새 표에는 아무 권한도 없다(`ALTER DEFAULT PRIVILEGES ... REVOKE`). **필요한 권한만 `GRANT`로 직접** 연다.
@@ -115,6 +115,7 @@ app_english/
    - import 경로의 `package:workout/` → `package:<app>/`
 5. **환경값** — `apps/<app>/.env.example` 만들고 `.env`로 복사: `APP_ID=<app>`, `AUTH_URL=http://10.0.2.2:8080/v1/auth`, `DATA_API_URL=http://10.0.2.2:8080/v1`
 6. **안드로이드 개발용 http 허용** — `apps/<app>/android/app/src/debug/AndroidManifest.xml`에 `<application android:usesCleartextTraffic="true" />` (workout 것 복사. debug 빌드에만 적용)
+   **출시 서명** — workout의 `android/app/build.gradle.kts` 서명 부분(`key.properties` 읽기·`signingConfigs`·release `signingConfig`)과 `android/key.properties.example`을 복사(키 만들기는 install.md 5절. 없으면 디버그 키로 서명 + 경고)
 7. **서버에 앱 등록** — `backend/.env`와 `backend/.env.example`의 `ALLOWED_APP_IDS`에 `,<app>` 추가 → 서버 재시작
 8. **melos 실행 명령** — 루트 `pubspec.yaml`의 `scripts:`에 `workout:run`을 복사해 `<app>:run` 추가(경로만 바꿈)
 9. **앱 전용 DB 표·API가 필요하면** (6절 참고) 스키마 `<app>` 마이그레이션(표 + SELECT 권한 + 쓰기 함수) + `db/tests/test_<app>_*.py`

@@ -1,7 +1,20 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// 출시 서명: android/key.properties(비밀값, git에 안 올림)가 있으면 그 업로드 키로 서명한다.
+// 없으면 디버그 키로 서명한다 → 로컬 테스트용 release 빌드는 되지만 Google Play에는 올릴 수 없다.
+// 공식 문서: https://docs.flutter.dev/deployment/android#sign-the-app (install.md 5절)
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasReleaseKey = keystorePropertiesFile.exists()
+if (hasReleaseKey) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
 }
 
 android {
@@ -30,11 +43,29 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                // 상대 경로면 android/app 기준. 절대 경로를 권장한다(예: /home/<사용자>/upload-keystore.jks)
+                storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            if (hasReleaseKey) {
+                signingConfig = signingConfigs.getByName("release")
+            } else {
+                logger.warn(
+                    "경고: android/key.properties가 없어 release 빌드를 디버그 키로 서명합니다. " +
+                        "Google Play에 올릴 수 없습니다. (install.md 5절 참고)",
+                )
+                signingConfig = signingConfigs.getByName("debug")
+            }
         }
     }
 }
