@@ -67,6 +67,17 @@ void main() {
     expect(find.text('외운 줄 6/12줄\nDay 5 완성까지 4일'), findsOneWidget);
   });
 
+  testWidgets('홈: 모든 Day를 마치면(현재 Day 없음) 수료 안내와 수료 화면 버튼', (tester) async {
+    final done = _home().toJson()
+      ..['current_day'] = null
+      ..['today'] = null;
+    await pumpPage(tester, const HomePage(), overrides: [
+      homeProvider.overrideWith((ref) async => HomeSummary.fromJson(done)),
+    ]);
+    expect(find.text('진행할 Day가 없어요. 커리큘럼을 확인해 주세요.'), findsNothing);
+    expect(find.byKey(const ValueKey('home-graduation')), findsOneWidget);
+  });
+
   testWidgets('홈: Day 6이면 주간 말하기 점검 시작', (tester) async {
     await pumpPage(tester, const HomePage(), overrides: [
       homeProvider.overrideWith((ref) async => _home(type: 'weekly_check')),

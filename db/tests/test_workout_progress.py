@@ -312,17 +312,33 @@ def test_weekly_check_flow_rejected_on_assessment_day(wdb):
     ) == "NOT_WEEKLY_CHECK"
 
 
+def test_stats_can_do_totals_exclude_assessment_weeks(wdb):
+    """0012: 평가 주(Day 6 = 월간·최종 평가)는 Can-do 분모에서 뺀다. 안 그러면 다 마쳐도 'n/전체'를 못 채운다."""
+    def p1():
+        return next(p for p in wdb.one("SELECT workout.get_stats()")["can_do_by_phase"] if p["phase_code"] == "P1")
+
+    before = p1()
+    with wdb.as_admin():
+        w1 = wdb.one("SELECT cardinality(can_do) FROM workout.weeks WHERE week_no = 1")
+        wdb.q("UPDATE workout.days SET type = 'monthly_assessment' WHERE code = 'W01D6'")
+    after = p1()
+    assert w1 > 0
+    assert after["total"] == before["total"] - w1 and after["weeks_total"] == before["weeks_total"] - 1
+
+
 def test_stats_can_do_by_phase_and_speaking_count(wdb):
     """0011: 페이즈별 Can-do 현황(주간 점검 결과 기준)과 말하기 녹음 횟수. 테스트 추이는 최대 20 Day."""
     s0 = wdb.one("SELECT workout.get_stats()")
     assert s0["speaking_count"] == 0
     p1 = next(p for p in s0["can_do_by_phase"] if p["phase_code"] == "P1")
     assert p1["achieved"] == 0 and p1["weeks_checked"] == 0
+    # 0012: 분모는 Day 6이 주간 점검인 주만(평가 주에는 Can-do 체크가 없다)
+    only_check = ("EXISTS (SELECT 1 FROM workout.days d6 WHERE d6.week_id = w.id AND d6.type = 'weekly_check')")
     with wdb.as_admin():
         total = wdb.one("SELECT coalesce(sum(cardinality(w.can_do)), 0) FROM workout.weeks w "
-                        "JOIN workout.phases ph ON ph.id = w.phase_id WHERE ph.code = 'P1'")
+                        "JOIN workout.phases ph ON ph.id = w.phase_id WHERE ph.code = 'P1' AND " + only_check)
         weeks = wdb.one("SELECT count(*) FROM workout.weeks w JOIN workout.phases ph ON ph.id = w.phase_id "
-                        "WHERE ph.code = 'P1'")
+                        "WHERE ph.code = 'P1' AND " + only_check)
     assert (p1["total"], p1["weeks_total"]) == (total, weeks)
 
     wdb.finish_week1_study()

@@ -1,5 +1,6 @@
 import 'package:factory_core/factory_core.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:workout/src/data/data.dart';
 import 'package:workout/src/home/home_page.dart';
 
@@ -86,7 +87,8 @@ void main() {
       homeProvider.overrideWith((ref) async => _home(todayDone: true, hasCurrent: false)),
     ]);
     expect(find.text('오늘 학습 완료!'), findsOneWidget);
-    expect(find.text('모든 Day를 마쳤어요. 정말 수고했어요!'), findsOneWidget);
+    expect(find.text('24주 과정을 모두 마쳤어요. 정말 수고했어요!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-graduation')), findsOneWidget); // 수료 화면으로 가는 길
   });
 
   test('isTodayDone: 오늘 날짜의 주간 체크로 판단한다', () {

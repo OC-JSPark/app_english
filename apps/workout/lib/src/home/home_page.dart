@@ -306,9 +306,21 @@ class _HomeBody extends ConsumerWidget {
   /// (PRD 2.4: 하루에 여러 Day를 끝낼 수 있다 — 따라잡기 허용).
   Widget _mainButton(BuildContext context, CurrentDay? cd, TodayProgress? t, {bool doneToday = false}) {
     if (cd == null) {
-      return Text(
-        doneToday ? '모든 Day를 마쳤어요. 정말 수고했어요!' : '진행할 Day가 없어요. 커리큘럼을 확인해 주세요.',
-        textAlign: TextAlign.center,
+      // 현재 Day가 없음 = 168개 Day를 모두 끝냄(준비 중인 Day가 있으면 그 Day가 current_day로 온다).
+      // 예전엔 다음 날부터 '진행할 Day가 없어요. 커리큘럼을 확인해 주세요.'가 떠서 수료한 사용자를 헷갈리게 했고,
+      // 수료 화면(M02)으로 가는 길도 홈에 없었다.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text('24주 과정을 모두 마쳤어요. 정말 수고했어요!', textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton.icon(
+            key: const ValueKey('home-graduation'),
+            onPressed: () => context.push('/week/24/assessment'),
+            icon: const Icon(Icons.workspace_premium_outlined),
+            label: const Text('수료 화면 보기'),
+          ),
+        ],
       );
     }
     if (!cd.isReady) {
