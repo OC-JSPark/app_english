@@ -468,9 +468,14 @@ S14 문항 생성(S1–S13 완료 필요, 아니면 409 `STEP_LOCKED`). 호출�
  "total_words": 800, "total_expressions": 480, "overlearn_total": 180, "dialogues_memorized": 1,
  "completed_days": 6, "test_avg": 84.5, "test_pass_rate": 0.8,
  "completed_dates": ["2026-12-07", "2026-12-08"],
- "recent_tests": [{"day_code": "W01D1", "score": 86}]}
+ "recent_tests": [{"day_code": "W01D1", "score": 86}],
+ "speaking_count": 57,
+ "can_do_by_phase": [{"phase_code": "P1", "title": "생존 회화", "achieved": 3, "total": 20,
+                      "weeks_checked": 2, "weeks_total": 8}]}
 ```
 - 0010부터 `*_words`는 단어(kind=word)만, `*_expressions`는 표현(kind=expression)만 센다. `total_*`는 콘텐츠 전체 개수(분모).
+- 0011부터 `recent_tests`는 최근 **20개** Day(오래된 것부터). `speaking_count` = 말하기 녹음 기록 수,
+  `can_do_by_phase` = 페이즈별 Can-do 현황(주간 점검에서 '예'로 체크한 수 / 그 페이즈 주차들의 Can-do 전체 수).
 
 ### GET /v1/workout/history?page=1
 ```json

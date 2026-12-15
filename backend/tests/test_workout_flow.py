@@ -153,6 +153,9 @@ async def test_signup_to_history_and_stats_then_delete(real: RealApi):
     assert stats["total_speaking_sec"] > 0
     assert stats["learned_words"] == len(d1["lexemes"]) and stats["test_avg"] == 100
     assert stats["recent_tests"] == [{"day_code": "W01D1", "score": 100}]
+    assert stats["speaking_count"] > 0  # 0011: 말하기 녹음 기록 수
+    p1 = next(p for p in stats["can_do_by_phase"] if p["phase_code"] == "P1")
+    assert p1["achieved"] == 0 and p1["weeks_checked"] == 0 and p1["total"] > 0
     home = await real.req("GET", "/workout/home")
     assert home["current_day"]["code"] == "W01D2" and home["streak"]["current"] == 1
     assert home["last_test"] == {"day_code": "W01D1", "score": 100, "passed": True}

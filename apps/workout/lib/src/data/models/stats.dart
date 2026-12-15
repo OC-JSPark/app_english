@@ -20,6 +20,8 @@ class WorkoutStats {
     this.testPassRate,
     required this.completedDates,
     required this.recentTests,
+    this.speakingCount = 0,
+    this.canDoByPhase = const [],
   });
 
   factory WorkoutStats.fromJson(Json json) => WorkoutStats(
@@ -40,6 +42,8 @@ class WorkoutStats {
         testPassRate: doubleOrNull(json['test_pass_rate']),
         completedDates: stringList(json['completed_dates']),
         recentTests: jsonList(json['recent_tests'], RecentTest.fromJson),
+        speakingCount: intOr(json['speaking_count']),
+        canDoByPhase: jsonList(json['can_do_by_phase'], PhaseCanDo.fromJson),
       );
 
   final int streakCurrent;
@@ -83,8 +87,17 @@ class WorkoutStats {
   /// 학습 완료 날짜 `YYYY-MM-DD` 목록 (달력 표시)
   final List<String> completedDates;
 
-  /// 최근 10개 Day의 최고 점수 (오래된 것부터)
+  /// 최근 20개 Day의 최고 점수 (오래된 것부터)
   final List<RecentTest> recentTests;
+
+  /// 말하기 녹음 기록 수 (0011)
+  final int speakingCount;
+
+  /// 페이즈별 Can-do 현황 (0011, 페이즈 순서)
+  final List<PhaseCanDo> canDoByPhase;
+
+  /// 학습한 날 수(완료한 날짜 수)
+  int get studyDays => completedDates.toSet().length;
 
   Duration get totalActive => Duration(seconds: totalActiveSec);
   Duration get totalSpeaking => Duration(seconds: totalSpeakingSec);
@@ -107,6 +120,45 @@ class WorkoutStats {
         'test_pass_rate': testPassRate,
         'completed_dates': completedDates,
         'recent_tests': [for (final e in recentTests) e.toJson()],
+        'speaking_count': speakingCount,
+        'can_do_by_phase': [for (final e in canDoByPhase) e.toJson()],
+      };
+}
+
+/// 페이즈 하나의 Can-do 현황 (주간 점검에서 '예'로 체크한 수 / 전체)
+class PhaseCanDo {
+  const PhaseCanDo({
+    required this.phaseCode,
+    required this.title,
+    required this.achieved,
+    required this.total,
+    this.weeksChecked = 0,
+    this.weeksTotal = 0,
+  });
+
+  factory PhaseCanDo.fromJson(Json json) => PhaseCanDo(
+        phaseCode: stringOr(json['phase_code']),
+        title: stringOr(json['title']),
+        achieved: intOr(json['achieved']),
+        total: intOr(json['total']),
+        weeksChecked: intOr(json['weeks_checked']),
+        weeksTotal: intOr(json['weeks_total']),
+      );
+
+  final String phaseCode;
+  final String title;
+  final int achieved;
+  final int total;
+  final int weeksChecked;
+  final int weeksTotal;
+
+  Json toJson() => {
+        'phase_code': phaseCode,
+        'title': title,
+        'achieved': achieved,
+        'total': total,
+        'weeks_checked': weeksChecked,
+        'weeks_total': weeksTotal,
       };
 }
 

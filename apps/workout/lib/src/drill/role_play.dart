@@ -156,7 +156,13 @@ class DialogueBubble extends StatelessWidget {
     this.highlighted = false,
     this.roleName,
     this.hideText = false,
+    this.badge,
+    this.dimmed = false,
+    this.footer,
   });
+
+  /// 말풍선 맨 아래 덧붙일 위젯(예: 내 차례의 말할 시간 진행 바)
+  final Widget? footer;
 
   final DialogueLineView line;
   final bool isMine;
@@ -167,12 +173,22 @@ class DialogueBubble extends StatelessWidget {
   /// 말풍선 자리만(상황 듣기)
   final bool hideText;
 
+  /// 지금 줄 표시(예: '지금 내 차례 · 3/12'). 텍스트를 숨겨도 어느 줄인지 보이게 한다.
+  final String? badge;
+
+  /// 이미 지나간 줄(흐리게)
+  final bool dimmed;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final bg = isMine ? scheme.primaryContainer : scheme.surfaceContainerHigh;
-    return Align(
+    final badgeColor = isMine ? scheme.primary : scheme.tertiary;
+    return AnimatedOpacity(
+      duration: const Duration(milliseconds: 200),
+      opacity: dimmed ? 0.5 : 1,
+      child: Align(
       alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
@@ -183,12 +199,41 @@ class DialogueBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(AppRadius.md),
-            border: highlighted ? Border.all(color: scheme.primary, width: 2) : null,
+            border: highlighted ? Border.all(color: badgeColor, width: 3) : null,
+            boxShadow: highlighted
+                ? [BoxShadow(color: badgeColor.withValues(alpha: 0.25), blurRadius: 8, spreadRadius: 1)]
+                : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (badge != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: badgeColor,
+                      borderRadius: BorderRadius.circular(AppRadius.sm),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(isMine ? Icons.mic : Icons.volume_up,
+                            size: 14, color: isMine ? scheme.onPrimary : scheme.onTertiary),
+                        const SizedBox(width: AppSpacing.xs),
+                        Text(
+                          badge!,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: isMine ? scheme.onPrimary : scheme.onTertiary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               Text(
                 '${line.speaker}${roleName == null ? '' : ' · $roleName'}',
                 style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
@@ -207,9 +252,14 @@ class DialogueBubble extends StatelessWidget {
                   ),
                 if (mode == RoleTextMode.off) Text('…', style: theme.textTheme.titleMedium),
               ],
+              if (footer != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                footer!,
+              ],
             ],
           ),
         ),
+      ),
       ),
     );
   }
@@ -246,6 +296,12 @@ class _RolePlayPlayerState extends ConsumerState<RolePlayPlayer> {
   bool _playingBack = false;
   late final TtsService _tts = ref.read(ttsServiceProvider);
   late final RecorderService _recorder = ref.read(recorderServiceProvider);
+
+  /// 줄마다 키: 지금 줄이 바뀌면 그 말풍선이 화면 안에 오도록 스크롤한다
+  late List<GlobalKey> _lineKeys = _makeKeys();
+  int _scrolledTo = -1;
+
+  List<GlobalKey> _makeKeys() => [for (var i = 0; i < widget.lines.length; i++) GlobalKey(debugLabel: 'rp-line-$i')];
 
   @override
   void initState() {
@@ -284,10 +340,38 @@ class _RolePlayPlayerState extends ConsumerState<RolePlayPlayer> {
     if (oldWidget.myRole != widget.myRole || oldWidget.lines.length != widget.lines.length) {
       _c.dispose();
       _c = _create();
+      _lineKeys = _makeKeys();
+      _scrolledTo = -1;
     }
   }
 
+  /// 지금 줄을 화면 위쪽 1/3 지점쯤으로 끌어온다(이미 보이면 거의 안 움직인다).
+  void _scrollToCurrent() {
+    final i = _c.index;
+    if (!_c.isRunning || i < 0 || i >= _lineKeys.length || i == _scrolledTo) return;
+    _scrolledTo = i;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _lineKeys[i].currentContext;
+      if (!mounted || ctx == null) return;
+      Scrollable.ensureVisible(
+        ctx,
+        alignment: 0.3,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
+  /// 지금 줄 배지 글자
+  String _badgeFor(int i) {
+    final pos = '${i + 1}/${widget.lines.length}';
+    final mine = widget.lines[i].speaker == widget.myRole;
+    if (_c.phase == RolePlayPhase.paused) return '일시정지 · $pos';
+    return mine ? '지금 내 차례 · $pos' : '상대 차례 · $pos';
+  }
+
   void _onChange() {
+    _scrollToCurrent();
     if (_c.phase == RolePlayPhase.finished && _c.take != null) {
       widget.onRecorded(_c.take!).catchError((_) {});
     }
@@ -326,23 +410,28 @@ class _RolePlayPlayerState extends ConsumerState<RolePlayPlayer> {
           children: [
             for (var i = 0; i < widget.lines.length; i++)
               DialogueBubble(
+                key: _lineKeys[i],
                 line: widget.lines[i],
                 isMine: widget.lines[i].speaker == widget.myRole,
                 mode: widget.textMode,
                 highlighted: i == _c.index && _c.isRunning,
+                badge: i == _c.index && _c.isRunning ? _badgeFor(i) : null,
+                dimmed: _c.isRunning && i < _c.index,
                 roleName: widget.roleNames[widget.lines[i].speaker],
+                // 내 차례의 말할 시간은 그 줄 말풍선 안에서 보여 준다(아래 버튼까지 스크롤하지 않아도 되게)
+                footer: i == _c.index && _c.phase == RolePlayPhase.myTurn
+                    ? TweenAnimationBuilder<double>(
+                        key: ValueKey('rp-gap-${_c.index}'),
+                        tween: Tween(begin: 0, end: 1),
+                        duration: _c.gap,
+                        builder: (_, v, _) => SizedBox(width: 160, child: AppProgressBar(value: v)),
+                      )
+                    : null,
               ),
             const SizedBox(height: AppSpacing.md),
-            if (_c.phase == RolePlayPhase.myTurn) ...[
-              Text('지금 말하세요', textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.xs),
-              TweenAnimationBuilder<double>(
-                key: ValueKey('rp-gap-${_c.index}'),
-                tween: Tween(begin: 0, end: 1),
-                duration: _c.gap,
-                builder: (_, v, _) => AppProgressBar(value: v),
-              ),
-            ],
+            if (_c.phase == RolePlayPhase.myTurn)
+              Text('지금 말하세요 · ${_c.index + 1}/${widget.lines.length}',
+                  key: const ValueKey('rp-now'), textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
             if (_c.phase == RolePlayPhase.partner)
               const Text('🔊 상대 대사를 들어 보세요', textAlign: TextAlign.center),
             if (_denied)

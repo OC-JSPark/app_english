@@ -204,4 +204,32 @@ void main() {
     expect(bar.bottom, chart.bottom); // 예전엔 위쪽에 붙어 그려졌다
     expect(bar.width, lessThanOrEqualTo(28));
   });
+
+  testWidgets('MiniLineChart는 x축 라벨과 마지막 값 의미를 보여 준다', (tester) async {
+    await tester.pumpWidget(_wrap(const SizedBox(
+      width: 300,
+      child: MiniLineChart(values: [2.25, 2.75], labels: ['W4', 'W8'], threshold: 2.5),
+    )));
+    expect(find.text('W4'), findsOneWidget);
+    expect(find.text('W8'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('W8 2.8')), findsOneWidget);
+  });
+
+  testWidgets('PairedBarChart는 범례·값 라벨을 그리고 값에 비례한 막대를 그린다', (tester) async {
+    await tester.pumpWidget(_wrap(const SizedBox(
+      width: 320,
+      child: PairedBarChart(
+        labels: ['유창성', '정확성'],
+        before: [2, null],
+        after: [4, 3],
+        beforeLabel: '1차',
+        afterLabel: '최종',
+      ),
+    )));
+    expect(find.text('1차'), findsOneWidget);
+    expect(find.text('최종'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('-'), findsOneWidget); // 값 없는 막대
+    expect(find.bySemanticsLabel('유창성: 1차 2, 최종 4'), findsOneWidget);
+  });
 }

@@ -127,13 +127,13 @@ class _HomeBody extends ConsumerWidget {
             ),
           ),
         ),
-        // 월간 평가 기준 미달 → 7일 동안 복습 추천 카드 (PRD 2.10). 누르면 지난 4주 중 대화문 주차로
+        // 월간 평가 기준 미달 → 7일 동안 복습 추천 카드 (PRD 2.10). 누르면 지난 4주 중 고른 주의 대화문 롤플레이로 바로
         if (home.reviewRecommendWeekNo case final rw?)
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
             child: AppCard(
               key: const ValueKey('home-review-recommend'),
-              onTap: () => context.push('/curriculum/week/${rw > 3 ? rw - 3 : 1}'),
+              onTap: () => showReviewRoleplaySheet(context, ref, rw),
               child: Row(
                 children: [
                   const Icon(Icons.replay),
@@ -378,4 +378,42 @@ bool isTodayDone(HomeSummary home, {DateTime? now}) {
   if (home.weekChecks.any((c) => c.date == todayYmd && c.done)) return true;
   final t = home.today;
   return t != null && t.stepsTotal > 0 && t.stepsDone >= t.stepsTotal;
+}
+
+/// 복습 추천 대상 주차: 평가 주차 [weekNo]를 포함한 지난 4주(1주 미만은 자른다)
+List<int> reviewWeeks(int weekNo) => [for (var w = weekNo > 3 ? weekNo - 3 : 1; w <= weekNo; w++) w];
+
+/// 그 주 대화문 롤플레이 스텝 경로(대화문 전체가 공개되는 Day 5)
+String reviewRoleplayPath(int weekNo) =>
+    '/day/W${weekNo.toString().padLeft(2, '0')}D5/step/${StepKey.dialogueRoleplay.wire}';
+
+/// 복습 추천 카드 → 지난 4주 중 한 주를 골라 그 주 대화문 롤플레이(Day 5)로 바로 들어간다.
+Future<void> showReviewRoleplaySheet(BuildContext context, WidgetRef ref, int weekNo) {
+  final weeks = ref.read(curriculumProvider).value?.weeks ?? const <WeekSummary>[];
+  String? titleOf(int w) => weeks.where((x) => x.weekNo == w).firstOrNull?.unitTitle;
+  return showAppBottomSheet<void>(
+    context: context,
+    title: '대화문 롤플레이 복습',
+    builder: (sheet) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('다시 할 주를 고르면 그 주 대화문 롤플레이로 바로 들어가요.', style: Theme.of(sheet).textTheme.bodySmall),
+        const SizedBox(height: AppSpacing.sm),
+        for (final w in reviewWeeks(weekNo))
+          ListTile(
+            key: ValueKey('review-roleplay-$w'),
+            contentPadding: EdgeInsets.zero,
+            leading: CircleAvatar(child: Text('W$w')),
+            title: Text('Week $w 대화문 롤플레이'),
+            subtitle: titleOf(w) == null ? null : Text(titleOf(w)!),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              Navigator.of(sheet).pop();
+              context.push(reviewRoleplayPath(w));
+            },
+          ),
+      ],
+    ),
+  );
 }

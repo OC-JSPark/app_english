@@ -44,7 +44,14 @@ void main() {
     test('WorkoutStats', () {
       final s = WorkoutStats.fromJson(statsJson);
       expect(s.totalActive, const Duration(hours: 2));
+      expect(s.studyDays, 2);
+      expect(s.speakingCount, 42);
+      expect(s.canDoByPhase.single.achieved, 3);
       expect(s.toJson(), statsJson);
+      // 0011 이전 서버 응답(새 키 없음)도 읽힌다
+      final old = WorkoutStats.fromJson({...statsJson}..remove('speaking_count')..remove('can_do_by_phase'));
+      expect(old.speakingCount, 0);
+      expect(old.canDoByPhase, isEmpty);
     });
     test('HistoryItem / LexemeItem / Quiz / Complete', () {
       expect(HistoryItem.fromJson(historyItemJson).toJson(), historyItemJson);

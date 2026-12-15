@@ -314,24 +314,41 @@ void main() {
             'recent_tests': [
               {'day_code': 'W01D1', 'score': 90},
             ],
+            'speaking_count': 5,
+            'can_do_by_phase': [
+              {'phase_code': 'P1', 'title': '생존 회화', 'achieved': 3, 'total': 20, 'weeks_checked': 2, 'weeks_total': 8},
+            ],
           })),
       historyProvider.overrideWith(_FakeHistory.new),
       assessmentListProvider.overrideWith((ref) async => AssessmentList.fromJson({
             'items': [
-              {'week_no': 4, 'day_code': 'W04D6', 'kind': 'monthly', 'rubric_avg': '2.25',
+              {'week_no': 8, 'day_code': 'W08D6', 'kind': 'monthly', 'rubric_avg': '2.75', 'avg_answer_sec': '40',
+               'rubric': {'fluency': 3, 'accuracy': 3, 'pronunciation': 3, 'interaction': 2}},
+              {'week_no': 4, 'day_code': 'W04D6', 'kind': 'monthly', 'rubric_avg': '2.25', 'avg_answer_sec': '30',
                'rubric': {'fluency': 2, 'accuracy': 2, 'pronunciation': 3, 'interaction': 2}},
             ],
           })),
     ]);
     expect(find.text('3일'), findsOneWidget);
-    expect(find.text('1회 · 루브릭 2.3'), findsOneWidget);
     expect(find.text('12/800'), findsOneWidget);
     // 단어와 표현은 따로 센다
     expect(find.text('4/480'), findsOneWidget);
     expect(find.text('배운 표현 9개'), findsOneWidget);
+    // Can-do 현황(페이즈별)과 테스트 추이 라벨
+    final scrollable = find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first;
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('cando-P1')), 300, scrollable: scrollable);
+    expect(find.text('P1 생존 회화'), findsOneWidget);
+    expect(find.text('3/20'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('records-test-trend')), 300, scrollable: scrollable);
+    expect(find.textContaining('최근 1 Day'), findsOneWidget);
+    // 말하기 성장: 루브릭 추이 꺾은선(회차 순서대로) + 처음→마지막 요약
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('rubric-trend')), 300, scrollable: scrollable);
+    expect(find.text('평가 2회 · 회차별 상세와 답변 비교 재생'), findsOneWidget);
+    expect(find.text('W4'), findsOneWidget);
+    expect(find.text('W8'), findsOneWidget);
+    expect(find.text('루브릭 평균(1–4점) 2.25 → 2.75 · 평균 답변 35초'), findsOneWidget);
     // 지난 기록은 지표 카드·달력 아래라 스크롤해야 만들어진다
-    await tester.scrollUntilVisible(find.text('Week 1 · Day 1 · 인사·자기소개'), 300,
-        scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first);
+    await tester.scrollUntilVisible(find.text('Week 1 · Day 1 · 인사·자기소개'), 300, scrollable: scrollable);
     expect(find.text('Week 1 · Day 1 · 인사·자기소개'), findsOneWidget);
   });
 }

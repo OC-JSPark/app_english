@@ -295,6 +295,19 @@ class _TimedRecorderState extends ConsumerState<TimedRecorder> {
   final _panelKey = GlobalKey<RecordPanelState>();
   int _round = 0;
 
+  /// 녹음 패널 상태: null = 아직 시작 전(자동 시작 대기), true = 녹음 중, false = 멈춤(저장했거나 취소)
+  bool? _recording;
+
+  /// 녹음을 새로 시작할 때마다 늘려서 남은 시간 링을 처음부터 다시 센다
+  int _take = 0;
+
+  void _onRecordingChanged(bool recording) {
+    setState(() {
+      if (recording && _recording != true) _take++;
+      _recording = recording;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -302,7 +315,10 @@ class _TimedRecorderState extends ConsumerState<TimedRecorder> {
       children: [
         switch (_stage) {
           _TimedStage.ready => FilledButton.icon(
-              onPressed: () => setState(() => _stage = _TimedStage.preparing),
+              onPressed: () => setState(() {
+                _recording = null;
+                _stage = _TimedStage.preparing;
+              }),
               icon: const Icon(Icons.play_arrow),
               label: Text(widget.startLabel),
             ),
@@ -322,26 +338,31 @@ class _TimedRecorderState extends ConsumerState<TimedRecorder> {
             ),
           _TimedStage.recording => Column(
               children: [
-                CountdownRing(
-                  key: ValueKey('rec-$_round'),
-                  duration: widget.maxDuration,
-                  label: '남은 시간',
-                  color: AppColors.danger,
-                  size: 120,
-                  running: _panelKey.currentState?.isRecording ?? true,
-                ),
-                const SizedBox(height: AppSpacing.md),
+                // 남은 시간 링은 녹음하는 동안만 보인다. 녹음을 끝내면 멈춘 링이 남지 않도록 숨기고,
+                // [다시 녹음]하면 새 링으로 처음부터 센다.
+                if (_recording != false) ...[
+                  CountdownRing(
+                    key: ValueKey('rec-$_round-$_take'),
+                    duration: widget.maxDuration,
+                    label: '남은 시간',
+                    color: AppColors.danger,
+                    size: 120,
+                    running: _recording == true,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                ],
                 RecordPanel(
                   key: _panelKey,
                   autoStart: true,
                   minDuration: widget.minDuration,
                   maxDuration: widget.maxDuration,
-                  onRecordingChanged: (_) => setState(() {}),
+                  onRecordingChanged: _onRecordingChanged,
                   onSaved: widget.onSaved,
                 ),
                 TextButton(
                   onPressed: () => setState(() {
                     _round++;
+                    _recording = null;
                     _stage = _TimedStage.preparing;
                   }),
                   child: const Text('준비부터 다시'),

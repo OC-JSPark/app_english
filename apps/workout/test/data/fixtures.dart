@@ -305,6 +305,10 @@ const statsJson = {
   'recent_tests': [
     {'day_code': 'W01D1', 'score': 85},
   ],
+  'speaking_count': 42,
+  'can_do_by_phase': [
+    {'phase_code': 'P1', 'title': '생존 회화', 'achieved': 3, 'total': 20, 'weeks_checked': 2, 'weeks_total': 8},
+  ],
 };
 
 const historyItemJson = {

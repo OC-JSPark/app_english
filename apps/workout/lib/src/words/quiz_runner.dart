@@ -269,6 +269,7 @@ class _WrongTileState extends ConsumerState<_WrongTile> {
     return Card(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: InkWell(
+        key: ValueKey('wrong-toggle-${w.itemId}'),
         onTap: () => setState(() => _open = !_open),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
@@ -277,12 +278,17 @@ class _WrongTileState extends ConsumerState<_WrongTile> {
             children: [
               Row(
                 children: [
-                  Icon(_open ? Icons.check_box : Icons.check_box_outline_blank,
-                      color: _open ? theme.colorScheme.primary : null),
-                  const SizedBox(width: AppSpacing.sm),
                   StatusBadge(label: typeLabel, tone: BadgeTone.neutral),
                   const Spacer(),
-                  Text(_open ? '정답 숨기기' : '정답 보기', style: theme.textTheme.labelMedium),
+                  // 펼침 표시: 체크박스처럼 보이지 않게 '정답 보기' 글자 + 회전하는 화살표(ExpansionTile과 같은 모양)
+                  Text(_open ? '정답 숨기기' : '정답 보기',
+                      style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: Icon(Icons.expand_more,
+                        key: ValueKey('wrong-chevron-${w.itemId}'), color: theme.colorScheme.primary),
+                  ),
                 ],
               ),
               const SizedBox(height: AppSpacing.sm),

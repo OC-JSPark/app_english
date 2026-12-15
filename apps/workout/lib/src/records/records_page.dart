@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../common/common.dart';
 import '../data/data.dart';
+import 'progress_widgets.dart';
 
 /// S40 기록 (탭 4): 지표 카드, 달력, 테스트 추이, 지난 학습 기록(무한 스크롤)
 class RecordsPage extends ConsumerWidget {
@@ -71,24 +72,35 @@ class RecordsPage extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+                  // 말하기 성장 카드(PRD 5.6): 회차 수 + 루브릭 평균 추이 꺾은선 → S41
                   child: AppCard(
                     key: const ValueKey('records-assessments'),
                     onTap: () => context.push('/assessments'),
-                    child: Row(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Icon(Icons.record_voice_over_outlined),
-                        const SizedBox(width: AppSpacing.md),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('평가 기록', style: Theme.of(context).textTheme.titleMedium),
-                              Text(_assessmentSummary(ref.watch(assessmentListProvider).value),
-                                  style: Theme.of(context).textTheme.bodySmall),
-                            ],
-                          ),
+                        Row(
+                          children: [
+                            const Icon(Icons.record_voice_over_outlined),
+                            const SizedBox(width: AppSpacing.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('평가 기록 · 말하기 성장', style: Theme.of(context).textTheme.titleMedium),
+                                  Text(_assessmentSummary(ref.watch(assessmentListProvider).value),
+                                      style: Theme.of(context).textTheme.bodySmall),
+                                ],
+                              ),
+                            ),
+                            const Icon(Icons.chevron_right),
+                          ],
                         ),
-                        const Icon(Icons.chevron_right),
+                        if (ref.watch(assessmentListProvider).value?.items.any((i) => i.rubricAvg != null) ??
+                            false) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          RubricTrendChart(items: ref.watch(assessmentListProvider).value!.items),
+                        ],
                       ],
                     ),
                   ),
@@ -108,7 +120,7 @@ class RecordsPage extends ConsumerWidget {
   String _assessmentSummary(AssessmentList? list) {
     final done = [for (final i in list?.items ?? const <AssessmentListItem>[]) if (i.rubricAvg != null) i];
     if (done.isEmpty) return '월간 말하기 평가 회차별 루브릭·퀴즈 점수';
-    return '${done.length}회 · 루브릭 ${done.map((i) => i.rubricAvg!.toStringAsFixed(1)).join(' → ')}';
+    return '평가 ${done.length}회 · 회차별 상세와 답변 비교 재생';
   }
 
   List<Widget> _history(BuildContext context, WidgetRef ref, AsyncValue<PagedResult<HistoryItem>> history) {
@@ -221,13 +233,25 @@ class _StatsSection extends StatelessWidget {
             ),
           ),
         ),
+        if (s.canDoByPhase.isNotEmpty) ...[
+          const SectionHeader(title: 'Can-do 현황', subtitle: '주간 점검에서 "예"로 체크한 수 / 전체'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: AppCard(child: CanDoStatusList(phases: s.canDoByPhase)),
+          ),
+        ],
         if (s.recentTests.isNotEmpty) ...[
-          const SectionHeader(title: '종합 테스트 점수 추이', subtitle: '최근 20 Day · 선은 통과 기준 80점'),
+          // 서버가 최근 20개 Day를 오래된 것부터 준다(0011) → 왼쪽이 오래된 것
+          SectionHeader(
+            title: '종합 테스트 점수 추이',
+            subtitle: '최근 ${s.recentTests.length < 20 ? '${s.recentTests.length}' : '20'} Day · 왼쪽이 오래된 것 · 선은 통과 기준 80점',
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             child: AppCard(
+              key: const ValueKey('records-test-trend'),
               child: MiniBarChart(
-                values: [for (final t in s.recentTests.take(20).toList().reversed) t.score.toDouble()],
+                values: [for (final t in s.recentTests) t.score.toDouble()],
                 threshold: 80,
               ),
             ),

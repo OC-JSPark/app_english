@@ -310,3 +310,43 @@ def test_weekly_check_flow_rejected_on_assessment_day(wdb):
         "SELECT * FROM workout.save_weekly_check(1, 'smooth', %s::jsonb, NULL, %s::jsonb, NULL, %s::date)",
         (json.dumps({"A": "success", "B": "success"}), json.dumps({"0": True, "1": True}), wdb.today()),
     ) == "NOT_WEEKLY_CHECK"
+
+
+def test_stats_can_do_by_phase_and_speaking_count(wdb):
+    """0011: 페이즈별 Can-do 현황(주간 점검 결과 기준)과 말하기 녹음 횟수. 테스트 추이는 최대 20 Day."""
+    s0 = wdb.one("SELECT workout.get_stats()")
+    assert s0["speaking_count"] == 0
+    p1 = next(p for p in s0["can_do_by_phase"] if p["phase_code"] == "P1")
+    assert p1["achieved"] == 0 and p1["weeks_checked"] == 0
+    with wdb.as_admin():
+        total = wdb.one("SELECT coalesce(sum(cardinality(w.can_do)), 0) FROM workout.weeks w "
+                        "JOIN workout.phases ph ON ph.id = w.phase_id WHERE ph.code = 'P1'")
+        weeks = wdb.one("SELECT count(*) FROM workout.weeks w JOIN workout.phases ph ON ph.id = w.phase_id "
+                        "WHERE ph.code = 'P1'")
+    assert (p1["total"], p1["weeks_total"]) == (total, weeks)
+
+    wdb.finish_week1_study()
+    d6 = wdb.day("W01D6")
+    dlg = d6["dialogue"]["id"]
+    quiz = wdb.one("SELECT workout.create_quiz('weekly', 1)")
+    wdb.log("W01D6", None, ref_type="dialogue", ref_id=dlg, meta={"role": "B"}, rating="smooth")
+    wdb.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": "A"})
+    wdb.log("W01D6", None, ref_type="dialogue_role", ref_id=dlg, meta={"role": "B"})
+    wdb.answer_all(quiz, True)
+    wdb.q("SELECT * FROM workout.finish_quiz(%s)", (quiz,))
+    wdb.q("SELECT * FROM workout.save_weekly_check(1, 'smooth', %s::jsonb, %s, %s::jsonb, NULL, %s::date)",
+          (json.dumps({"A": "success", "B": "success"}), quiz, json.dumps({"0": True, "1": False}), wdb.today()))
+
+    s = wdb.one("SELECT workout.get_stats()")
+    logs = wdb.one("SELECT count(*) FROM workout.user_speaking_logs")
+    assert s["speaking_count"] == logs and logs >= 3
+    p1 = next(p for p in s["can_do_by_phase"] if p["phase_code"] == "P1")
+    assert p1["achieved"] == 1 and p1["weeks_checked"] == 1
+    assert [p["phase_code"] for p in s["can_do_by_phase"]] == sorted(p["phase_code"] for p in s["can_do_by_phase"])
+    assert len(s["recent_tests"]) <= 20
+
+    # 다른 사용자에게는 내 점검·녹음이 섞이지 않는다
+    wdb.act(wdb.bob)
+    other = wdb.one("SELECT workout.get_stats()")
+    assert other["speaking_count"] == 0
+    assert all(p["achieved"] == 0 and p["weeks_checked"] == 0 for p in other["can_do_by_phase"])

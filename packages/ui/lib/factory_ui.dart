@@ -8,7 +8,7 @@
 /// - 진행: [ProgressDots], [AppProgressBar], [SegmentedProgressBar], [ProgressRing]
 /// - 주간 체크: [WeekCheckStrip]
 /// - 레이아웃: [StepFormScaffold], [BottomCtaBar], [SectionHeader], [ChipFilterBar], [HorizontalCardList]
-/// - 표시: [StatusBadge], [StepListTile], [StatTile], [MonthCalendar], [MiniBarChart]
+/// - 표시: [StatusBadge], [StepListTile], [StatTile], [MonthCalendar], [MiniBarChart], [MiniLineChart], [PairedBarChart]
 /// - 타이머: [TimerRing], [CountdownRing]
 /// - 선택: [ChoiceCard], [MultipleChoiceList]
 /// - 상태·대화상자: [LoadingView], [ErrorView], [EmptyState], [showAppBottomSheet], [showConfirmDialog], [showTypeToConfirmDialog]

@@ -668,6 +668,15 @@ class RecentTest(BaseModel):
     score: int
 
 
+class PhaseCanDo(BaseModel):
+    phase_code: str
+    title: str
+    achieved: int = Field(description="주간 점검에서 '예'로 체크한 Can-do 수(이 페이즈 주차들)")
+    total: int = Field(description="이 페이즈 주차들의 Can-do 전체 수")
+    weeks_checked: int = Field(description="주간 점검(또는 평가)을 끝낸 주 수")
+    weeks_total: int
+
+
 class StatsOut(BaseModel):
     streak_current: int
     streak_longest: int
@@ -685,7 +694,9 @@ class StatsOut(BaseModel):
     test_avg: float | None
     test_pass_rate: float | None = Field(description="0–1")
     completed_dates: list[date]
-    recent_tests: list[RecentTest] = Field(description="최근 10개 Day의 최고 점수(오래된 것부터)")
+    recent_tests: list[RecentTest] = Field(description="최근 20개 Day의 최고 점수(오래된 것부터, 0011)")
+    speaking_count: int = Field(0, description="말하기 녹음 기록 수(0011)")
+    can_do_by_phase: list[PhaseCanDo] = Field(default_factory=list, description="페이즈별 Can-do 현황(0011)")
 
 
 class HistoryItem(BaseModel):

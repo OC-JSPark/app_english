@@ -12,6 +12,7 @@ import '../drill/recall.dart';
 import '../drill/record_panel.dart';
 import '../drill/role_play.dart';
 import '../drill/ted_player.dart';
+import '../records/progress_widgets.dart';
 import '../words/quiz_runner.dart';
 
 /// 루브릭 항목 이름과 1점·4점 예시 (PRD 5.4 M01 5단계)
@@ -679,7 +680,11 @@ class AssessmentResultView extends ConsumerWidget {
     final prev = detail.previous;
     final graduated = saved?.graduated ?? detail.isFinal;
     final list = ref.watch(assessmentListProvider).value;
-    final first = list?.items.where((i) => i.completedAt != null).firstOrNull;
+    // 1차 회차 = 이번 회차가 아닌 가장 이른 완료 회차(보통 Week 4)
+    final first = ([for (final i in list?.items ?? const <AssessmentListItem>[])
+      if (i.completedAt != null && i.weekNo != detail.weekNo) i]..sort((a, b) => a.weekNo.compareTo(b.weekNo)))
+        .firstOrNull;
+    final rubricNow = r?.rubric ?? const <String, int>{};
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
@@ -742,11 +747,38 @@ class AssessmentResultView extends ConsumerWidget {
         if ((saved?.avgAnswerSec ?? r?.avgAnswerSec) != null)
           Text('평균 답변 길이 ${(saved?.avgAnswerSec ?? r?.avgAnswerSec)!.toStringAsFixed(1)}초',
               textAlign: TextAlign.center, style: theme.textTheme.bodySmall),
-        if (graduated && first != null && first.rubricAvg != null && avg != null) ...[
-          const SectionHeader(title: '1차(Week 4) vs 최종'),
-          Text('루브릭 평균 ${first.rubricAvg!.toStringAsFixed(2)} → ${avg.toStringAsFixed(2)}', textAlign: TextAlign.center),
-          for (final q in detail.questions.where((q) => q.kind == 'anchor'))
-            _CompareRow(label: q.textKo, dayCode: detail.dayCode, previousDayCode: first.dayCode, refId: q.id),
+        if (graduated) ...[
+          // M02 수료 화면 (PRD 5.4): 24주 요약 · 1차 vs 최종 루브릭 막대 · 페이즈별 Can-do
+          const SectionHeader(title: '24주 요약'),
+          _GraduationStats(),
+          if (first != null && first.rubricAvg != null && avg != null) ...[
+            SectionHeader(title: '1차(Week ${first.weekNo}) vs 최종'),
+            AppCard(
+              key: const ValueKey('graduation-rubric-compare'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PairedBarChart(
+                    labels: [for (final k in rubricKeys) rubricLabels[k]!.$1],
+                    before: [for (final k in rubricKeys) first.rubric[k]?.toDouble()],
+                    after: [for (final k in rubricKeys) rubricNow[k]?.toDouble()],
+                    beforeLabel: '1차 (W${first.weekNo})',
+                    afterLabel: '최종',
+                  ),
+                  Text('루브릭 평균 ${first.rubricAvg!.toStringAsFixed(2)} → ${avg.toStringAsFixed(2)}',
+                      textAlign: TextAlign.center, style: theme.textTheme.titleSmall),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text('고정 질문 답변 비교', style: theme.textTheme.titleSmall),
+            for (final q in detail.questions.where((q) => q.kind == 'anchor'))
+              _CompareRow(label: q.textKo, dayCode: detail.dayCode, previousDayCode: first.dayCode, refId: q.id),
+          ],
+          if (ref.watch(statsProvider).value?.canDoByPhase case final phases? when phases.isNotEmpty) ...[
+            const SectionHeader(title: '페이즈별 Can-do 달성'),
+            AppCard(child: CanDoStatusList(phases: phases)),
+          ],
         ],
         if (detail.quiz?.score != null) ...[
           const SectionHeader(title: '누적 단어 퀴즈'),
@@ -767,6 +799,50 @@ class AssessmentResultView extends ConsumerWidget {
 
   static String _delta(int d) => d > 0 ? '(+$d)' : (d < 0 ? '($d)' : '(=)');
   static String _deltaD(double d) => d > 0 ? '+${d.toStringAsFixed(2)}' : d.toStringAsFixed(2);
+}
+
+/// M02 24주 요약 지표(기록 탭 통계와 같은 값)
+class _GraduationStats extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final async = ref.watch(statsProvider);
+    final s = async.value;
+    if (s == null) {
+      return async.hasError
+          ? TextButton(onPressed: () => ref.invalidate(statsProvider), child: const Text('요약을 불러오지 못했어요. 다시 시도'))
+          : const Padding(padding: EdgeInsets.all(AppSpacing.md), child: LoadingView());
+    }
+    final tiles = [
+      StatTile(key: const ValueKey('grad-study-days'), label: '학습한 날', value: '${s.studyDays}일',
+          icon: Icons.event_available_outlined, caption: '완료한 Day ${s.completedDays}개'),
+      StatTile(label: '최장 연속', value: '${s.streakLongest}일', icon: Icons.emoji_events_outlined),
+      StatTile(label: '총 학습 시간', value: Formatters.duration(s.totalActive), icon: Icons.timer_outlined),
+      StatTile(
+        key: const ValueKey('grad-speaking'),
+        label: '총 말하기 시간',
+        value: Formatters.duration(s.totalSpeaking),
+        icon: Icons.mic_none,
+        caption: s.speakingCount > 0 ? '녹음 ${s.speakingCount}회' : null,
+      ),
+      StatTile(label: '외운 대화문', value: '${s.dialoguesMemorized}개', icon: Icons.forum_outlined),
+      StatTile(label: '익힌 단어', value: '${s.masteredWords}/${s.totalWords}', icon: Icons.menu_book_outlined,
+          caption: '배운 단어 ${s.learnedWords}개'),
+      if (s.totalExpressions > 0)
+        StatTile(label: '익힌 표현', value: '${s.masteredExpressions}/${s.totalExpressions}',
+            icon: Icons.chat_bubble_outline, caption: '배운 표현 ${s.learnedExpressions}개'),
+      StatTile(label: '패턴 과잉훈련', value: '${s.overlearnTotal}회', icon: Icons.repeat),
+    ];
+    return GridView.count(
+      key: const ValueKey('graduation-stats'),
+      crossAxisCount: 2,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: AppSpacing.sm,
+      crossAxisSpacing: AppSpacing.sm,
+      childAspectRatio: 1.5,
+      children: tiles,
+    );
+  }
 }
 
 /// S41 평가 기록: 회차 목록(주차, 날짜, 루브릭, 퀴즈 점수, 기준 충족). 누르면 그 회차 결과.

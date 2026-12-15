@@ -1,5 +1,6 @@
 import 'package:factory_data/factory_data.dart';
 import 'package:factory_data/testing.dart';
+import 'package:factory_ui/factory_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:workout/src/assessment/assessment_page.dart';
@@ -141,6 +142,9 @@ void main() {
     expect(find.text('듣기'), findsNothing, reason: '맞힌 문항은 목록에 없다');
     expect(find.text('내 답: 나이'), findsOneWidget);
     expect(find.text('정답: 이름'), findsNothing);
+    // 펼침 표시는 체크박스가 아니라 '정답 보기' + 아래 화살표
+    expect(find.byIcon(Icons.check_box_outline_blank), findsNothing);
+    expect(find.byIcon(Icons.expand_more), findsOneWidget);
     await tester.tap(find.text('정답 보기'));
     await tester.pump();
     expect(find.text('정답: 이름'), findsOneWidget);
@@ -201,6 +205,61 @@ void main() {
     expect(find.text('1.50'), findsOneWidget);
     expect(find.textContaining('기준 미달'), findsOneWidget);
     expect(find.textContaining('복습 추천'), findsOneWidget);
+  });
+
+  testWidgets('M02 수료 화면: 24주 요약, 1차 vs 최종 루브릭 막대, 페이즈별 Can-do', (tester) async {
+    final finalDone = {
+      ..._assessment(status: 'done', finished: true),
+      'week_no': 24,
+      'day_code': 'W24D6',
+      'kind': 'final',
+      'phase_code': 'P3',
+    };
+    (finalDone['result']! as Map<String, dynamic>)['rubric'] = {'fluency': 3, 'accuracy': 3, 'pronunciation': 4, 'interaction': 3};
+    (finalDone['result']! as Map<String, dynamic>)['rubric_avg'] = '3.25';
+    (finalDone['result']! as Map<String, dynamic>)['meets_threshold'] = true;
+    await pumpPage(tester, const AssessmentPage(weekNo: 24), overrides: [
+      assessmentProvider(24).overrideWith((ref) async => AssessmentDetail.fromJson(finalDone)),
+      assessmentListProvider.overrideWith((ref) async => AssessmentList.fromJson({
+            'graduated_at': '2026-12-14T01:00:00Z',
+            'items': [
+              {'week_no': 4, 'day_code': 'W04D6', 'kind': 'monthly', 'rubric_avg': '1.75',
+               'completed_at': '2026-07-01T00:00:00Z',
+               'rubric': {'fluency': 1, 'accuracy': 2, 'pronunciation': 2, 'interaction': 2}},
+              {'week_no': 24, 'day_code': 'W24D6', 'kind': 'final', 'rubric_avg': '3.25',
+               'completed_at': '2026-12-14T01:00:00Z',
+               'rubric': {'fluency': 3, 'accuracy': 3, 'pronunciation': 4, 'interaction': 3}},
+            ],
+          })),
+      statsProvider.overrideWith((ref) async => WorkoutStats.fromJson({
+            'streak_current': 0, 'streak_longest': 30, 'total_active_sec': 360000, 'total_speaking_sec': 36000,
+            'mastered_words': 700, 'learned_words': 800, 'total_words': 800, 'overlearn_total': 3000,
+            'dialogues_memorized': 24, 'completed_days': 144, 'completed_dates': ['2026-12-10', '2026-12-11'],
+            'recent_tests': [], 'speaking_count': 950,
+            'can_do_by_phase': [
+              {'phase_code': 'P1', 'title': '생존', 'achieved': 20, 'total': 20, 'weeks_checked': 8, 'weeks_total': 8},
+              {'phase_code': 'P2', 'title': '일상', 'achieved': 15, 'total': 20, 'weeks_checked': 8, 'weeks_total': 8},
+            ],
+          })),
+      quizReviewProvider('mq').overrideWith((ref) async => QuizReview.fromJson(_review)),
+    ]);
+    await tester.pump();
+    expect(find.text('24주 과정 수료!'), findsOneWidget);
+    expect(find.byKey(const ValueKey('graduation-stats')), findsOneWidget);
+    expect(find.text('2일'), findsOneWidget); // 학습한 날 = 완료 날짜 수
+    expect(find.text('녹음 950회'), findsOneWidget);
+    expect(find.text('24개'), findsOneWidget); // 외운 대화문
+    final compare = find.byKey(const ValueKey('graduation-rubric-compare'));
+    await tester.scrollUntilVisible(compare, 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('1차(Week 4) vs 최종'), findsOneWidget);
+    final chart = tester.widget<PairedBarChart>(find.byType(PairedBarChart));
+    expect(chart.labels, ['유창성', '정확성', '발음·억양', '내용·상호작용']);
+    expect(chart.before, [1, 2, 2, 2]);
+    expect(chart.after, [3, 3, 4, 3]);
+    expect(find.text('1차 (W4)'), findsOneWidget); // 범례
+    expect(find.text('루브릭 평균 1.75 → 3.25'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('cando-P2')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('15/20'), findsOneWidget);
   });
 
   testWidgets('퀴즈 진행: 틀리면 바로 정답 표시(PRD S31), 다음 문항에서는 다시 숨김', (tester) async {
