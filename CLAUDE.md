@@ -186,6 +186,10 @@ app_english/
 - **빌드가 `.../.pyenv/bin/cmake`를 못 찾아 실패**: pyenv의 가짜 cmake가 PATH에 먼저 잡혀서다. `melos run <app>:run`은 SDK CMake(`~/Android/Sdk/cmake/3.22.1/bin`)를 PATH 앞에 둔다.
   직접 `flutter run` 할 때도 같은 PATH를 앞에 붙이고, 실패한 적이 있으면 `~/.pub-cache/hosted/pub.dev/jni-*/android/.cxx`를 지운다.
   (`android/local.properties`의 `cmake.dir`은 flutter가 매번 덮어써서 소용없음)
+- **release 빌드가 lintVital에서 실패**(`:webview_flutter_android:lintVitalAnalyzeRelease`, `NoSuchMethodError 'List.removeLast()'`): 이 PC의 flutter jdk-dir은 JDK 17인데 AGP 9.3 lint가 내부에서 JDK 21 API를 불러 죽는다.
+  `apps/<app>/android/app/build.gradle.kts`의 `lint { checkReleaseBuilds = false }`로 release 때 lintVital을 건너뛴다(새 앱도 workout 것을 복사).
+- **release 빌드가 `GeneratedPluginRegistrant.java: package dev.flutter.plugins.integration_test does not exist`**: debug/통합 테스트용 생성 파일이 남은 것.
+  같은 앱을 동시에 두 개 빌드하지 말고(통합 테스트 실행 중 release 빌드 등), `flutter clean` 후 다시 빌드한다.
 - **에뮬레이터가 앱 실행 직후 꺼짐**: 이 PC의 GPU 가속 문제. `-gpu swiftshader_indirect`로 켠다(`melos run emulator`가 그렇게 함)
 - Android SDK 관리는 새 `android` CLI 사용: `~/Android/Sdk/cmdline-tools/latest/bin/android sdk install <패키지>` (sdkmanager는 deprecated)
 - 다른 프로젝트의 Postgres가 5432/5434/15432를 쓰고 있어서 이 공장은 **54329**, API 서버는 **8080**을 쓴다.

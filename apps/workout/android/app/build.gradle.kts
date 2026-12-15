@@ -55,6 +55,15 @@ android {
         }
     }
 
+    // release 빌드 때 자동으로 도는 lintVital 검사를 끈다.
+    // AGP 9.3의 lint가 JDK 17(이 PC의 flutter jdk-dir)에서 플러그인 소스(webview_flutter_android의
+    // AndroidWebkitLibrary.g.kt)를 분석하다 스스로 죽는다: NoSuchMethodError 'List.removeLast()'
+    // (lint 내부 코드가 JDK 21 API를 호출 = lint 버그). lintVital은 앱 의존 모듈까지 강제로 분석해서
+    // 플러그인만 골라 끌 수 없다. 필요하면 `./gradlew :app:lint`로 따로 돌린다(JDK 21이면 정상 동작).
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             if (hasReleaseKey) {

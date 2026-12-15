@@ -686,6 +686,8 @@ sudo systemctl restart systemd-journald
 | `cloudflared service install` 이 **already installed** 오류 | 이 PC엔 이미 `cloudflared.service`가 있다. 4-3절 A(기존 터널에 경로 추가) 또는 B(`cloudflared-appfactory.service`) |
 | 백업 실패 `permission denied ... docker.sock` | 백업 사용자가 docker 그룹이 아님: `sudo usermod -aG docker $USER` 후 재부팅 |
 | 빌드가 `.pyenv/bin/cmake` 때문에 실패 | 2-6절. `PATH="$HOME/Android/Sdk/cmake/3.22.1/bin:$PATH"`를 앞에 붙이고 `rm -rf ~/.pub-cache/hosted/pub.dev/jni-*/android/.cxx` |
+| release 빌드가 `GeneratedPluginRegistrant.java: package dev.flutter.plugins.integration_test does not exist`로 실패 | `GeneratedPluginRegistrant.java`가 debug/통합 테스트용(개발 의존성 integration_test 포함)으로 남아 있음. 대개 **같은 앱을 동시에 다른 빌드(예: `flutter test integration_test`)와 함께 빌드**해서 생긴다. 빌드는 한 번에 하나만 하고, `cd apps/workout && flutter clean` 후 다시 빌드(release 빌드는 이 파일을 개발 의존성 없이 다시 만든다) |
+| release 빌드가 `:webview_flutter_android:lintVitalAnalyzeRelease` … `NoSuchMethodError 'List.removeLast()'`로 실패 | AGP 9.3의 lint가 JDK 17에서 플러그인 소스를 분석하다 죽는 lint 버그(lint 내부가 JDK 21 API 사용). `apps/<앱>/android/app/build.gradle.kts`에 `lint { checkReleaseBuilds = false }`(release 때 lintVital 생략)가 있어야 한다. 새 앱도 workout 것을 복사 |
 | 에뮬레이터가 앱 켜자마자 꺼짐 | `melos run emulator`로 켠다(`-gpu swiftshader_indirect`) |
 | PC가 밤에 잠들어 서버가 끊김 | 6-4절 절전 끄기 |
 
