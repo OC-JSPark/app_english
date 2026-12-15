@@ -42,9 +42,10 @@
   ],
   "ted": {
     "talk_code": "ted_dweck_yet",
-    "listen_start_ms": 288945,
-    "listen_end_ms": 364264,
+    "listen_start_ms": 282503,
+    "listen_end_ms": 376318,
     "segment_seqs": [
+      40,
       41,
       42,
       43,
@@ -53,8 +54,7 @@
       46,
       47,
       48,
-      49,
-      50
+      49
     ]
   },
   "prompts": {

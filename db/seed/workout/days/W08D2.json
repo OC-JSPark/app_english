@@ -33,9 +33,10 @@
   ],
   "ted": {
     "talk_code": "ted_dudley_leadership",
-    "listen_start_ms": 233869,
+    "listen_start_ms": 231960,
     "listen_end_ms": 285459,
     "segment_seqs": [
+      32,
       33,
       34,
       35,
@@ -44,8 +45,7 @@
       38,
       39,
       40,
-      41,
-      42
+      41
     ]
   },
   "prompts": {

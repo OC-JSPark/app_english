@@ -34,9 +34,8 @@
   "ted": {
     "talk_code": "ted_chang_before_i_die",
     "listen_start_ms": 240825,
-    "listen_end_ms": 318490,
+    "listen_end_ms": 328774,
     "segment_seqs": [
-      30,
       31,
       32,
       33,
@@ -45,7 +44,8 @@
       36,
       37,
       38,
-      39
+      39,
+      40
     ]
   },
   "prompts": {

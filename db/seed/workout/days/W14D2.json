@@ -43,18 +43,18 @@
   "ted": {
     "talk_code": "ted_duckworth_grit",
     "listen_start_ms": 221530,
-    "listen_end_ms": 275497,
+    "listen_end_ms": 283430,
     "segment_seqs": [
+      32,
+      33,
+      34,
       35,
       36,
       37,
       38,
       39,
       40,
-      41,
-      42,
-      43,
-      44
+      41
     ]
   },
   "prompts": {

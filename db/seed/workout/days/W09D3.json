@@ -28,19 +28,19 @@
   ],
   "ted": {
     "talk_code": "ted_hill_less_stuff",
-    "listen_start_ms": 111260,
+    "listen_start_ms": 103260,
     "listen_end_ms": 168240,
     "segment_seqs": [
+      11,
+      12,
+      13,
       14,
       15,
       16,
       17,
       18,
       19,
-      20,
-      21,
-      22,
-      23
+      20
     ]
   },
   "prompts": {

@@ -918,51 +918,51 @@
       },
       {
         "seq": 3,
+        "start_ms": 29362,
+        "end_ms": 37447,
+        "hint_ko": "그래서 지난 몇 년 동안 스티커, 스텐실, 분필 같은 간단한 도구로 공공장소에서 이웃과 더 많이 나눌 방법을 시도해 왔다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 4,
         "start_ms": 38058,
         "end_ms": 44145,
         "hint_ko": "이 프로젝트들은 '이웃들은 집세를 얼마나 낼까?' 같은 내 질문에서 시작됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 4,
+        "seq": 5,
         "start_ms": 45383,
         "end_ms": 50660,
         "hint_ko": "불편한 시간에 남의 집 문을 두드리지 않고도 물건을 더 많이 빌리고 빌려줄 수는 없을까?",
         "is_benchmark": false
       },
       {
-        "seq": 5,
+        "seq": 6,
         "start_ms": 51978,
         "end_ms": 58470,
         "hint_ko": "버려진 건물에 대한 기억을 더 나누고 우리 동네를 더 잘 이해할 수는 없을까?",
         "is_benchmark": false
       },
       {
-        "seq": 6,
+        "seq": 7,
         "start_ms": 59811,
         "end_ms": 67606,
         "hint_ko": "비어 있는 가게 자리에 바라는 점을 더 나눠서, 동네가 지금 우리의 필요와 꿈을 담게 할 수는 없을까?",
         "is_benchmark": false
       },
       {
-        "seq": 7,
+        "seq": 8,
         "start_ms": 70034,
         "end_ms": 74306,
         "hint_ko": "나는 뉴올리언스에 살고, 뉴올리언스를 정말 사랑한다.",
         "is_benchmark": false
       },
       {
-        "seq": 8,
-        "start_ms": 74660,
-        "end_ms": 83564,
-        "hint_ko": "수백 년 동안 사람들에게 그늘을 내준 커다란 참나무들을 보면 늘 마음이 편안해진다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 9,
-        "start_ms": 83588,
+        "start_ms": 74660,
         "end_ms": 86850,
-        "hint_ko": "그리고 언제나 음악에 길을 내주는 이 도시를 믿는다.",
+        "hint_ko": "수백 년 동안 연인과 취객과 몽상가에게 그늘을 내준 거대한 참나무들을 보면 늘 마음이 편안해지고, 언제나 음악에 길을 내주는 이 도시를 믿는다.",
         "is_benchmark": false
       },
       {
@@ -974,156 +974,156 @@
       },
       {
         "seq": 11,
+        "start_ms": 91888,
+        "end_ms": 99348,
+        "hint_ko": "이 도시에는 세계에서 가장 아름다운 건축물도 있지만, 미국에서 버려진 건물이 가장 많은 곳 중 하나이기도 하다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 12,
         "start_ms": 111566,
         "end_ms": 115120,
         "hint_ko": "2009년에 나는 정말 사랑하던 사람을 잃었다.",
         "is_benchmark": false
       },
       {
-        "seq": 12,
+        "seq": 13,
         "start_ms": 115930,
         "end_ms": 118858,
         "hint_ko": "그녀의 이름은 조앤이었고, 나에게 엄마 같은 사람이었다.",
         "is_benchmark": false
       },
       {
-        "seq": 13,
+        "seq": 14,
         "start_ms": 119834,
         "end_ms": 122596,
         "hint_ko": "그녀의 죽음은 갑작스럽고 예상하지 못한 일이었다.",
         "is_benchmark": false
       },
       {
-        "seq": 14,
+        "seq": 15,
         "start_ms": 126424,
         "end_ms": 128297,
         "hint_ko": "그래서 나는 죽음에 대해 많이 생각했다.",
         "is_benchmark": false
       },
       {
-        "seq": 15,
+        "seq": 16,
         "start_ms": 132821,
         "end_ms": 138892,
         "hint_ko": "그러면서 지금까지 내게 주어진 시간에 깊이 감사하게 됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 16,
+        "seq": 17,
         "start_ms": 139502,
         "end_ms": 146447,
         "hint_ko": "그리고 지금 내 삶에서 의미 있는 것이 무엇인지 분명해졌다.",
         "is_benchmark": false
       },
       {
-        "seq": 17,
+        "seq": 18,
         "start_ms": 149923,
         "end_ms": 153978,
         "hint_ko": "하지만 일상에서는 이런 생각을 계속 지키기가 어렵다.",
         "is_benchmark": false
       },
       {
-        "seq": 18,
+        "seq": 19,
         "start_ms": 154724,
         "end_ms": 159447,
         "hint_ko": "하루하루에 쫓기다 보면 정말 중요한 것을 쉽게 잊어버리는 것 같다.",
         "is_benchmark": false
       },
       {
-        "seq": 19,
-        "start_ms": 169203,
+        "seq": 20,
+        "start_ms": 160240,
         "end_ms": 172191,
-        "hint_ko": "\"죽기 전에 나는 ~하고 싶다.\"",
+        "hint_ko": "그래서 오랜 친구와 새 친구들의 도움을 받아 버려진 집의 벽면을 커다란 칠판으로 바꾸고, '죽기 전에 나는 ~하고 싶다'라는 빈칸 채우기 문장을 새겨 넣었다.",
         "is_benchmark": false
       },
       {
-        "seq": 20,
+        "seq": 21,
         "start_ms": 173723,
         "end_ms": 180992,
         "hint_ko": "지나가는 누구나 분필을 집어 들고, 자기 삶을 돌아보고, 바라는 것을 공공장소에 적을 수 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 21,
+        "seq": 22,
         "start_ms": 182746,
         "end_ms": 190620,
         "hint_ko": "이 실험이 어떻게 될지 몰랐는데, 다음 날 벽이 가득 찼고 계속 늘어났다.",
         "is_benchmark": false
       },
       {
-        "seq": 22,
+        "seq": 23,
         "start_ms": 191201,
         "end_ms": 194543,
         "hint_ko": "사람들이 이 벽에 쓴 글 몇 개를 소개하고 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 23,
+        "seq": 24,
         "start_ms": 197204,
         "end_ms": 200637,
-        "hint_ko": "\"죽기 전에 해적질로 재판을 받아 보고 싶다.\" (농담 섞인 소원)",
+        "hint_ko": "\"죽기 전에 해적질로 재판을 받아 보고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 24,
+        "seq": 25,
         "start_ms": 207461,
         "end_ms": 211651,
         "hint_ko": "\"죽기 전에 날짜 변경선을 두 발로 걸쳐 서 보고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 25,
+        "seq": 26,
         "start_ms": 213468,
         "end_ms": 216730,
         "hint_ko": "\"죽기 전에 수백만 명 앞에서 노래하고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 26,
+        "seq": 27,
         "start_ms": 218239,
         "end_ms": 220962,
         "hint_ko": "\"죽기 전에 나무를 한 그루 심고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 27,
+        "seq": 28,
         "start_ms": 223987,
         "end_ms": 226891,
         "hint_ko": "\"죽기 전에 전기·수도 없이 자급자족하며 살아 보고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 28,
+        "seq": 29,
         "start_ms": 228610,
         "end_ms": 232082,
         "hint_ko": "\"죽기 전에 그녀를 한 번 더 안아 보고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 29,
+        "seq": 30,
         "start_ms": 235039,
         "end_ms": 238619,
-        "hint_ko": "\"죽기 전에 누군가를 구하러 가는 사람이 되고 싶다.\"",
+        "hint_ko": "\"죽기 전에 누군가에게 달려가는 구원군이 되고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 30,
+        "seq": 31,
         "start_ms": 240825,
         "end_ms": 245353,
         "hint_ko": "\"죽기 전에 온전히 나 자신으로 살고 싶다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 31,
-        "start_ms": 249231,
-        "end_ms": 258102,
-        "hint_ko": "버려졌던 공간이 의미 있는 곳이 됐고, 사람들의 꿈을 보며 크게 웃고 눈물도 흘렸다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 32,
-        "start_ms": 258126,
+        "start_ms": 249231,
         "end_ms": 261015,
-        "hint_ko": "그리고 내가 힘들 때 그 글들이 나를 위로해 줬다.",
+        "hint_ko": "그렇게 방치됐던 공간이 쓸모 있는 공간이 됐고, 사람들의 희망과 꿈은 나를 크게 웃게도, 눈물 짓게도 했으며, 내가 힘들 때 위로가 되어 주었다.",
         "is_benchmark": false
       },
       {
@@ -1150,22 +1150,22 @@
       {
         "seq": 36,
         "start_ms": 284540,
-        "end_ms": 293995,
-        "hint_ko": "그래서 동료들과 도구 모음을 만들었고, 지금은 카자흐스탄을 비롯한 여러 나라에 벽이 생겼다.",
+        "end_ms": 287716,
+        "hint_ko": "그래서 시민 센터 동료들과 나는 누구나 쓸 수 있는 도구 모음(툴킷)을 만들었다.",
         "is_benchmark": false
       },
       {
         "seq": 37,
-        "start_ms": 294019,
+        "start_ms": 287740,
         "end_ms": 301222,
-        "hint_ko": "남아프리카공화국, 호주, 아르헨티나 등 여러 곳에.",
+        "hint_ko": "그리고 지금은 카자흐스탄, 남아프리카공화국, 호주, 아르헨티나 등 세계 여러 나라에 이 벽이 생겼다.",
         "is_benchmark": false
       },
       {
         "seq": 38,
         "start_ms": 301689,
         "end_ms": 309395,
-        "hint_ko": "함께, 목소리를 낼 기회만 있으면 공공장소가 얼마나 힘이 있는지 보여 줬다.",
+        "hint_ko": "우리는 함께, 목소리를 내고 서로 더 많이 나눌 기회만 주어지면 공공장소가 얼마나 큰 힘을 가질 수 있는지 보여 줬다.",
         "is_benchmark": false
       },
       {
@@ -1179,35 +1179,35 @@
         "seq": 40,
         "start_ms": 319522,
         "end_ms": 328774,
-        "hint_ko": "산만한 시대일수록 삶이 짧고 여리다는 것을 기억하는 방법을 찾는 게 더 중요하다.",
+        "hint_ko": "주의를 빼앗는 것이 점점 늘어나는 시대에는, 중심을 잃지 않고 삶이 짧고 여리다는 것을 기억할 방법을 찾는 게 그 어느 때보다 중요하다.",
         "is_benchmark": false
       },
       {
         "seq": 41,
+        "start_ms": 329528,
+        "end_ms": 338988,
+        "hint_ko": "죽음은 이야기하기는커녕 생각하는 것조차 꺼리게 되는 주제지만, 나는 죽음을 준비하는 것이 우리가 할 수 있는 가장 힘이 되는 일 중 하나라는 걸 깨달았다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 42,
         "start_ms": 339464,
         "end_ms": 342019,
         "hint_ko": "죽음을 생각하면 삶이 분명해진다.",
         "is_benchmark": false
       },
       {
-        "seq": 42,
+        "seq": 43,
         "start_ms": 344971,
         "end_ms": 351173,
-        "hint_ko": "함께 쓰는 공간은 개인과 공동체에게 중요한 것을 더 잘 보여 줄 수 있다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 43,
-        "start_ms": 351197,
-        "end_ms": 359077,
-        "hint_ko": "희망과 두려움과 이야기를 나눌 방법이 많아지면, 주변 사람들은 더 좋은 장소를 만들 뿐 아니라",
+        "hint_ko": "함께 쓰는 공간은 개인으로서도, 공동체로서도 우리에게 중요한 것을 더 잘 담아낼 수 있다.",
         "is_benchmark": false
       },
       {
         "seq": 44,
-        "start_ms": 359101,
+        "start_ms": 351197,
         "end_ms": 361172,
-        "hint_ko": "우리가 더 나은 삶을 살도록 도울 수 있다.",
+        "hint_ko": "그리고 희망과 두려움과 이야기를 나눌 방법이 많아지면, 주변 사람들은 더 나은 장소를 만드는 것뿐 아니라 더 나은 삶을 사는 데도 도움을 줄 수 있다.",
         "is_benchmark": false
       }
     ]
@@ -1266,7 +1266,7 @@
         "seq": 7,
         "start_ms": 75340,
         "end_ms": 80147,
-        "hint_ko": "나는 뉴브런즈윅에 있는 작은 대학에 다녔다.",
+        "hint_ko": "나는 뉴브런즈윅주 색빌에 있는 마운트 앨리슨이라는 작은 대학에 다녔다.",
         "is_benchmark": false
       },
       {
@@ -1285,16 +1285,16 @@
       },
       {
         "seq": 10,
-        "start_ms": 95511,
+        "start_ms": 88170,
         "end_ms": 98571,
-        "hint_ko": "(그녀는) 대학에 갈 준비가 안 됐다는 생각에 울음을 터뜨렸다고 했다.",
+        "hint_ko": "그녀는 말했다. \"대학 입학 전날 부모님과 호텔 방에 있었는데, 너무 무섭고 해낼 수 없을 것 같고 대학에 갈 준비가 안 된 것 같아서 그만 울음을 터뜨렸어요.\"",
         "is_benchmark": false
       },
       {
         "seq": 11,
-        "start_ms": 108838,
+        "start_ms": 110259,
         "end_ms": 111886,
-        "hint_ko": "\"'무슨 일이 있어도 널 사랑해.' 그래서 다음 날 학교에 갔어요.\"",
+        "hint_ko": "그녀는 말했다. \"그래서 다음 날 학교에 갔어요.\"",
         "is_benchmark": false
       },
       {
@@ -1343,7 +1343,7 @@
         "seq": 18,
         "start_ms": 164044,
         "end_ms": 167984,
-        "hint_ko": "\"그렇게 빨리 얼굴이 빨개지는 사람은 처음 봤어요.\"",
+        "hint_ko": "그녀가 말했다. \"그렇게 순식간에 당황하는 사람은 처음 봤어요.\"",
         "is_benchmark": false
       },
       {
@@ -1371,14 +1371,14 @@
         "seq": 22,
         "start_ms": 183096,
         "end_ms": 187025,
-        "hint_ko": "\"집 떠난 첫날부터 낯선 사람한테 사탕을 받는다고?\" (농담)",
+        "hint_ko": "\"집 떠난 첫날인데 벌써 낯선 사람한테 사탕을 받네요?\"",
         "is_benchmark": false
       },
       {
         "seq": 23,
         "start_ms": 190641,
         "end_ms": 193324,
-        "hint_ko": "주변 사람들이 모두 크게 웃었다.",
+        "hint_ko": "\"사방에 있던 사람들이 모두 웃음을 터뜨렸어요.\"",
         "is_benchmark": false
       },
       {
@@ -1454,8 +1454,8 @@
       {
         "seq": 34,
         "start_ms": 238534,
-        "end_ms": 244634,
-        "hint_ko": "그 일은 나에게 눈이 번쩍 뜨이는 순간이었다. 내가 누군가에게 준 가장 큰 영향이",
+        "end_ms": 252377,
+        "hint_ko": "그 일은 나에게 눈이 번쩍 뜨이는, 생각을 바꿔 놓은 순간이었다. 내가 누군가의 삶에 준 가장 큰 영향, 4년 뒤 한 여성이 낯선 사람에게 다가와 '당신은 내 인생의 중요한 사람이에요'라고 말하게 만든 그 순간을 나는 기억조차 못 했으니까.",
         "is_benchmark": false
       },
       {
@@ -1475,131 +1475,124 @@
       {
         "seq": 37,
         "start_ms": 263668,
-        "end_ms": 267514,
-        "hint_ko": "우리는 365일 동안 죽지 않기만 하면 되는 생일은 축하하면서",
+        "end_ms": 272516,
+        "hint_ko": "우리는 365일 동안 죽지 않기만 하면 되는 생일은 축하하면서, 우리 삶을 더 낫게 만들어 준 사람들은 그 사실도 모른 채 지내게 둔다.",
         "is_benchmark": false
       },
       {
         "seq": 38,
-        "start_ms": 268719,
-        "end_ms": 272516,
-        "hint_ko": "우리 삶을 낫게 해 준 사람들은 그 사실도 모른 채 지내게 둔다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 39,
         "start_ms": 272540,
         "end_ms": 276230,
         "hint_ko": "여러분 모두 누군가에게 막대사탕 순간을 만들어 준 적이 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 40,
+        "seq": 39,
         "start_ms": 276254,
         "end_ms": 279271,
         "hint_ko": "여러분이 한 말이나 행동으로 누군가의 삶이 나아졌다.",
         "is_benchmark": false
       },
       {
-        "seq": 41,
+        "seq": 40,
         "start_ms": 279295,
         "end_ms": 283046,
         "hint_ko": "그런 적이 없다고 생각한다면, 아까 손을 들지 않은 많은 사람을 떠올려 보라.",
         "is_benchmark": false
       },
       {
-        "seq": 42,
+        "seq": 41,
         "start_ms": 283070,
         "end_ms": 285459,
         "hint_ko": "여러분은 그 말을 아직 듣지 못한 사람일 뿐이다.",
         "is_benchmark": false
       },
       {
-        "seq": 43,
+        "seq": 42,
         "start_ms": 285483,
         "end_ms": 290731,
-        "hint_ko": "우리가 그렇게 큰 힘이 있다고 생각하면 겁이 난다.",
+        "hint_ko": "우리가 그렇게 힘이 있다고, 다른 사람에게 그만큼 중요할 수 있다고 생각하면 겁이 난다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 43,
+        "start_ms": 290755,
+        "end_ms": 301702,
+        "hint_ko": "리더십을 우리보다 큰 것, 우리 너머의 것, 세상을 바꾸는 일로 여기는 한, 우리는 날마다 자신과 서로에게 리더십을 기대하지 않아도 될 핑계를 갖게 된다.",
         "is_benchmark": false
       },
       {
         "seq": 44,
-        "start_ms": 299793,
-        "end_ms": 301702,
-        "hint_ko": "우리 자신과 서로에게서 (그 힘을 숨긴다).",
+        "start_ms": 301726,
+        "end_ms": 305309,
+        "hint_ko": "메리앤 윌리엄슨은 말했다. \"우리의 가장 큰 두려움은 우리가 부족하다는 것이 아니다.\"",
         "is_benchmark": false
       },
       {
         "seq": 45,
-        "start_ms": 301726,
-        "end_ms": 305309,
-        "hint_ko": "한 작가는 \"우리의 가장 큰 두려움은 부족함이 아니다\"라고 말했다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 46,
         "start_ms": 305333,
         "end_ms": 307400,
         "hint_ko": "\"우리가 헤아릴 수 없이 강하다는 것이 두려운 것이다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 47,
+        "seq": 46,
         "start_ms": 307424,
         "end_ms": 310077,
         "hint_ko": "\"우리를 겁나게 하는 것은 어둠이 아니라 빛이다.\"",
         "is_benchmark": false
       },
       {
-        "seq": 48,
+        "seq": 47,
         "start_ms": 310101,
         "end_ms": 316319,
-        "hint_ko": "오늘 내 부탁은, 서로의 삶에서 우리가 얼마나 강한지에 대한 두려움을 넘어서자는 것이다.",
+        "hint_ko": "오늘 내가 부탁하고 싶은 것은, 서로의 삶에서 우리가 얼마나 엄청난 힘을 가질 수 있는지에 대한 두려움을 넘어서자는 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 48,
+        "start_ms": 316343,
+        "end_ms": 328682,
+        "hint_ko": "우리는 그 두려움을 넘어서야 한다. 그래야 동생들과 언젠가의 우리 아이들이 돈, 권력, 직함, 영향력보다 서로의 삶에 줄 수 있는 영향을 더 소중히 여기게 된다.",
         "is_benchmark": false
       },
       {
         "seq": 49,
-        "start_ms": 323922,
-        "end_ms": 328682,
-        "hint_ko": "돈과 권력과 직함보다, 우리가 서로의 삶에 주는 영향이 더 크다.",
+        "start_ms": 337637,
+        "end_ms": 341441,
+        "hint_ko": "리더십을 세상을 바꾸는 일로 만들어 버렸는데, 하나의 '세상'이란 없기 때문이다.",
         "is_benchmark": false
       },
       {
         "seq": 50,
-        "start_ms": 337637,
-        "end_ms": 341441,
-        "hint_ko": "우리는 리더십을 세상을 바꾸는 일로 만들었지만, 하나의 세상은 없다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 51,
         "start_ms": 341465,
         "end_ms": 343624,
         "hint_ko": "세상을 이해하는 방식이 60억 개 있을 뿐이다.",
         "is_benchmark": false
       },
       {
-        "seq": 52,
-        "start_ms": 353099,
+        "seq": 51,
+        "start_ms": 343648,
         "end_ms": 355992,
-        "hint_ko": "(한 사람의 세상을 바꾸면) 세상 전체를 바꾼 것이다.",
+        "hint_ko": "한 사람이 세상을, 자기가 무엇을 할 수 있는지를, 사람들이 자기를 얼마나 아끼는지를, 자기가 얼마나 큰 변화를 만들 수 있는지를 다르게 이해하게 만든다면, 당신은 세상 전체를 바꾼 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 53,
+        "seq": 52,
         "start_ms": 356016,
         "end_ms": 362947,
         "hint_ko": "리더십을 이렇게 다시 정의할 수 있다면 모든 것을 바꿀 수 있다고 생각한다.",
         "is_benchmark": false
       },
       {
-        "seq": 54,
+        "seq": 53,
         "start_ms": 362971,
         "end_ms": 365741,
         "hint_ko": "단순한 생각이지만, 작은 생각은 아니다.",
         "is_benchmark": false
       },
       {
-        "seq": 55,
+        "seq": 54,
         "start_ms": 365765,
         "end_ms": 368937,
         "hint_ko": "오늘 이 이야기를 나눌 수 있게 해 주셔서 정말 감사하다.",
@@ -1612,7 +1605,7 @@
     "title": "Less Stuff, More Happiness",
     "speaker": "Graham Hill",
     "youtube_id": "L8YJtvHGeUU",
-    "duration_sec": 343,
+    "duration_sec": 344,
     "level": 2,
     "segments": [
       {
@@ -1647,7 +1640,7 @@
         "seq": 5,
         "start_ms": 55260,
         "end_ms": 62240,
-        "hint_ko": "새로운 산업이 생겼다. 거대한 개인 창고(보관 서비스) 산업이다.",
+        "hint_ko": "새로운 산업이 생겼다. 220억 달러, 22억 제곱피트 규모의 개인 창고(물품 보관) 산업이다.",
         "is_benchmark": false
       },
       {
@@ -1667,341 +1660,327 @@
       {
         "seq": 8,
         "start_ms": 72260,
-        "end_ms": 79240,
-        "hint_ko": "많은 카드 빚, 큰 환경 부담, 그리고 아마 우연이 아니게도",
+        "end_ms": 82240,
+        "hint_ko": "신용카드 빚은 늘고 환경 발자국은 커졌으며, 우연이 아닐지도 모르지만 같은 50년 동안 행복 수준은 제자리였다.",
         "is_benchmark": false
       },
       {
         "seq": 9,
-        "start_ms": 79260,
-        "end_ms": 82240,
-        "hint_ko": "같은 50년 동안 우리의 행복 수준은 제자리였다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 10,
         "start_ms": 82260,
         "end_ms": 88240,
         "hint_ko": "더 나은 방법이 있다고, 적은 게 오히려 더 많을 수 있다고 말하고 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 11,
+        "seq": 10,
         "start_ms": 88260,
         "end_ms": 96240,
         "hint_ko": "대부분 언젠가 '적게 가진 기쁨'을 겪어 봤을 것이다. 대학 기숙사에서처럼.",
         "is_benchmark": false
       },
       {
-        "seq": 12,
-        "start_ms": 96260,
-        "end_ms": 103240,
-        "hint_ko": "호텔 방에서 여행할 때, 거의 아무것도 없이 캠핑할 때, 혹은 배 위에서.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 13,
+        "seq": 11,
         "start_ms": 103260,
         "end_ms": 111240,
         "hint_ko": "무엇이었든, 그때 조금 더 자유롭고 시간도 조금 더 있었을 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 14,
+        "seq": 12,
         "start_ms": 111260,
         "end_ms": 117240,
-        "hint_ko": "물건과 공간이 줄면 환경 부담도 줄어든다고 말하고 싶다.",
+        "hint_ko": "그래서 물건과 공간이 줄면 환경 발자국도 작아진다고 말하고 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 15,
+        "seq": 13,
         "start_ms": 117260,
         "end_ms": 119240,
         "hint_ko": "사실 돈을 아끼는 좋은 방법이기도 하다.",
         "is_benchmark": false
       },
       {
-        "seq": 16,
+        "seq": 14,
         "start_ms": 119260,
         "end_ms": 122240,
         "hint_ko": "그리고 삶이 조금 더 편안해질 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 17,
+        "seq": 15,
         "start_ms": 122260,
         "end_ms": 130240,
         "hint_ko": "그래서 이 이야기를 이어 가고 좋은 해결책을 찾으려고 '라이프 에디티드' 프로젝트를 시작했다.",
         "is_benchmark": false
       },
       {
-        "seq": 18,
+        "seq": 16,
         "start_ms": 130260,
         "end_ms": 137240,
         "hint_ko": "첫 번째는 맨해튼의 작은 아파트 설계를 여러 사람에게 공모한 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 19,
+        "seq": 17,
         "start_ms": 137260,
         "end_ms": 146240,
-        "hint_ko": "나는 다 원했다. 홈 오피스, 10명이 앉는 저녁 식탁, 손님방, 그리고 내 서핑 장비 공간까지.",
+        "hint_ko": "나는 다 원했다. 홈 오피스, 10명이 앉는 저녁 식탁, 손님방, 그리고 카이트서핑 장비 둘 곳까지.",
         "is_benchmark": false
       },
       {
-        "seq": 20,
+        "seq": 18,
         "start_ms": 146260,
         "end_ms": 152240,
         "hint_ko": "전 세계에서 300개가 넘는 응모작이 왔고, 나만의 작은 보석 상자를 얻었다.",
         "is_benchmark": false
       },
       {
-        "seq": 21,
+        "seq": 19,
         "start_ms": 152260,
-        "end_ms": 154240,
-        "hint_ko": "약 12평짜리 공간을 사서",
-        "is_benchmark": false
-      },
-      {
-        "seq": 22,
-        "start_ms": 154260,
         "end_ms": 160240,
-        "hint_ko": "17평 대신, 바로 20만 달러를 아꼈다.",
+        "hint_ko": "600제곱피트 대신 420제곱피트(약 12평)짜리 공간을 사서 바로 20만 달러를 아꼈다.",
         "is_benchmark": false
       },
       {
-        "seq": 23,
+        "seq": 20,
         "start_ms": 160260,
         "end_ms": 168240,
         "hint_ko": "공간이 작으면 관리비도 줄어 돈을 더 아끼고, 환경 부담도 줄어든다.",
         "is_benchmark": false
       },
       {
-        "seq": 24,
+        "seq": 21,
+        "start_ms": 168260,
+        "end_ms": 176240,
+        "hint_ko": "그리고 이 집은 정리하고 남은 물건, 내가 아끼는 물건에 맞춰 나를 위해 설계됐기 때문에 이곳에 사는 게 정말 신난다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 22,
         "start_ms": 176260,
         "end_ms": 178240,
         "hint_ko": "그럼 어떻게 작게 살 수 있을까?",
         "is_benchmark": false
       },
       {
-        "seq": 25,
+        "seq": 23,
         "start_ms": 180260,
         "end_ms": 183240,
         "hint_ko": "첫째, 과감하게 줄여야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 26,
+        "seq": 24,
         "start_ms": 183260,
         "end_ms": 186240,
         "hint_ko": "삶의 막힌 곳을 뚫어 줘야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 27,
+        "seq": 25,
         "start_ms": 186260,
         "end_ms": 189240,
         "hint_ko": "몇 년 동안 안 입은 그 셔츠는?",
         "is_benchmark": false
       },
       {
-        "seq": 28,
+        "seq": 26,
         "start_ms": 189260,
         "end_ms": 191240,
         "hint_ko": "이제 보내 줄 때다.",
         "is_benchmark": false
       },
       {
-        "seq": 29,
+        "seq": 27,
         "start_ms": 191260,
         "end_ms": 197240,
         "hint_ko": "삶에서 필요 없는 것을 잘라 내고, 들어오는 것도 막는 법을 배워야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 30,
+        "seq": 28,
         "start_ms": 197260,
         "end_ms": 199240,
         "hint_ko": "사기 전에 생각해야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 31,
+        "seq": 29,
         "start_ms": 199260,
         "end_ms": 204240,
         "hint_ko": "스스로 물어보자. \"이게 정말 나를 더 행복하게 해 줄까? 정말로?\"",
         "is_benchmark": false
       },
       {
-        "seq": 32,
+        "seq": 30,
         "start_ms": 204260,
         "end_ms": 208240,
         "hint_ko": "물론 좋은 물건은 사고 가져도 된다.",
         "is_benchmark": false
       },
       {
-        "seq": 33,
+        "seq": 31,
         "start_ms": 208260,
         "end_ms": 213240,
         "hint_ko": "다만 그냥 물건이 아니라 몇 년 동안 아낄 물건이어야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 34,
+        "seq": 32,
         "start_ms": 213260,
         "end_ms": 217240,
         "hint_ko": "둘째, 새 좌우명: 작은 것이 멋지다.",
         "is_benchmark": false
       },
       {
-        "seq": 35,
+        "seq": 33,
         "start_ms": 217260,
         "end_ms": 219240,
         "hint_ko": "공간을 효율적으로 쓰고 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 36,
+        "seq": 34,
         "start_ms": 219260,
         "end_ms": 225240,
         "hint_ko": "어쩌다 한 번이 아니라, 대부분의 시간에 쓰는 방식에 맞게 만든 물건을 원한다.",
         "is_benchmark": false
       },
       {
-        "seq": 37,
+        "seq": 35,
         "start_ms": 225260,
         "end_ms": 229240,
         "hint_ko": "버너를 세 개도 잘 안 쓰는데 왜 여섯 개짜리 가스레인지를 둘까?",
         "is_benchmark": false
       },
       {
-        "seq": 38,
+        "seq": 36,
         "start_ms": 229260,
         "end_ms": 234240,
         "hint_ko": "그래서 포개지고 쌓이는 물건, 그리고 디지털로 바꾼 것을 원한다.",
         "is_benchmark": false
       },
       {
-        "seq": 39,
+        "seq": 37,
         "start_ms": 234260,
         "end_ms": 241240,
         "hint_ko": "서류, 책, 영화를 디지털로 바꾸면 마법처럼 사라진다.",
         "is_benchmark": false
       },
       {
-        "seq": 40,
+        "seq": 38,
         "start_ms": 241260,
-        "end_ms": 249240,
-        "hint_ko": "마지막으로, 여러 용도로 쓰는 공간과 살림을 원한다. 식탁이 침대가 되는 식으로.",
+        "end_ms": 247240,
+        "hint_ko": "마지막으로, 여러 용도로 쓰는 공간과 살림살이가 필요하다. 변기와 하나로 합친 세면대처럼.",
         "is_benchmark": false
       },
       {
-        "seq": 41,
-        "start_ms": 249260,
+        "seq": 39,
+        "start_ms": 247260,
         "end_ms": 255240,
-        "hint_ko": "같은 공간에서 작은 보조 탁자가 늘어나 10명이 앉는다.",
+        "hint_ko": "식탁이 침대가 되기도 한다. 같은 공간에서 작은 보조 테이블이 늘어나 10명이 앉을 수 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 42,
+        "seq": 40,
         "start_ms": 262260,
         "end_ms": 268240,
         "hint_ko": "커피 테이블을 보라. 높이와 폭이 늘어나 10명이 앉을 수 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 43,
+        "seq": 41,
         "start_ms": 268260,
         "end_ms": 272240,
         "hint_ko": "내 사무 공간은 접혀서 쉽게 숨겨진다.",
         "is_benchmark": false
       },
       {
-        "seq": 44,
+        "seq": 42,
         "start_ms": 272260,
         "end_ms": 275240,
         "hint_ko": "침대는 손가락 두 개로 벽에서 나온다.",
         "is_benchmark": false
       },
       {
-        "seq": 45,
+        "seq": 43,
         "start_ms": 275260,
         "end_ms": 280240,
         "hint_ko": "손님이 오면? 움직이는 벽을 밀고 접이식 침대를 내린다.",
         "is_benchmark": false
       },
       {
-        "seq": 46,
+        "seq": 44,
         "start_ms": 280260,
         "end_ms": 283240,
         "hint_ko": "그리고 물론 나만의 영화관도 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 47,
+        "seq": 45,
         "start_ms": 283260,
         "end_ms": 287240,
-        "hint_ko": "모두 12평에 살아야 한다는 말은 아니다.",
+        "hint_ko": "모두 420제곱피트(약 12평)에 살아야 한다는 말은 아니다.",
         "is_benchmark": false
       },
       {
-        "seq": 48,
+        "seq": 46,
         "start_ms": 287260,
         "end_ms": 290240,
         "hint_ko": "하지만 줄인 삶의 좋은 점을 생각해 보라.",
         "is_benchmark": false
       },
       {
-        "seq": 49,
+        "seq": 47,
         "start_ms": 290260,
         "end_ms": 295240,
-        "hint_ko": "집 크기를 조금씩 줄여 보라.",
+        "hint_ko": "3,000에서 2,000으로, 1,500에서 1,000으로(제곱피트) 집 크기를 줄여 보라.",
         "is_benchmark": false
       },
       {
-        "seq": 50,
+        "seq": 48,
         "start_ms": 310260,
         "end_ms": 312240,
         "hint_ko": "그러면 조금 더 자유로워질까?",
         "is_benchmark": false
       },
       {
-        "seq": 51,
+        "seq": 49,
         "start_ms": 312260,
         "end_ms": 315260,
         "hint_ko": "시간도 조금 더 생길까?",
         "is_benchmark": false
       },
       {
-        "seq": 52,
+        "seq": 50,
         "start_ms": 316260,
         "end_ms": 319240,
         "hint_ko": "상자 안에 뭐가 있냐고?",
         "is_benchmark": false
       },
       {
-        "seq": 53,
+        "seq": 51,
         "start_ms": 319260,
         "end_ms": 322240,
         "hint_ko": "사실 중요하지 않다.",
         "is_benchmark": false
       },
       {
-        "seq": 54,
+        "seq": 52,
         "start_ms": 322260,
         "end_ms": 325240,
         "hint_ko": "그게 필요 없다는 걸 안다.",
         "is_benchmark": false
       },
       {
-        "seq": 55,
+        "seq": 53,
         "start_ms": 327260,
         "end_ms": 331240,
         "hint_ko": "어쩌면, 정말 어쩌면, 적은 게 더 많은 것일지도 모른다.",
         "is_benchmark": false
       },
       {
-        "seq": 56,
+        "seq": 54,
         "start_ms": 331260,
         "end_ms": 335240,
         "hint_ko": "그러니 좋은 것들을 위한 자리를 만들자.",
@@ -2014,14 +1993,14 @@
     "title": "Build a Tower, Build a Team",
     "speaker": "Tom Wujec",
     "youtube_id": "H0_yKBitO8M",
-    "duration_sec": 404,
+    "duration_sec": 405,
     "level": 2,
     "segments": [
       {
         "seq": 1,
         "start_ms": 16257,
         "end_ms": 22237,
-        "hint_ko": "몇 년 전 TED에서 '마시멜로 챌린지'라는 디자인 과제가 소개됐다.",
+        "hint_ko": "몇 년 전 이곳 TED에서 피터 스킬먼이 '마시멜로 챌린지'라는 디자인 과제를 소개했다.",
         "is_benchmark": false
       },
       {
@@ -2056,7 +2035,7 @@
         "seq": 6,
         "start_ms": 48257,
         "end_ms": 57237,
-        "hint_ko": "그 뒤로 전 세계에서 학생, 디자이너, 건축가, 대기업 임원들과 70번쯤 워크숍을 했다.",
+        "hint_ko": "그 뒤로 나는 전 세계에서 학생, 디자이너, 건축가, 심지어 포춘 50대 기업의 CTO들과 70번쯤 디자인 워크숍을 했다.",
         "is_benchmark": false
       },
       {
@@ -2090,15 +2069,15 @@
       {
         "seq": 11,
         "start_ms": 86257,
-        "end_ms": 94237,
-        "hint_ko": "그러다 시간이 거의 끝날 때쯤 누군가 마시멜로를 꺼내 조심스럽게 위에 올리고,",
+        "end_ms": 99237,
+        "hint_ko": "그리고 마침내 시간이 거의 다 됐을 때 누군가 마시멜로를 꺼내 조심스럽게 맨 위에 올리고, 한 걸음 물러서서 '짜잔!' 하며 자기 작품을 감상한다.",
         "is_benchmark": false
       },
       {
         "seq": 12,
-        "start_ms": 94257,
-        "end_ms": 99237,
-        "hint_ko": "뒤로 물러서서 \"짜잔!\" 하고 자기 작품을 감상한다.",
+        "start_ms": 108257,
+        "end_ms": 116237,
+        "hint_ko": "그래서 남들보다 '어이쿠' 순간을 훨씬 많이 겪는 사람들이 있는데, 그중 최악은 경영대학원을 갓 졸업한 사람들이다.",
         "is_benchmark": false
       },
       {
@@ -2140,7 +2119,7 @@
         "seq": 18,
         "start_ms": 146257,
         "end_ms": 153237,
-        "hint_ko": "아이들 중에는 '스파게티 회사' 사장이 되려고 시간을 쓰는 아이가 없다.",
+        "hint_ko": "피터의 말처럼, 아이들 중에는 '스파게티 주식회사' 사장이 되려고 시간을 쓰는 아이가 하나도 없다.",
         "is_benchmark": false
       },
       {
@@ -2181,341 +2160,334 @@
       {
         "seq": 24,
         "start_ms": 173257,
-        "end_ms": 182237,
-        "hint_ko": "유치원생은 처음부터 마시멜로를 올리고 시작해서, 마시멜로를 위에 둔 채 시제품을 계속 만든다.",
+        "end_ms": 185237,
+        "hint_ko": "유치원생들이 다르게 하는 점은 마시멜로부터 시작한다는 것이다. 늘 마시멜로를 맨 위에 둔 채 시제품을 거듭 만들기 때문에, 중간에 고칠 기회가 여러 번 생긴다.",
         "is_benchmark": false
       },
       {
         "seq": 25,
-        "start_ms": 182257,
-        "end_ms": 185237,
-        "hint_ko": "그래서 시제품을 만들면서 고칠 기회가 여러 번 생긴다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 26,
         "start_ms": 185257,
         "end_ms": 191237,
         "hint_ko": "디자이너들은 이런 협업이 '반복 과정'의 핵심이라고 본다.",
         "is_benchmark": false
       },
       {
-        "seq": 27,
+        "seq": 26,
         "start_ms": 191257,
         "end_ms": 196237,
         "hint_ko": "그리고 시제품을 만들 때마다 무엇이 되고 안 되는지 바로 알게 된다.",
         "is_benchmark": false
       },
       {
-        "seq": 28,
+        "seq": 27,
         "start_ms": 196257,
         "end_ms": 202237,
         "hint_ko": "시제품으로 시도해 보는 능력이 정말 중요하다. 이제 팀별 성적을 보자.",
         "is_benchmark": false
       },
       {
-        "seq": 29,
-        "start_ms": 210257,
+        "seq": 28,
+        "start_ms": 202257,
         "end_ms": 212237,
-        "hint_ko": "유치원생은 대부분의 어른보다 잘한다.",
+        "hint_ko": "대부분 사람의 평균은 약 20인치(50cm)이고, 경영대학원생은 그 절반쯤, 변호사는 조금 낫지만 별 차이 없고, 유치원생은 대부분의 어른보다 낫다.",
         "is_benchmark": false
       },
       {
-        "seq": 30,
+        "seq": 29,
         "start_ms": 212257,
         "end_ms": 214237,
         "hint_ko": "그럼 누가 가장 잘할까?",
         "is_benchmark": false
       },
       {
-        "seq": 31,
+        "seq": 30,
         "start_ms": 214257,
         "end_ms": 217237,
         "hint_ko": "다행히도 건축가와 엔지니어다.",
         "is_benchmark": false
       },
       {
-        "seq": 32,
+        "seq": 31,
         "start_ms": 222257,
         "end_ms": 225237,
-        "hint_ko": "내가 본 가장 높은 구조물은 약 1미터였다.",
+        "hint_ko": "내가 본 가장 높은 구조물은 39인치(약 1미터)였다.",
         "is_benchmark": false
       },
       {
-        "seq": 33,
+        "seq": 32,
         "start_ms": 225257,
         "end_ms": 234237,
         "hint_ko": "왜 그럴까? 삼각형과 서로 받쳐 주는 구조가 안정적인 구조물의 핵심임을 알기 때문이다.",
         "is_benchmark": false
       },
       {
-        "seq": 34,
+        "seq": 33,
         "start_ms": 234257,
         "end_ms": 239237,
         "hint_ko": "CEO들은 평균보다 조금 낫다. 그런데 여기서부터 재미있다.",
         "is_benchmark": false
       },
       {
-        "seq": 35,
+        "seq": 34,
         "start_ms": 239257,
         "end_ms": 243237,
         "hint_ko": "팀에 비서(행정 담당자)를 넣으면 성적이 크게 좋아진다.",
         "is_benchmark": false
       },
       {
-        "seq": 36,
+        "seq": 35,
         "start_ms": 246257,
         "end_ms": 248237,
         "hint_ko": "정말 놀랍다. 둘러보면 \"저 팀이 이기겠다\" 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 37,
+        "seq": 36,
         "start_ms": 248257,
         "end_ms": 250237,
         "hint_ko": "미리 알 수 있다. 왜 그럴까?",
         "is_benchmark": false
       },
       {
-        "seq": 38,
+        "seq": 37,
         "start_ms": 250257,
         "end_ms": 254237,
         "hint_ko": "그들은 진행을 돕는 특별한 능력이 있기 때문이다.",
         "is_benchmark": false
       },
       {
-        "seq": 39,
+        "seq": 38,
         "start_ms": 254257,
         "end_ms": 256237,
         "hint_ko": "과정을 관리하고, 과정을 이해한다.",
         "is_benchmark": false
       },
       {
-        "seq": 40,
+        "seq": 39,
         "start_ms": 256257,
         "end_ms": 264237,
         "hint_ko": "일을 잘 관리하고 주의를 기울이는 팀은 성과가 크게 좋아진다.",
         "is_benchmark": false
       },
       {
-        "seq": 41,
+        "seq": 40,
         "start_ms": 264257,
         "end_ms": 270237,
         "hint_ko": "전문 기술과 진행 능력이 합쳐져야 크게 성공한다.",
         "is_benchmark": false
       },
       {
-        "seq": 42,
+        "seq": 41,
         "start_ms": 270257,
         "end_ms": 274237,
         "hint_ko": "보통 10팀 중 여섯 팀 정도만 서 있는 구조물을 만든다.",
         "is_benchmark": false
       },
       {
-        "seq": 43,
+        "seq": 42,
         "start_ms": 274257,
         "end_ms": 276237,
         "hint_ko": "그리고 재미있는 시도를 했다.",
         "is_benchmark": false
       },
       {
-        "seq": 44,
+        "seq": 43,
         "start_ms": 276257,
         "end_ms": 279237,
         "hint_ko": "한 번은 판을 키워 보자고 생각했다.",
         "is_benchmark": false
       },
       {
-        "seq": 45,
+        "seq": 44,
         "start_ms": 279257,
         "end_ms": 282237,
         "hint_ko": "그래서 우승 팀에게 만 달러짜리 소프트웨어를 상으로 걸었다.",
         "is_benchmark": false
       },
       {
-        "seq": 46,
+        "seq": 45,
         "start_ms": 282257,
         "end_ms": 285237,
         "hint_ko": "이 디자인 학생들에게 무슨 일이 생겼을까?",
         "is_benchmark": false
       },
       {
-        "seq": 47,
+        "seq": 46,
         "start_ms": 285257,
         "end_ms": 287257,
         "hint_ko": "결과는 어땠을까?",
         "is_benchmark": false
       },
       {
-        "seq": 48,
+        "seq": 47,
         "start_ms": 288257,
         "end_ms": 293257,
         "hint_ko": "결과는 이랬다. 서 있는 구조물을 만든 팀이 하나도 없었다.",
         "is_benchmark": false
       },
       {
-        "seq": 49,
+        "seq": 48,
         "start_ms": 294257,
         "end_ms": 299237,
-        "hint_ko": "누구든 2~3센티미터짜리라도 세웠다면 상을 받았을 것이다.",
+        "hint_ko": "누구든 1인치(2.5cm)짜리 구조물이라도 세웠다면 상을 가져갔을 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 50,
+        "seq": 49,
         "start_ms": 299257,
         "end_ms": 303237,
         "hint_ko": "흥미롭지 않은가? 걸린 게 크면 영향도 크다.",
         "is_benchmark": false
       },
       {
-        "seq": 51,
+        "seq": 50,
         "start_ms": 303257,
         "end_ms": 305237,
         "hint_ko": "같은 학생들과 다시 해 봤다.",
         "is_benchmark": false
       },
       {
-        "seq": 52,
+        "seq": 51,
         "start_ms": 305257,
         "end_ms": 307237,
         "hint_ko": "그때는 어떻게 됐을까?",
         "is_benchmark": false
       },
       {
-        "seq": 53,
+        "seq": 52,
         "start_ms": 307257,
         "end_ms": 310257,
         "hint_ko": "이제 그들은 시제품의 가치를 안다.",
         "is_benchmark": false
       },
       {
-        "seq": 54,
+        "seq": 53,
         "start_ms": 313257,
         "end_ms": 317237,
         "hint_ko": "그래서 같은 팀이 꼴찌에서 최상위권으로 올라갔다.",
         "is_benchmark": false
       },
       {
-        "seq": 55,
+        "seq": 54,
         "start_ms": 317257,
         "end_ms": 320237,
         "hint_ko": "가장 짧은 시간에 가장 높은 구조물을 만들었다.",
         "is_benchmark": false
       },
       {
-        "seq": 56,
+        "seq": 55,
         "start_ms": 320257,
         "end_ms": 325237,
         "hint_ko": "보상과 성공의 본질에 대해 깊은 교훈이 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 57,
+        "seq": 56,
         "start_ms": 325257,
         "end_ms": 330237,
-        "hint_ko": "그럼 왜 마시멜로 챌린지에 대해 글까지 쓰냐고 물을 수 있다.",
+        "hint_ko": "그럼 왜 굳이 마시멜로 챌린지에 대해 글까지 쓰느냐고 물을 수도 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 58,
+        "seq": 57,
         "start_ms": 330257,
         "end_ms": 338237,
         "hint_ko": "나는 팀들이 자동차, 게임, 시각 효과를 만들 때 쓰는 디지털 도구와 과정을 만든다.",
         "is_benchmark": false
       },
       {
-        "seq": 59,
+        "seq": 58,
         "start_ms": 338257,
         "end_ms": 343237,
         "hint_ko": "마시멜로 챌린지는 숨어 있는 가정을 찾아내도록 돕는다.",
         "is_benchmark": false
       },
       {
-        "seq": 60,
+        "seq": 59,
         "start_ms": 343257,
         "end_ms": 348237,
         "hint_ko": "솔직히 모든 프로젝트에는 저마다의 마시멜로가 있지 않은가?",
         "is_benchmark": false
       },
       {
-        "seq": 61,
+        "seq": 60,
         "start_ms": 348257,
         "end_ms": 354237,
         "hint_ko": "이 과제는 함께 겪는 경험과 공통의 언어를 줘서 올바른 시제품을 만들게 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 62,
+        "seq": 61,
         "start_ms": 354257,
         "end_ms": 358237,
         "hint_ko": "이것이 이 간단한 활동이 주는 경험의 가치다.",
         "is_benchmark": false
       },
       {
-        "seq": 63,
+        "seq": 62,
         "start_ms": 358257,
         "end_ms": 362237,
         "hint_ko": "관심 있는 분은 마시멜로 챌린지 웹사이트에 가 보면 된다.",
         "is_benchmark": false
       },
       {
-        "seq": 64,
+        "seq": 63,
         "start_ms": 362257,
         "end_ms": 366237,
         "hint_ko": "마시멜로 구조물을 어떻게 만드는지 볼 수 있는 블로그다.",
         "is_benchmark": false
       },
       {
-        "seq": 65,
+        "seq": 64,
         "start_ms": 366257,
         "end_ms": 368237,
         "hint_ko": "단계별 설명이 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 66,
+        "seq": 65,
         "start_ms": 368257,
         "end_ms": 373237,
         "hint_ko": "사람들이 방법을 바꾸고 조정한 기발한 예가 전 세계에서 모여 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 67,
+        "seq": 66,
         "start_ms": 373257,
         "end_ms": 375237,
         "hint_ko": "세계 기록도 올라와 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 68,
+        "seq": 67,
         "start_ms": 375257,
         "end_ms": 381237,
         "hint_ko": "내가 생각하는 핵심 교훈은, 디자인은 정말 몸으로 부딪치는 운동이라는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 69,
-        "start_ms": 389257,
+        "seq": 68,
+        "start_ms": 381257,
         "end_ms": 391237,
-        "hint_ko": "(우리가) 지금 맞닥뜨린 과제에 (모든 감각을 쏟아야 한다).",
+        "hint_ko": "디자인은 모든 감각을 동원해, 우리가 가진 최고의 생각과 감정과 행동을 지금 눈앞의 과제에 쏟으라고 요구한다.",
         "is_benchmark": false
       },
       {
-        "seq": 70,
+        "seq": 69,
         "start_ms": 391257,
         "end_ms": 398237,
         "hint_ko": "때로는 작은 시제품 하나로 \"어떡해\" 순간이 \"짜잔\" 순간으로 바뀐다.",
         "is_benchmark": false
       },
       {
-        "seq": 71,
+        "seq": 70,
         "start_ms": 398257,
         "end_ms": 400237,
         "hint_ko": "그리고 그것이 큰 차이를 만든다.",
         "is_benchmark": false
       },
       {
-        "seq": 72,
+        "seq": 71,
         "start_ms": 400257,
         "end_ms": 402237,
         "hint_ko": "정말 감사합니다.",
@@ -2528,7 +2500,7 @@
     "title": "Grit: The Power of Passion and Perseverance",
     "speaker": "Angela Lee Duckworth",
     "youtube_id": "H14bBuluwB8",
-    "duration_sec": 366,
+    "duration_sec": 367,
     "level": 2,
     "segments": [
       {
@@ -2542,7 +2514,7 @@
         "seq": 2,
         "start_ms": 23297,
         "end_ms": 27697,
-        "hint_ko": "뉴욕시 공립학교에서 중학교 1학년에게 수학을 가르치러 갔다.",
+        "hint_ko": "뉴욕시 공립학교에서 7학년(중학교 1학년)에게 수학을 가르치러 갔다.",
         "is_benchmark": false
       },
       {
@@ -2597,334 +2569,306 @@
       {
         "seq": 10,
         "start_ms": 64663,
-        "end_ms": 74063,
-        "hint_ko": "하지만 불가능한 개념은 아니고, 나는 모든 학생이 배울 수 있다고 굳게 믿었다.",
+        "end_ms": 76163,
+        "hint_ko": "하지만 이런 개념이 불가능한 건 아니었고, 나는 학생 모두가 충분히 오래, 열심히 하면 이 내용을 배울 수 있다고 굳게 믿었다.",
         "is_benchmark": false
       },
       {
         "seq": 11,
-        "start_ms": 74097,
-        "end_ms": 76163,
-        "hint_ko": "충분히 오래, 열심히 하기만 하면.",
+        "start_ms": 76830,
+        "end_ms": 91130,
+        "hint_ko": "몇 년 더 가르친 뒤, 교육에 필요한 것은 동기와 심리의 관점에서 학생과 학습을 훨씬 더 잘 이해하는 것이라는 결론에 이르렀다.",
         "is_benchmark": false
       },
       {
         "seq": 12,
-        "start_ms": 76830,
-        "end_ms": 83063,
-        "hint_ko": "몇 년 더 가르친 뒤, 교육에 필요한 것은 이것이라는 결론을 내렸다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 13,
-        "start_ms": 83097,
-        "end_ms": 91130,
-        "hint_ko": "동기와 심리의 관점에서 학생과 배움을 훨씬 더 잘 이해하는 것.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 14,
         "start_ms": 91797,
         "end_ms": 97297,
         "hint_ko": "교육에서 우리가 가장 잘 재는 것은 IQ다.",
         "is_benchmark": false
       },
       {
-        "seq": 15,
+        "seq": 13,
         "start_ms": 98163,
         "end_ms": 107530,
         "hint_ko": "하지만 학교와 삶에서 잘하는 것이 빨리, 쉽게 배우는 능력보다 훨씬 많은 것에 달려 있다면?",
         "is_benchmark": false
       },
       {
-        "seq": 16,
+        "seq": 14,
         "start_ms": 108363,
         "end_ms": 113297,
         "hint_ko": "그래서 교실을 떠나 심리학자가 되려고 대학원에 갔다.",
         "is_benchmark": false
       },
       {
-        "seq": 17,
+        "seq": 15,
         "start_ms": 113863,
-        "end_ms": 121330,
-        "hint_ko": "아주 힘든 여러 환경에 있는 아이와 어른을 연구했고, 늘 이렇게 물었다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 18,
-        "start_ms": 121363,
         "end_ms": 123597,
-        "hint_ko": "여기서 누가 성공하고, 그 이유는 무엇일까?",
+        "hint_ko": "나는 온갖 힘든 환경에 있는 아이와 어른을 연구하기 시작했고, 모든 연구에서 내 질문은 '여기서 누가 성공하고, 왜 그럴까?'였다.",
         "is_benchmark": false
       },
       {
-        "seq": 19,
+        "seq": 16,
         "start_ms": 124397,
         "end_ms": 127963,
         "hint_ko": "연구팀과 함께 미국 육군사관학교에 갔다.",
         "is_benchmark": false
       },
       {
-        "seq": 20,
+        "seq": 17,
         "start_ms": 128463,
         "end_ms": 133663,
         "hint_ko": "어떤 생도가 훈련을 버티고 어떤 생도가 그만둘지 예측해 보려 했다.",
         "is_benchmark": false
       },
       {
-        "seq": 21,
+        "seq": 18,
         "start_ms": 134397,
         "end_ms": 141197,
         "hint_ko": "철자 맞히기 대회에 가서 어떤 아이가 가장 멀리 올라갈지 예측해 보려 했다.",
         "is_benchmark": false
       },
       {
-        "seq": 22,
+        "seq": 19,
+        "start_ms": 141863,
+        "end_ms": 151363,
+        "hint_ko": "아주 어려운 동네에서 일하는 신임 교사들을 연구하며, 어떤 교사가 학년 말까지 교직에 남아 있을지 물었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 20,
         "start_ms": 151397,
         "end_ms": 157130,
         "hint_ko": "그중 누가 학생들의 학습 성과를 가장 잘 올릴까?",
         "is_benchmark": false
       },
       {
-        "seq": 23,
+        "seq": 21,
         "start_ms": 157597,
         "end_ms": 162530,
         "hint_ko": "기업과 함께, 어떤 영업 사원이 일을 계속할지 물었다.",
         "is_benchmark": false
       },
       {
-        "seq": 24,
+        "seq": 22,
         "start_ms": 162563,
         "end_ms": 164430,
         "hint_ko": "그리고 누가 돈을 가장 많이 벌까?",
         "is_benchmark": false
       },
       {
-        "seq": 25,
+        "seq": 23,
         "start_ms": 164797,
         "end_ms": 171963,
-        "hint_ko": "이렇게 다른 상황들에서 성공을 예측하는 특징 하나가 뚜렷하게 나타났다.",
+        "hint_ko": "이렇게 서로 아주 다른 상황들에서 성공을 크게 예측하는 특징 하나가 드러났다.",
         "is_benchmark": false
       },
       {
-        "seq": 26,
+        "seq": 24,
         "start_ms": 172463,
         "end_ms": 174230,
         "hint_ko": "그건 사회성 지능이 아니었다.",
         "is_benchmark": false
       },
       {
-        "seq": 27,
+        "seq": 25,
         "start_ms": 174663,
         "end_ms": 178997,
         "hint_ko": "외모도, 건강도, IQ도 아니었다.",
         "is_benchmark": false
       },
       {
-        "seq": 28,
+        "seq": 26,
         "start_ms": 181897,
         "end_ms": 186530,
         "hint_ko": "그릿(끈기)은 아주 장기적인 목표를 향한 열정과 끈기다.",
         "is_benchmark": false
       },
       {
-        "seq": 29,
+        "seq": 27,
         "start_ms": 186997,
         "end_ms": 188663,
         "hint_ko": "그릿은 지구력을 갖는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 30,
+        "seq": 28,
         "start_ms": 189230,
-        "end_ms": 198363,
-        "hint_ko": "그릿은 일주일, 한 달이 아니라 몇 년 동안 매일 자신의 미래를 붙잡고 있는 것이다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 31,
-        "start_ms": 198397,
         "end_ms": 202130,
-        "hint_ko": "그리고 그 미래를 현실로 만들려고 정말 열심히 일하는 것이다.",
+        "hint_ko": "그릿은 일주일이나 한 달이 아니라 몇 년 동안 날마다 자기 미래를 붙들고, 그 미래를 현실로 만들려고 정말 열심히 노력하는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 32,
+        "seq": 29,
         "start_ms": 202963,
         "end_ms": 207230,
         "hint_ko": "그릿은 삶을 단거리 경주가 아니라 마라톤처럼 사는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 33,
+        "seq": 30,
         "start_ms": 208163,
         "end_ms": 212630,
         "hint_ko": "몇 년 전 시카고 공립학교에서 그릿을 연구하기 시작했다.",
         "is_benchmark": false
       },
       {
-        "seq": 34,
+        "seq": 31,
         "start_ms": 213130,
         "end_ms": 220630,
         "hint_ko": "고등학생 수천 명에게 그릿 설문을 하고, 누가 졸업하는지 1년 넘게 기다렸다.",
         "is_benchmark": false
       },
       {
-        "seq": 35,
+        "seq": 32,
         "start_ms": 221530,
         "end_ms": 230730,
         "hint_ko": "그 결과 끈기 있는 학생이 졸업할 가능성이 훨씬 높았다. 다른 조건을 모두 맞춰도 그랬다.",
         "is_benchmark": false
       },
       {
-        "seq": 36,
-        "start_ms": 230763,
-        "end_ms": 238797,
-        "hint_ko": "가정 소득, 시험 점수, 학교에서 느끼는 안전감까지.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 37,
+        "seq": 33,
         "start_ms": 239363,
         "end_ms": 243443,
         "hint_ko": "그러니 그릿은 사관학교나 철자 대회에서만 중요한 게 아니다.",
         "is_benchmark": false
       },
       {
-        "seq": 38,
+        "seq": 34,
         "start_ms": 243463,
         "end_ms": 247830,
         "hint_ko": "학교에서도, 특히 중퇴 위험이 있는 아이들에게 중요하다.",
         "is_benchmark": false
       },
       {
-        "seq": 39,
+        "seq": 35,
         "start_ms": 249097,
         "end_ms": 256563,
         "hint_ko": "가장 놀라운 점은 그릿을 기르는 방법에 대해 과학이 아는 게 거의 없다는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 40,
+        "seq": 36,
         "start_ms": 256997,
         "end_ms": 261463,
         "hint_ko": "부모와 교사들이 매일 묻는다. \"아이들의 끈기를 어떻게 길러 주죠?\"",
         "is_benchmark": false
       },
       {
-        "seq": 41,
+        "seq": 37,
         "start_ms": 261497,
         "end_ms": 264430,
         "hint_ko": "\"아이들에게 성실하게 일하는 태도를 어떻게 가르치죠?\"",
         "is_benchmark": false
       },
       {
-        "seq": 42,
+        "seq": 38,
         "start_ms": 264763,
         "end_ms": 267230,
         "hint_ko": "\"오랫동안 의욕을 잃지 않게 하려면 어떻게 하죠?\"",
         "is_benchmark": false
       },
       {
-        "seq": 43,
+        "seq": 39,
         "start_ms": 267863,
         "end_ms": 270930,
         "hint_ko": "솔직한 답은 '모른다'이다.",
         "is_benchmark": false
       },
       {
-        "seq": 44,
+        "seq": 40,
         "start_ms": 272463,
         "end_ms": 275497,
         "hint_ko": "내가 아는 것은 재능이 끈기를 만들어 주지는 않는다는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 45,
+        "seq": 41,
         "start_ms": 275530,
         "end_ms": 283430,
         "hint_ko": "우리 자료는 재능이 있어도 약속을 끝까지 지키지 않는 사람이 많다는 것을 분명히 보여 준다.",
         "is_benchmark": false
       },
       {
-        "seq": 46,
+        "seq": 42,
         "start_ms": 283797,
         "end_ms": 291163,
         "hint_ko": "사실 우리 자료에서 그릿은 재능과 관계가 없거나 오히려 반대인 경우가 많다.",
         "is_benchmark": false
       },
       {
-        "seq": 47,
+        "seq": 43,
         "start_ms": 292463,
         "end_ms": 298797,
         "hint_ko": "지금까지 들은 가장 좋은 방법은 '성장 마인드셋'이라는 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 48,
+        "seq": 44,
         "start_ms": 299430,
-        "end_ms": 308230,
-        "hint_ko": "캐럴 드웩이 만든 개념으로, 배우는 능력은 정해져 있지 않다는 믿음이다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 49,
-        "start_ms": 308263,
         "end_ms": 310730,
-        "hint_ko": "노력하면 그 능력이 바뀔 수 있다는 것이다.",
+        "hint_ko": "스탠퍼드대학교의 캐럴 드웩이 발전시킨 생각으로, 배우는 능력은 고정된 것이 아니라 노력에 따라 바뀔 수 있다는 믿음이다.",
         "is_benchmark": false
       },
       {
-        "seq": 50,
+        "seq": 45,
         "start_ms": 311430,
         "end_ms": 319397,
-        "hint_ko": "아이들이 뇌가 도전에 따라 변하고 자란다는 것을 배우면,",
+        "hint_ko": "드웩 박사에 따르면, 아이들이 뇌가 도전에 반응해 변하고 자란다는 것을 읽고 배우면,",
         "is_benchmark": false
       },
       {
-        "seq": 51,
+        "seq": 46,
         "start_ms": 319430,
         "end_ms": 328063,
         "hint_ko": "실패해도 훨씬 잘 버틴다. 실패가 영원하다고 믿지 않기 때문이다.",
         "is_benchmark": false
       },
       {
-        "seq": 52,
+        "seq": 47,
         "start_ms": 329063,
         "end_ms": 332163,
         "hint_ko": "그러니 성장 마인드셋은 끈기를 기르는 좋은 방법이다.",
         "is_benchmark": false
       },
       {
-        "seq": 53,
+        "seq": 48,
         "start_ms": 332730,
         "end_ms": 334263,
         "hint_ko": "하지만 더 필요하다.",
         "is_benchmark": false
       },
       {
-        "seq": 54,
+        "seq": 49,
         "start_ms": 334830,
         "end_ms": 338277,
         "hint_ko": "여기서 이야기를 마치려 한다. 지금 우리가 있는 곳이 여기이기 때문이다.",
         "is_benchmark": false
       },
       {
-        "seq": 55,
+        "seq": 50,
         "start_ms": 338297,
         "end_ms": 340463,
         "hint_ko": "그것이 우리 앞에 놓인 일이다.",
         "is_benchmark": false
       },
       {
-        "seq": 56,
+        "seq": 51,
         "start_ms": 340497,
         "end_ms": 346030,
         "hint_ko": "가장 좋은 생각과 강한 직감을 가져와서 실험해 봐야 한다.",
         "is_benchmark": false
       },
       {
-        "seq": 57,
+        "seq": 52,
+        "start_ms": 346497,
+        "end_ms": 355597,
+        "hint_ko": "성공했는지 측정해야 하고, 실패하고 틀리더라도 배운 것을 가지고 다시 시작할 각오가 있어야 한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 53,
         "start_ms": 356330,
         "end_ms": 361763,
         "hint_ko": "다시 말해, 아이들을 더 끈기 있게 만드는 일에 우리가 끈기를 가져야 한다.",
@@ -2937,7 +2881,7 @@
     "title": "The Power of Believing That You Can Improve",
     "speaker": "Carol Dweck",
     "youtube_id": "_X0mgOOSpLU",
-    "duration_sec": 619,
+    "duration_sec": 620,
     "level": 2,
     "segments": [
       {
@@ -2949,16 +2893,16 @@
       },
       {
         "seq": 2,
-        "start_ms": 22723,
+        "start_ms": 15944,
         "end_ms": 28222,
-        "hint_ko": "과목을 통과하지 못하면 '아직 아님'이라는 성적을 받았다.",
+        "hint_ko": "시카고의 한 고등학교에서는 졸업하려면 정해진 수의 과목을 통과해야 하는데, 통과하지 못하면 '아직 아님(Not Yet)'이라는 성적을 받는다고 들었다.",
         "is_benchmark": false
       },
       {
         "seq": 3,
         "start_ms": 28246,
         "end_ms": 34460,
-        "hint_ko": "정말 멋지다고 생각했다. 낙제 점수를 받으면 '나는 아무것도 아니야'라고 생각하니까.",
+        "hint_ko": "정말 멋지다고 생각했다. 낙제 점수를 받으면 '나는 아무것도 아니고, 아무 데도 못 가'라고 생각하게 되니까.",
         "is_benchmark": false
       },
       {
@@ -2978,36 +2922,36 @@
       {
         "seq": 6,
         "start_ms": 44337,
-        "end_ms": 52401,
-        "hint_ko": "'아직 아님'은 내 경력 초기의 중요한 사건도 이해하게 해 줬다.",
+        "end_ms": 54104,
+        "hint_ko": "'아직 아님'은 내 경력 초기의 중요한 사건, 진짜 전환점을 이해하는 데도 도움을 줬다.",
         "is_benchmark": false
       },
       {
         "seq": 7,
-        "start_ms": 52425,
-        "end_ms": 54104,
-        "hint_ko": "진짜 전환점이었다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 8,
         "start_ms": 54598,
         "end_ms": 61530,
         "hint_ko": "아이들이 도전과 어려움에 어떻게 대처하는지 보고 싶었다.",
         "is_benchmark": false
       },
       {
-        "seq": 9,
+        "seq": 8,
         "start_ms": 61554,
         "end_ms": 68275,
-        "hint_ko": "그래서 열 살 아이들에게 조금 너무 어려운 문제를 줬다.",
+        "hint_ko": "그래서 열 살 아이들에게 자기 수준보다 약간 어려운 문제를 줬다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 9,
+        "start_ms": 69085,
+        "end_ms": 74084,
+        "hint_ko": "몇몇은 놀라울 만큼 긍정적으로 반응했다.",
         "is_benchmark": false
       },
       {
         "seq": 10,
-        "start_ms": 69085,
-        "end_ms": 74084,
-        "hint_ko": "몇몇은 놀라울 만큼 긍정적으로 반응했다.",
+        "start_ms": 74108,
+        "end_ms": 83126,
+        "hint_ko": "아이들은 '저는 도전이 좋아요'라든가 '이걸로 뭔가 배울 수 있기를 바랐어요' 같은 말을 했다.",
         "is_benchmark": false
       },
       {
@@ -3034,36 +2978,36 @@
       {
         "seq": 14,
         "start_ms": 98978,
-        "end_ms": 107201,
-        "hint_ko": "고정 마인드셋 관점에서는 자기 지능이 평가받는다고 느꼈다.",
+        "end_ms": 108956,
+        "hint_ko": "더 고정된 마인드셋의 관점에서 보면, 자기 지능이 평가대에 올랐고 거기서 실패한 것이었다.",
         "is_benchmark": false
       },
       {
         "seq": 15,
+        "start_ms": 119722,
+        "end_ms": 121650,
+        "hint_ko": "그럼 그 아이들은 다음에 무엇을 할까?",
+        "is_benchmark": false
+      },
+      {
+        "seq": 16,
         "start_ms": 121674,
         "end_ms": 124080,
         "hint_ko": "그 아이들이 다음에 무엇을 하는지 말해 주겠다.",
         "is_benchmark": false
       },
       {
-        "seq": 16,
-        "start_ms": 124104,
-        "end_ms": 130317,
-        "hint_ko": "한 연구에서 그들은 다음에는 아마 부정행위를 하겠다고 했다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 17,
-        "start_ms": 130341,
+        "start_ms": 124104,
         "end_ms": 134253,
-        "hint_ko": "시험에 떨어지면 공부를 더 하는 대신에.",
+        "hint_ko": "한 연구에서 그 아이들은 시험에 떨어지면 다음에는 공부를 더 하는 대신 아마 부정행위를 하겠다고 말했다.",
         "is_benchmark": false
       },
       {
         "seq": 18,
-        "start_ms": 140823,
+        "start_ms": 134277,
         "end_ms": 144271,
-        "hint_ko": "자기 기분이 좋아지도록 (자기보다 못한 사람을 찾았다).",
+        "hint_ko": "다른 연구에서는 실패한 뒤 자기보다 더 못한 사람을 찾아서 스스로 기분이 좋아지려고 했다.",
         "is_benchmark": false
       },
       {
@@ -3160,15 +3104,15 @@
       {
         "seq": 32,
         "start_ms": 228140,
-        "end_ms": 235743,
-        "hint_ko": "아마 그럴 것이다. 고용주들이 나에게 와서 이렇게 말하니까.",
+        "end_ms": 232247,
+        "hint_ko": "아마 그럴 것이다. 고용주들이 나를 찾아와 이렇게 말하니까.",
         "is_benchmark": false
       },
       {
         "seq": 33,
-        "start_ms": 235767,
+        "start_ms": 232271,
         "end_ms": 242438,
-        "hint_ko": "\"상을 받지 않으면 하루도 못 버티는 젊은 직원 세대를 이미 키워 버렸어요.\"",
+        "hint_ko": "\"우리는 이미 상을 받지 않으면 하루도 버티지 못하는 젊은 직원 세대를 키워 버렸어요.\"",
         "is_benchmark": false
       },
       {
@@ -3196,14 +3140,14 @@
         "seq": 37,
         "start_ms": 251392,
         "end_ms": 258599,
-        "hint_ko": "먼저, 지능이나 재능이 아니라 현명하게 칭찬할 수 있다.",
+        "hint_ko": "먼저, 지능이나 재능을 칭찬하지 말고 현명하게 칭찬할 수 있다.",
         "is_benchmark": false
       },
       {
         "seq": 38,
         "start_ms": 272601,
         "end_ms": 278629,
-        "hint_ko": "과정을 칭찬하면 강하고 회복력 있는 아이가 된다.",
+        "hint_ko": "이렇게 과정을 칭찬하면 강하고 회복력 있는 아이가 된다.",
         "is_benchmark": false
       },
       {
@@ -3216,288 +3160,267 @@
       {
         "seq": 40,
         "start_ms": 282503,
-        "end_ms": 288921,
-        "hint_ko": "최근 한 대학의 게임 과학자들과 손잡고",
+        "end_ms": 294053,
+        "hint_ko": "최근 워싱턴대학교의 게임 과학자들과 손잡고 '아직'을 보상하는 새로운 온라인 수학 게임을 만들었다.",
         "is_benchmark": false
       },
       {
         "seq": 41,
-        "start_ms": 288945,
-        "end_ms": 294053,
-        "hint_ko": "'아직'을 보상하는 새 온라인 수학 게임을 만들었다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 42,
         "start_ms": 294077,
         "end_ms": 300289,
         "hint_ko": "이 게임에서 학생들은 노력, 전략, 발전에 대해 보상을 받았다.",
         "is_benchmark": false
       },
       {
-        "seq": 43,
+        "seq": 42,
         "start_ms": 300313,
-        "end_ms": 307275,
-        "hint_ko": "보통 수학 게임은 지금 당장 정답을 맞히면 보상한다.",
+        "end_ms": 310369,
+        "hint_ko": "보통 수학 게임은 지금 당장 정답을 맞히면 보상하지만, 이 게임은 과정을 보상했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 43,
+        "start_ms": 310393,
+        "end_ms": 319273,
+        "hint_ko": "그러자 학생들은 더 오랫동안 더 많이 노력하고, 더 많은 전략을 쓰고, 더 몰입했다.",
         "is_benchmark": false
       },
       {
         "seq": 44,
-        "start_ms": 307299,
-        "end_ms": 310369,
-        "hint_ko": "하지만 이 게임은 과정을 보상했다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 45,
         "start_ms": 319297,
         "end_ms": 324791,
         "hint_ko": "그리고 정말 어려운 문제를 만났을 때 더 끈기 있게 버텼다.",
         "is_benchmark": false
       },
       {
-        "seq": 46,
+        "seq": 45,
         "start_ms": 325489,
         "end_ms": 332551,
         "hint_ko": "'아직'이나 '아직 아님'이라는 말만으로도 아이들이 더 자신감을 갖는다.",
         "is_benchmark": false
       },
       {
-        "seq": 47,
-        "start_ms": 332575,
-        "end_ms": 338952,
-        "hint_ko": "미래로 가는 길을 보여 줘서 더 끈기 있게 만든다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 48,
+        "seq": 46,
         "start_ms": 339333,
         "end_ms": 344069,
         "hint_ko": "그리고 우리는 실제로 학생들의 마인드셋을 바꿀 수 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 49,
+        "seq": 47,
         "start_ms": 344875,
-        "end_ms": 351693,
-        "hint_ko": "한 연구에서 편안한 영역을 벗어날 때마다 (뇌가 자란다고) 가르쳤다.",
+        "end_ms": 355139,
+        "hint_ko": "한 연구에서 학생들에게, 편안한 영역을 벗어나 새롭고 어려운 것을 배울 때마다",
+        "is_benchmark": false
+      },
+      {
+        "seq": 48,
+        "start_ms": 355163,
+        "end_ms": 364264,
+        "hint_ko": "뇌의 뉴런이 새롭고 더 강한 연결을 만들고, 시간이 지나면 더 똑똑해질 수 있다고 가르쳤다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 49,
+        "start_ms": 364288,
+        "end_ms": 376318,
+        "hint_ko": "결과를 보자. 이 연구에서 성장 마인드셋을 배우지 않은 학생들은 어려운 진학 시기 동안 성적이 계속 떨어졌다.",
         "is_benchmark": false
       },
       {
         "seq": 50,
-        "start_ms": 360839,
-        "end_ms": 364264,
-        "hint_ko": "그리고 시간이 지나면 더 똑똑해질 수 있다고.",
+        "start_ms": 376342,
+        "end_ms": 382768,
+        "hint_ko": "하지만 이것을 배운 학생들은 성적이 크게 반등했다.",
         "is_benchmark": false
       },
       {
         "seq": 51,
-        "start_ms": 364288,
-        "end_ms": 370568,
-        "hint_ko": "결과를 보자. 이 연구에서 성장 마인드셋을 배우지 않은 학생들은",
+        "start_ms": 383318,
+        "end_ms": 395492,
+        "hint_ko": "우리는 이제 수천, 수만 명의 아이들, 특히 어려움을 겪는 학생들에게서 이런 향상을 보여 줬다.",
         "is_benchmark": false
       },
       {
         "seq": 52,
-        "start_ms": 370592,
-        "end_ms": 376318,
-        "hint_ko": "어려운 진학 시기 동안 성적이 계속 떨어졌다.",
+        "start_ms": 396072,
+        "end_ms": 399541,
+        "hint_ko": "그럼 평등에 대해 이야기해 보자.",
         "is_benchmark": false
       },
       {
         "seq": 53,
-        "start_ms": 383318,
-        "end_ms": 389241,
-        "hint_ko": "이제 우리는 이런 향상을 보여 줬다.",
+        "start_ms": 400291,
+        "end_ms": 407348,
+        "hint_ko": "우리나라에는 늘 성적이 낮은 학생 집단들이 있다.",
         "is_benchmark": false
       },
       {
         "seq": 54,
-        "start_ms": 389265,
-        "end_ms": 395492,
-        "hint_ko": "수천 명의 아이들, 특히 어려움을 겪는 학생들에게서.",
+        "start_ms": 407372,
+        "end_ms": 414003,
+        "hint_ko": "예를 들어 도심 빈곤 지역의 아이들이나 아메리카 원주민 보호구역의 아이들이다.",
         "is_benchmark": false
       },
       {
         "seq": 55,
-        "start_ms": 400291,
-        "end_ms": 407348,
-        "hint_ko": "우리나라에는 늘 성적이 낮은 학생 집단이 있다.",
+        "start_ms": 414027,
+        "end_ms": 420871,
+        "hint_ko": "너무 오랫동안 성적이 나빠서 많은 사람이 어쩔 수 없는 일이라고 생각한다.",
         "is_benchmark": false
       },
       {
         "seq": 56,
-        "start_ms": 407372,
-        "end_ms": 414003,
-        "hint_ko": "예를 들어 도심 빈곤 지역이나 원주민 보호구역의 아이들.",
+        "start_ms": 421404,
+        "end_ms": 432834,
+        "hint_ko": "하지만 교육자들이 '아직'이 스며든 성장 마인드셋 교실을 만들면 평등이 이루어진다.",
         "is_benchmark": false
       },
       {
         "seq": 57,
-        "start_ms": 421404,
-        "end_ms": 429690,
-        "hint_ko": "하지만 교사들이 '아직'이 가득한 성장 마인드셋 교실을 만들면 (달라진다).",
-        "is_benchmark": false
-      },
-      {
-        "seq": 58,
         "start_ms": 432858,
         "end_ms": 437003,
         "hint_ko": "몇 가지 예를 들어 보겠다.",
         "is_benchmark": false
       },
       {
-        "seq": 59,
+        "seq": 58,
         "start_ms": 437027,
-        "end_ms": 442914,
-        "hint_ko": "1년 만에 뉴욕 할렘의 한 유치원 반이",
-        "is_benchmark": false
-      },
-      {
-        "seq": 60,
-        "start_ms": 442938,
         "end_ms": 450610,
-        "hint_ko": "전국 학력 평가에서 상위 5% 안에 들었다.",
+        "hint_ko": "1년 만에 뉴욕 할렘의 한 유치원 반이 전국 학력 평가에서 상위 5%(95번째 백분위)에 들었다.",
         "is_benchmark": false
       },
       {
-        "seq": 61,
+        "seq": 59,
         "start_ms": 450634,
         "end_ms": 457752,
         "hint_ko": "그 아이들 중 상당수는 입학할 때 연필도 제대로 못 쥐었다.",
         "is_benchmark": false
       },
       {
-        "seq": 62,
+        "seq": 60,
         "start_ms": 457776,
-        "end_ms": 465424,
-        "hint_ko": "1년 만에, 많이 뒤처져 있던 브롱크스의 4학년 학생들이 (1등이 됐다).",
+        "end_ms": 474099,
+        "hint_ko": "1년 만에, 많이 뒤처져 있던 사우스브롱크스의 4학년 학생들이 뉴욕주 수학 시험에서 주 전체 1등 4학년 반이 됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 63,
+        "seq": 61,
         "start_ms": 475083,
-        "end_ms": 479403,
-        "hint_ko": "1년에서 1년 반 만에,",
-        "is_benchmark": false
-      },
-      {
-        "seq": 64,
-        "start_ms": 479427,
-        "end_ms": 484777,
-        "hint_ko": "보호구역 학교의 원주민 학생들이",
-        "is_benchmark": false
-      },
-      {
-        "seq": 65,
-        "start_ms": 484801,
         "end_ms": 490702,
-        "hint_ko": "학군에서 꼴찌에서 1등이 됐다.",
+        "hint_ko": "1년에서 1년 반 만에, 보호구역 학교의 아메리카 원주민 학생들이 학군에서 꼴찌에서 1등이 됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 66,
+        "seq": 62,
         "start_ms": 491824,
         "end_ms": 497169,
         "hint_ko": "그 학군에는 시애틀의 부유한 지역도 있었다.",
         "is_benchmark": false
       },
       {
-        "seq": 67,
+        "seq": 63,
         "start_ms": 497193,
         "end_ms": 503878,
-        "hint_ko": "원주민 아이들이 대기업 직원 자녀들을 앞선 것이다.",
+        "hint_ko": "원주민 아이들이 마이크로소프트 직원 자녀들을 앞선 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 68,
+        "seq": 64,
         "start_ms": 505125,
         "end_ms": 512125,
         "hint_ko": "노력과 어려움의 의미가 바뀌었기 때문에 이런 일이 생겼다.",
         "is_benchmark": false
       },
       {
-        "seq": 69,
-        "start_ms": 530968,
-        "end_ms": 534104,
-        "hint_ko": "(어려울 때가) 바로 더 똑똑해지는 순간이다.",
+        "seq": 65,
+        "start_ms": 512921,
+        "end_ms": 521817,
+        "hint_ko": "전에는 노력과 어려움이 자신을 바보처럼 느끼게 하고 포기하고 싶게 만들었지만,",
         "is_benchmark": false
       },
       {
-        "seq": 70,
+        "seq": 66,
+        "start_ms": 521841,
+        "end_ms": 530944,
+        "hint_ko": "이제는 노력하고 어려울 때가 바로 뉴런이 새롭고 더 강한 연결을 만드는 때다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 67,
+        "start_ms": 530968,
+        "end_ms": 534104,
+        "hint_ko": "바로 그때 더 똑똑해지고 있는 것이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 68,
         "start_ms": 534796,
         "end_ms": 540166,
         "hint_ko": "최근 열세 살 소년에게서 편지를 받았다.",
         "is_benchmark": false
       },
       {
-        "seq": 71,
-        "start_ms": 544209,
+        "seq": 69,
+        "start_ms": 540190,
         "end_ms": 551158,
-        "hint_ko": "\"선생님 글이 튼튼한 과학 연구에 바탕을 두고 있어서 좋았어요.",
+        "hint_ko": "그 아이는 이렇게 썼다. \"드웩 교수님, 교수님의 글이 탄탄한 과학 연구에 바탕을 두고 있어서 좋았어요.",
         "is_benchmark": false
       },
       {
-        "seq": 72,
+        "seq": 70,
         "start_ms": 551182,
         "end_ms": 556164,
         "hint_ko": "그래서 직접 실천해 보기로 했어요.",
         "is_benchmark": false
       },
       {
-        "seq": 73,
+        "seq": 71,
         "start_ms": 556188,
         "end_ms": 563030,
         "hint_ko": "학교 공부와 가족과의 관계에 더 노력했고,",
         "is_benchmark": false
       },
       {
-        "seq": 74,
+        "seq": 72,
         "start_ms": 563054,
-        "end_ms": 567278,
-        "hint_ko": "학교 친구들과의 관계에도 노력했어요.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 75,
-        "start_ms": 567302,
         "end_ms": 573748,
-        "hint_ko": "그리고 그 모든 부분이 정말 좋아졌어요.",
+        "hint_ko": "그리고 학교 친구들과의 관계에도 더 노력했더니, 그 모든 면이 정말 많이 좋아졌어요.",
         "is_benchmark": false
       },
       {
-        "seq": 76,
+        "seq": 73,
         "start_ms": 574440,
         "end_ms": 579435,
         "hint_ko": "지금까지 인생 대부분을 낭비했다는 걸 이제 알았어요.\"",
         "is_benchmark": false
       },
       {
-        "seq": 77,
+        "seq": 74,
+        "start_ms": 581357,
+        "end_ms": 586348,
+        "hint_ko": "더 이상 삶을 낭비하지 말자.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 75,
         "start_ms": 587096,
         "end_ms": 596280,
         "hint_ko": "능력이 이렇게 자랄 수 있다는 걸 알게 되면,",
         "is_benchmark": false
       },
       {
-        "seq": 78,
+        "seq": 76,
         "start_ms": 596304,
         "end_ms": 603244,
-        "hint_ko": "모든 아이에게 기본 권리가 된다.",
+        "hint_ko": "모든 아이에게, 정말 모든 아이에게 기본 인권이 된다.",
         "is_benchmark": false
       },
       {
-        "seq": 79,
+        "seq": 77,
         "start_ms": 603268,
-        "end_ms": 608909,
-        "hint_ko": "그런 성장을 만드는 곳에서 사는 것,",
-        "is_benchmark": false
-      },
-      {
-        "seq": 80,
-        "start_ms": 608933,
         "end_ms": 614300,
-        "hint_ko": "'아직'이 가득한 곳에서 사는 것이.",
+        "hint_ko": "그런 성장을 만들어 주는 곳, '아직'이 가득한 곳에서 살 권리 말이다.",
         "is_benchmark": false
       }
     ]
@@ -3549,7 +3472,7 @@
         "seq": 6,
         "start_ms": 37690,
         "end_ms": 41420,
-        "hint_ko": "말하기의 일곱 가지 큰 죄를 모아 왔다.",
+        "hint_ko": "여러분을 위해 말하기의 일곱 가지 대죄를 모아 왔다.",
         "is_benchmark": false
       },
       {
@@ -3647,7 +3570,7 @@
         "seq": 20,
         "start_ms": 160547,
         "end_ms": 163564,
-        "hint_ko": "이것이 말하기의 일곱 가지 큰 죄다.",
+        "hint_ko": "이것이 말하기의 일곱 가지 대죄다.",
         "is_benchmark": false
       },
       {
@@ -3666,9 +3589,9 @@
       },
       {
         "seq": 23,
-        "start_ms": 178420,
+        "start_ms": 170458,
         "end_ms": 181631,
-        "hint_ko": "힘 있게 말하고 세상을 바꾸기 위해서.",
+        "hint_ko": "말이 힘 있고 세상을 바꾸기를 원한다면 딛고 설 수 있는 정말 강력한 네 가지 주춧돌, 토대가 있다고 말하고 싶다.",
         "is_benchmark": false
       },
       {
@@ -3745,7 +3668,7 @@
         "seq": 34,
         "start_ms": 251111,
         "end_ms": 254673,
-        "hint_ko": "그 두 가지를 동시에 할 수 있을지도 모르겠다. (부정적이면서 잘되길 바라기는 어렵다)",
+        "hint_ko": "그 두 가지를 동시에 할 수 있을지조차 모르겠다.",
         "is_benchmark": false
       },
       {
@@ -3815,7 +3738,7 @@
         "seq": 44,
         "start_ms": 339435,
         "end_ms": 341203,
-        "hint_ko": "다음은 억양이다. 나는 억양을 정말 좋아한다.",
+        "hint_ko": "다음은 운율이다. 나는 운율을 정말 좋아한다.",
         "is_benchmark": false
       },
       {
@@ -3834,23 +3757,23 @@
       },
       {
         "seq": 47,
+        "start_ms": 348315,
+        "end_ms": 354587,
+        "hint_ko": "한 음으로만 말하는 사람, 운율이 전혀 없는 사람의 말은 정말 듣기 힘들다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 48,
         "start_ms": 354611,
         "end_ms": 359523,
         "hint_ko": "'단조로운'이라는 말이 바로 여기서 나왔다.",
         "is_benchmark": false
       },
       {
-        "seq": 48,
-        "start_ms": 382418,
-        "end_ms": 388555,
-        "hint_ko": "아주 빠르게 말해서 신나게 할 수도, 천천히 말해서 강조할 수도 있다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 49,
-        "start_ms": 388579,
+        "start_ms": 382418,
         "end_ms": 392195,
-        "hint_ko": "그리고 그 끝에는 우리의 오랜 친구, 침묵이 있다.",
+        "hint_ko": "아주 빠르게 말해서 신나게 할 수도 있고, 강조하려고 확 느리게 말할 수도 있다. 그리고 그 끝에는 물론 우리의 오랜 친구, 침묵이 있다.",
         "is_benchmark": false
       },
       {
@@ -3904,9 +3827,9 @@
       },
       {
         "seq": 57,
-        "start_ms": 435445,
+        "start_ms": 431900,
         "end_ms": 439989,
-        "hint_ko": "주변 사람에게 아무 배려 없이 내 소리를 강요하는 것 (은 좋지 않다).",
+        "hint_ko": "그걸 '소드캐스팅'이라고 한다. 주변 사람을 배려하지 않고 함부로 자기 소리를 퍼붓는 것이다.",
         "is_benchmark": false
       },
       {
@@ -3925,9 +3848,9 @@
       },
       {
         "seq": 60,
-        "start_ms": 462509,
+        "start_ms": 454693,
         "end_ms": 465580,
-        "hint_ko": "그리고 어떤 엔진도 예열하지 않으면 잘 돌아가지 않는다.",
+        "hint_ko": "그게 무엇이든 정말 중요한 일이라면, 이 도구 상자와 그것이 작동할 엔진을 살펴봐야 한다. 그리고 어떤 엔진도 예열 없이는 잘 돌아가지 않는다.",
         "is_benchmark": false
       },
       {
@@ -4058,16 +3981,16 @@
       },
       {
         "seq": 79,
-        "start_ms": 576343,
+        "start_ms": 567602,
         "end_ms": 579523,
-        "hint_ko": "모든 환경을 소리를 생각하며 의식적으로 설계한다면?",
+        "hint_ko": "더 크게 보면, 우리가 의식적으로 소리를 만들고, 의식적으로 소리를 듣고, 모든 환경을 소리를 생각해 의식적으로 설계한다면 세상은 어떨까?",
         "is_benchmark": false
       },
       {
         "seq": 80,
-        "start_ms": 586582,
+        "start_ms": 579547,
         "end_ms": 589231,
-        "hint_ko": "그것이 널리 퍼뜨릴 가치가 있는 생각이다.",
+        "hint_ko": "그런 세상은 정말 아름답게 들릴 것이고, 서로 이해하는 것이 당연한 세상일 것이다. 그것이 바로 널리 퍼뜨릴 만한 생각이다.",
         "is_benchmark": false
       }
     ]
@@ -4083,71 +4006,71 @@
       {
         "seq": 1,
         "start_ms": 41263,
-        "end_ms": 44643,
-        "hint_ko": "요즘은 기후 변화나 백신 반대 같은 주제들이 (정치 문제가 됐다).",
+        "end_ms": 47297,
+        "hint_ko": "하지만 요즘은 기후 변화와 백신 거부 문제 때문에 그런 주제들도 안전하지 않다.",
         "is_benchmark": false
       },
       {
         "seq": 2,
-        "start_ms": 55330,
-        "end_ms": 59930,
-        "hint_ko": "정치인들은 서로 대화하지 못하고, 아주 사소한 문제에도",
+        "start_ms": 64963,
+        "end_ms": 74930,
+        "hint_ko": "퓨 리서치 센터가 미국 성인 1만 명을 조사했더니, 지금 우리는 역사상 그 어느 때보다 양극화되고 분열되어 있었다.",
         "is_benchmark": false
       },
       {
         "seq": 3,
-        "start_ms": 59963,
-        "end_ms": 64930,
-        "hint_ko": "열렬히 찬성하는 사람과 반대하는 사람이 있다. 이건 정상이 아니다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 4,
-        "start_ms": 72163,
-        "end_ms": 74930,
-        "hint_ko": "역사상 그 어느 때보다 (서로 갈라져 있다).",
-        "is_benchmark": false
-      },
-      {
-        "seq": 5,
         "start_ms": 74963,
         "end_ms": 78730,
         "hint_ko": "우리는 덜 타협한다. 서로의 말을 듣지 않는다는 뜻이다.",
         "is_benchmark": false
       },
       {
-        "seq": 6,
+        "seq": 4,
         "start_ms": 86063,
         "end_ms": 89043,
         "hint_ko": "다시 말해, 우리는 서로의 말을 듣지 않고 있다.",
         "is_benchmark": false
       },
       {
-        "seq": 7,
+        "seq": 5,
         "start_ms": 89063,
         "end_ms": 95097,
         "hint_ko": "대화에는 말하기와 듣기의 균형이 필요한데, 어느 순간 우리는 그 균형을 잃었다.",
         "is_benchmark": false
       },
       {
-        "seq": 8,
+        "seq": 6,
         "start_ms": 95130,
         "end_ms": 96997,
         "hint_ko": "그 이유 중 하나는 기술이다.",
         "is_benchmark": false
       },
       {
+        "seq": 7,
+        "start_ms": 97030,
+        "end_ms": 102297,
+        "hint_ko": "여러분 모두 손에 들고 있거나, 금방 집을 수 있을 만큼 가까이 둔 스마트폰 말이다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 8,
+        "start_ms": 102330,
+        "end_ms": 108530,
+        "hint_ko": "퓨 리서치에 따르면 미국 십대의 약 3분의 1이 하루에 문자를 100통 넘게 보낸다.",
+        "is_benchmark": false
+      },
+      {
         "seq": 9,
         "start_ms": 116163,
         "end_ms": 118130,
-        "hint_ko": "한 잡지에 좋은 글이 있다.",
+        "hint_ko": "'디 애틀랜틱'이라는 잡지에 좋은 글이 있다.",
         "is_benchmark": false
       },
       {
         "seq": 10,
         "start_ms": 118163,
         "end_ms": 120997,
-        "hint_ko": "한 고등학교 선생님이 쓴 글이다.",
+        "hint_ko": "폴 반웰이라는 고등학교 교사가 쓴 글이다.",
         "is_benchmark": false
       },
       {
@@ -4174,36 +4097,36 @@
       {
         "seq": 14,
         "start_ms": 148330,
-        "end_ms": 153443,
-        "hint_ko": "이상한 질문 같지만 스스로 물어야 한다. 21세기에 어떤 능력이",
+        "end_ms": 159043,
+        "hint_ko": "우스운 질문처럼 들릴지 모르지만 스스로 물어야 한다. 조리 있고 자신감 있게 대화를 이어 가는 능력보다 더 중요한 21세기 기술이 있을까?",
         "is_benchmark": false
       },
       {
         "seq": 15,
-        "start_ms": 153463,
-        "end_ms": 159043,
-        "hint_ko": "조리 있고 자신 있게 대화를 이어 가는 능력보다 더 중요할까?",
-        "is_benchmark": false
-      },
-      {
-        "seq": 16,
         "start_ms": 168630,
         "end_ms": 171797,
         "hint_ko": "나는 좋아하는 사람과도, 싫어하는 사람과도 이야기한다.",
         "is_benchmark": false
       },
       {
-        "seq": 17,
+        "seq": 16,
         "start_ms": 171830,
         "end_ms": 175597,
         "hint_ko": "개인적으로 생각이 아주 다른 사람과도 이야기한다.",
         "is_benchmark": false
       },
       {
-        "seq": 18,
+        "seq": 17,
         "start_ms": 175630,
         "end_ms": 178397,
         "hint_ko": "그래도 그들과 멋진 대화를 나눈다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 18,
+        "start_ms": 178430,
+        "end_ms": 183730,
+        "hint_ko": "그래서 앞으로 10분 정도 말하는 법과 듣는 법을 알려 드리려 한다.",
         "is_benchmark": false
       },
       {
@@ -4243,9 +4166,9 @@
       },
       {
         "seq": 24,
-        "start_ms": 265130,
+        "start_ms": 258130,
         "end_ms": 267843,
-        "hint_ko": "(이것만 해도) 벌써 더 좋은 대화를 즐기게 될 것이다.",
+        "hint_ko": "기본 규칙이 10가지 있다. 전부 설명하겠지만, 솔직히 그중 하나만 골라 제대로 익혀도 대화가 훨씬 즐거워질 것이다.",
         "is_benchmark": false
       },
       {
@@ -4273,7 +4196,7 @@
         "seq": 28,
         "start_ms": 290330,
         "end_ms": 292897,
-        "hint_ko": "둘째, 가르치려 들지 마라.",
+        "hint_ko": "둘째, 훈계하듯 말하지 마라.",
         "is_benchmark": false
       },
       {
@@ -4287,14 +4210,14 @@
         "seq": 30,
         "start_ms": 310830,
         "end_ms": 314697,
-        "hint_ko": "보수적인 사람은 늘 정해진 것들을 싫어할 것이다.",
+        "hint_ko": "보수라면 오바마, 푸드 스탬프(식품 보조 제도), 낙태를 싫어할 게 뻔하다.",
         "is_benchmark": false
       },
       {
         "seq": 31,
         "start_ms": 314730,
         "end_ms": 318930,
-        "hint_ko": "진보적인 사람도 늘 정해진 것들을 싫어할 것이다.",
+        "hint_ko": "진보라면 대형 은행, 석유 회사, 딕 체니를 싫어할 게 뻔하다.",
         "is_benchmark": false
       },
       {
@@ -4313,9 +4236,9 @@
       },
       {
         "seq": 34,
-        "start_ms": 346663,
+        "start_ms": 338197,
         "end_ms": 349330,
-        "hint_ko": "(진정한 대화는) 상대에게 마음을 여는 것이다.",
+        "hint_ko": "그는 이런 수용을 느끼면 말하는 사람은 점점 덜 방어적이 되고, 듣는 사람에게 마음 깊은 곳을 열 가능성이 점점 커진다고 했다.",
         "is_benchmark": false
       },
       {
@@ -4329,7 +4252,7 @@
         "seq": 36,
         "start_ms": 352863,
         "end_ms": 356563,
-        "hint_ko": "\"앞으로 만날 모든 사람은 내가 모르는 무언가를 안다.\"",
+        "hint_ko": "빌 나이는 말했다. \"앞으로 만날 모든 사람은 내가 모르는 무언가를 안다.\"",
         "is_benchmark": false
       },
       {
@@ -4383,9 +4306,9 @@
       },
       {
         "seq": 44,
-        "start_ms": 416563,
+        "start_ms": 409630,
         "end_ms": 419963,
-        "hint_ko": "(머릿속 질문이) 뜬금없거나 이미 답이 나온 질문일 때가 있다.",
+        "hint_ko": "손님이 몇 분 동안 이야기했는데 진행자가 끼어들어 뜬금없거나 이미 답이 나온 질문을 하는 인터뷰를 우리는 자주 듣는다.",
         "is_benchmark": false
       },
       {
@@ -4418,9 +4341,9 @@
       },
       {
         "seq": 49,
-        "start_ms": 459663,
+        "start_ms": 450797,
         "end_ms": 461797,
-        "hint_ko": "그리고 확실히 안다고 주장하는 것 (을 조심하라).",
+        "hint_ko": "라디오, 특히 NPR에 나오는 사람들은 자기 말이 기록에 남는다는 걸 훨씬 잘 알기 때문에, 무엇의 전문가라고 할지, 무엇을 확실히 안다고 할지 더 조심한다.",
         "is_benchmark": false
       },
       {
@@ -4446,58 +4369,58 @@
       },
       {
         "seq": 53,
+        "start_ms": 476963,
+        "end_ms": 482163,
+        "hint_ko": "상대가 직장에서 겪는 어려움을 이야기하는데, 내가 내 일을 얼마나 싫어하는지 늘어놓지 마라.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 54,
         "start_ms": 482197,
         "end_ms": 484130,
         "hint_ko": "같지 않다. 결코 같지 않다.",
         "is_benchmark": false
       },
       {
-        "seq": 54,
+        "seq": 55,
         "start_ms": 485963,
         "end_ms": 488630,
         "hint_ko": "그리고 더 중요한 건, 대화는 나에 관한 것이 아니라는 점이다.",
         "is_benchmark": false
       },
       {
-        "seq": 55,
+        "seq": 56,
         "start_ms": 503063,
         "end_ms": 506430,
         "hint_ko": "대화는 나를 홍보하는 기회가 아니다.",
         "is_benchmark": false
       },
       {
-        "seq": 56,
+        "seq": 57,
         "start_ms": 508563,
         "end_ms": 512797,
         "hint_ko": "일곱째, 같은 말을 반복하지 마라.",
         "is_benchmark": false
       },
       {
-        "seq": 57,
+        "seq": 58,
         "start_ms": 512830,
         "end_ms": 516897,
         "hint_ko": "상대를 무시하는 것 같고 정말 지루한데, 우리는 자주 그런다.",
         "is_benchmark": false
       },
       {
-        "seq": 58,
+        "seq": 59,
         "start_ms": 526863,
         "end_ms": 529163,
         "hint_ko": "여덟째, 세부 사항에 빠지지 마라.",
         "is_benchmark": false
       },
       {
-        "seq": 59,
-        "start_ms": 529197,
-        "end_ms": 536597,
-        "hint_ko": "솔직히 사람들은 연도, 이름, 날짜 같은 세부 사항에 관심이 없다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 60,
-        "start_ms": 536630,
+        "start_ms": 529197,
         "end_ms": 539097,
-        "hint_ko": "머릿속에서 애써 떠올리려는 것들 말이다.",
+        "hint_ko": "솔직히 사람들은 당신이 기억해 내려고 애쓰는 연도, 이름, 날짜 같은 세부 사항에는 관심이 없다.",
         "is_benchmark": false
       },
       {
@@ -4532,7 +4455,7 @@
         "seq": 65,
         "start_ms": 568030,
         "end_ms": 572330,
-        "hint_ko": "\"듣다가 일자리를 잃은 사람은 없다\"는 말도 있다.",
+        "hint_ko": "캘빈 쿨리지는 \"듣다가 일자리를 잃은 사람은 없다\"고 말했다.",
         "is_benchmark": false
       },
       {
@@ -4560,7 +4483,7 @@
         "seq": 69,
         "start_ms": 597863,
         "end_ms": 601843,
-        "hint_ko": "그래서 머리가 남는 시간(나머지 단어들)을 다른 생각으로 채운다.",
+        "hint_ko": "그래서 우리 머리는 남는 275단어만큼의 틈을 다른 생각으로 채운다.",
         "is_benchmark": false
       },
       {
@@ -4574,14 +4497,14 @@
         "seq": 71,
         "start_ms": 618997,
         "end_ms": 620897,
-        "hint_ko": "한 작가가 아주 멋지게 말했다.",
+        "hint_ko": "스티븐 코비가 아주 멋지게 말했다.",
         "is_benchmark": false
       },
       {
         "seq": 72,
         "start_ms": 620930,
         "end_ms": 624843,
-        "hint_ko": "\"우리 대부분은 이해하려고 듣지 않는다.",
+        "hint_ko": "그는 말했다. \"우리 대부분은 이해하려고 듣지 않는다.",
         "is_benchmark": false
       },
       {
@@ -4659,51 +4582,51 @@
       },
       {
         "seq": 2,
-        "start_ms": 27131,
-        "end_ms": 34736,
-        "hint_ko": "최근 젊은 세대에게 인생에서 가장 중요한 목표가 무엇인지 묻는 조사가 있었다.",
+        "start_ms": 18506,
+        "end_ms": 26089,
+        "hint_ko": "지금 미래의 가장 나은 나에게 투자한다면, 시간과 에너지를 어디에 쓰겠는가?",
         "is_benchmark": false
       },
       {
         "seq": 3,
-        "start_ms": 34756,
-        "end_ms": 40923,
-        "hint_ko": "80% 넘는 사람이 큰 목표 중 하나가 부자가 되는 것이라고 답했다.",
+        "start_ms": 27131,
+        "end_ms": 34736,
+        "hint_ko": "최근 밀레니얼 세대에게 인생에서 가장 중요한 목표가 무엇인지 묻는 조사가 있었다.",
         "is_benchmark": false
       },
       {
         "seq": 4,
+        "start_ms": 34756,
+        "end_ms": 40923,
+        "hint_ko": "그리고 80% 넘는 사람이 인생의 큰 목표 중 하나가 부자가 되는 것이라고 답했다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 5,
         "start_ms": 52214,
         "end_ms": 60922,
         "hint_ko": "우리는 계속 일에 매달리고, 더 열심히 해서 더 많이 이루라는 말을 듣는다.",
         "is_benchmark": false
       },
       {
-        "seq": 5,
-        "start_ms": 66506,
-        "end_ms": 73922,
-        "hint_ko": "한 사람의 인생 전체, 그가 한 선택과 그 선택이 어떻게 됐는지에 대한 그림은",
-        "is_benchmark": false
-      },
-      {
         "seq": 6,
-        "start_ms": 73964,
-        "end_ms": 76839,
-        "hint_ko": "그런 그림은 거의 얻을 수가 없다.",
+        "start_ms": 60964,
+        "end_ms": 66464,
+        "hint_ko": "좋은 삶을 살려면 이런 것들을 좇아야 한다는 인상을 받는다.",
         "is_benchmark": false
       },
       {
         "seq": 7,
-        "start_ms": 78089,
-        "end_ms": 84611,
-        "hint_ko": "우리가 삶에 대해 아는 것은 대부분 사람들에게 과거를 기억해 달라고 해서 얻은 것이다.",
+        "start_ms": 66506,
+        "end_ms": 76839,
+        "hint_ko": "평생에 걸친 삶의 모습, 사람들이 어떤 선택을 하고 그 선택이 어떻게 풀려 가는지에 대한 그림은 얻기가 거의 불가능하다.",
         "is_benchmark": false
       },
       {
         "seq": 8,
-        "start_ms": 84631,
+        "start_ms": 78089,
         "end_ms": 89423,
-        "hint_ko": "그런데 알다시피 지나고 나서 보는 기억은 전혀 정확하지 않다.",
+        "hint_ko": "인간의 삶에 대해 아는 것 대부분은 사람들에게 과거를 떠올려 달라고 해서 얻은 것인데, 알다시피 지나고 나서 하는 기억은 결코 정확하지 않다.",
         "is_benchmark": false
       },
       {
@@ -4722,9 +4645,9 @@
       },
       {
         "seq": 11,
-        "start_ms": 110839,
+        "start_ms": 104089,
         "end_ms": 114214,
-        "hint_ko": "무엇이 정말 사람들을 행복하고 건강하게 하는지 알아보기 위해서?",
+        "hint_ko": "십대 때부터 노년까지 사람들을 연구해서 정말로 무엇이 사람을 행복하고 건강하게 하는지 알아볼 수 있다면 어떨까?",
         "is_benchmark": false
       },
       {
@@ -4737,29 +4660,29 @@
       {
         "seq": 13,
         "start_ms": 125714,
-        "end_ms": 131839,
-        "hint_ko": "75년 동안 724명의 남성의 삶을 추적했다.",
+        "end_ms": 137861,
+        "hint_ko": "75년 동안 우리는 남성 724명의 삶을 해마다 추적하며 일, 가정생활, 건강에 대해 물었다.",
         "is_benchmark": false
       },
       {
         "seq": 14,
+        "start_ms": 137881,
+        "end_ms": 143714,
+        "hint_ko": "물론 그들의 인생 이야기가 어떻게 흘러갈지 모르는 채로 내내 물었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 15,
         "start_ms": 145298,
         "end_ms": 148903,
         "hint_ko": "이런 연구는 아주 드물다.",
         "is_benchmark": false
       },
       {
-        "seq": 15,
-        "start_ms": 174506,
-        "end_ms": 182528,
-        "hint_ko": "처음 724명 중 약 60명이 아직 살아서 연구에 참여하고 있다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 16,
-        "start_ms": 182548,
+        "start_ms": 174506,
         "end_ms": 184589,
-        "hint_ko": "대부분 90대다.",
+        "hint_ko": "처음 724명 중 약 60명이 아직 살아서 연구에 참여하고 있고, 대부분 90대다.",
         "is_benchmark": false
       },
       {
@@ -4799,135 +4722,135 @@
       },
       {
         "seq": 22,
+        "start_ms": 211298,
+        "end_ms": 217611,
+        "hint_ko": "그리고 우리가 추적한 두 번째 그룹은 보스턴에서 가장 가난한 동네 출신 소년들이었다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 23,
         "start_ms": 227673,
         "end_ms": 232298,
         "hint_ko": "(두 번째 그룹은) 대부분 낡은 공동 주택에 살았고, 온수가 안 나오는 집도 많았다.",
         "is_benchmark": false
       },
       {
-        "seq": 23,
+        "seq": 24,
         "start_ms": 234506,
         "end_ms": 239381,
         "hint_ko": "연구에 들어올 때 이 십대들은 모두 면담을 했다.",
         "is_benchmark": false
       },
       {
-        "seq": 24,
+        "seq": 25,
         "start_ms": 239423,
         "end_ms": 241611,
         "hint_ko": "건강 검진도 받았다.",
         "is_benchmark": false
       },
       {
-        "seq": 25,
+        "seq": 26,
         "start_ms": 241631,
         "end_ms": 245173,
         "hint_ko": "집에 찾아가 부모님과도 면담했다.",
         "is_benchmark": false
       },
       {
-        "seq": 26,
+        "seq": 27,
         "start_ms": 245214,
         "end_ms": 250006,
         "hint_ko": "그리고 이 십대들은 자라서 온갖 분야의 어른이 됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 27,
+        "seq": 28,
         "start_ms": 250048,
         "end_ms": 258506,
         "hint_ko": "공장 노동자, 변호사, 벽돌공, 의사가 됐고, 한 명은 미국 대통령이 됐다.",
         "is_benchmark": false
       },
       {
-        "seq": 28,
+        "seq": 29,
         "start_ms": 260173,
         "end_ms": 264423,
         "hint_ko": "알코올 중독이 된 사람도 있었고, 조현병을 앓게 된 사람도 몇 명 있었다.",
         "is_benchmark": false
       },
       {
-        "seq": 29,
-        "start_ms": 275506,
-        "end_ms": 280486,
-        "hint_ko": "연구를 시작한 사람들은 꿈에도 상상하지 못했을 것이다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 30,
-        "start_ms": 280506,
+        "start_ms": 275506,
         "end_ms": 288173,
-        "hint_ko": "75년이 지난 오늘 내가 여기 서서 연구가 아직 계속된다고 말하게 될 줄은.",
+        "hint_ko": "이 연구를 시작한 사람들은 75년 뒤 내가 여기 서서 연구가 아직 계속된다고 말하리라고는 꿈에도 상상하지 못했을 것이다.",
         "is_benchmark": false
       },
       {
         "seq": 31,
-        "start_ms": 296006,
+        "start_ms": 289298,
         "end_ms": 299131,
-        "hint_ko": "(2년마다) 그들의 삶에 대한 질문지를 또 보낸다.",
+        "hint_ko": "2년마다 인내심 많고 헌신적인 연구진이 참가자들에게 전화해, 삶에 관한 질문지를 한 번 더 보내도 되는지 묻는다.",
         "is_benchmark": false
       },
       {
         "seq": 32,
+        "start_ms": 300048,
+        "end_ms": 307506,
+        "hint_ko": "보스턴 도심 출신 참가자들은 \"왜 자꾸 나를 연구하려는 거예요? 내 인생은 그렇게 흥미롭지 않은데요.\"라고 묻곤 한다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 33,
         "start_ms": 308589,
         "end_ms": 310964,
         "hint_ko": "하버드 출신들은 그런 질문(왜 계속 연구하냐)을 하지 않는다.",
         "is_benchmark": false
       },
       {
-        "seq": 33,
+        "seq": 34,
         "start_ms": 320923,
         "end_ms": 326736,
         "hint_ko": "삶을 가장 분명하게 보기 위해 질문지만 보내지는 않는다.",
         "is_benchmark": false
       },
       {
-        "seq": 34,
+        "seq": 35,
         "start_ms": 326756,
         "end_ms": 329214,
         "hint_ko": "그들의 거실에서 면담한다.",
         "is_benchmark": false
       },
       {
-        "seq": 35,
+        "seq": 36,
         "start_ms": 329256,
         "end_ms": 332173,
         "hint_ko": "주치의에게서 의료 기록을 받는다.",
         "is_benchmark": false
       },
       {
-        "seq": 36,
+        "seq": 37,
         "start_ms": 332214,
         "end_ms": 336423,
         "hint_ko": "피를 뽑고, 뇌를 촬영하고, 자녀들과 이야기한다.",
         "is_benchmark": false
       },
       {
-        "seq": 37,
+        "seq": 38,
         "start_ms": 336464,
         "end_ms": 341694,
         "hint_ko": "아내와 가장 깊은 걱정을 이야기하는 모습을 영상으로 찍는다.",
         "is_benchmark": false
       },
       {
-        "seq": 38,
+        "seq": 39,
         "start_ms": 363714,
         "end_ms": 369339,
         "hint_ko": "교훈은 돈이나 명성, 더 열심히 일하는 것에 관한 게 아니다.",
         "is_benchmark": false
       },
       {
-        "seq": 39,
-        "start_ms": 370506,
-        "end_ms": 376819,
-        "hint_ko": "75년 연구에서 얻은 가장 분명한 메시지는 이것이다.",
-        "is_benchmark": false
-      },
-      {
         "seq": 40,
-        "start_ms": 376839,
+        "start_ms": 370506,
         "end_ms": 382048,
-        "hint_ko": "좋은 관계가 우리를 더 행복하고 건강하게 한다. 그게 전부다.",
+        "hint_ko": "75년 연구에서 얻은 가장 분명한 메시지는 이것이다. 좋은 관계가 우리를 더 행복하고 건강하게 한다. 그게 전부다.",
         "is_benchmark": false
       },
       {
@@ -4947,50 +4870,50 @@
       {
         "seq": 43,
         "start_ms": 393506,
-        "end_ms": 400256,
-        "hint_ko": "가족, 친구, 공동체와 더 많이 연결된 사람들은",
+        "end_ms": 408381,
+        "hint_ko": "가족, 친구, 공동체와 더 많이 연결된 사람은 덜 연결된 사람보다 더 행복하고, 몸이 더 건강하고, 더 오래 산다.",
         "is_benchmark": false
       },
       {
         "seq": 44,
-        "start_ms": 400298,
-        "end_ms": 408381,
-        "hint_ko": "더 행복하고, 몸이 더 건강하고, 덜 연결된 사람보다 오래 산다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 45,
         "start_ms": 408423,
         "end_ms": 411819,
         "hint_ko": "그리고 외로움은 독과 같다.",
         "is_benchmark": false
       },
       {
+        "seq": 45,
+        "start_ms": 411839,
+        "end_ms": 420214,
+        "hint_ko": "원하는 것보다 더 고립된 사람은 덜 행복하다고 느낀다.",
+        "is_benchmark": false
+      },
+      {
         "seq": 46,
-        "start_ms": 453214,
-        "end_ms": 457839,
-        "hint_ko": "(둘째,) 친구 수가 아니라 가까운 관계의 질이 중요하다.",
+        "start_ms": 430048,
+        "end_ms": 437881,
+        "hint_ko": "슬픈 사실은, 언제 조사해도 미국인 다섯 명 중 한 명 이상이 외롭다고 답한다는 것이다.",
         "is_benchmark": false
       },
       {
         "seq": 47,
+        "start_ms": 449673,
+        "end_ms": 457839,
+        "hint_ko": "그리고 결혼 같은 관계에 있느냐 없느냐가 아니라, 가까운 관계의 질이 중요하다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 48,
         "start_ms": 458548,
         "end_ms": 463339,
         "hint_ko": "갈등 속에서 사는 것은 건강에 정말 나쁘다.",
         "is_benchmark": false
       },
       {
-        "seq": 48,
-        "start_ms": 463381,
-        "end_ms": 467339,
-        "hint_ko": "예를 들어 애정 없이 다툼이 많은 결혼은",
-        "is_benchmark": false
-      },
-      {
         "seq": 49,
-        "start_ms": 467381,
+        "start_ms": 463381,
         "end_ms": 473131,
-        "hint_ko": "건강에 아주 나쁘고, 어쩌면 이혼보다 더 나쁘다.",
+        "hint_ko": "예를 들어 애정이 별로 없는 갈등 많은 결혼은 건강에 아주 나쁘고, 어쩌면 이혼보다 더 나쁠 수도 있다.",
         "is_benchmark": false
       },
       {
@@ -5002,16 +4925,16 @@
       },
       {
         "seq": 51,
-        "start_ms": 485714,
+        "start_ms": 477964,
         "end_ms": 490923,
-        "hint_ko": "누가 행복하고 건강한 80대가 될지, 누가 아닐지 (중년의 무엇으로 알 수 있을까?)",
+        "hint_ko": "참가자들을 80대까지 추적한 뒤, 중년 시절을 되돌아보며 누가 행복하고 건강한 80대가 될지 예측할 수 있는지 알아보고 싶었다.",
         "is_benchmark": false
       },
       {
         "seq": 52,
-        "start_ms": 500631,
+        "start_ms": 491673,
         "end_ms": 503528,
-        "hint_ko": "그들이 어떻게 늙어 갈지 예측한 것은 (콜레스테롤이 아니었다).",
+        "hint_ko": "50세 때의 정보를 모두 모아 보니, 어떻게 늙어 갈지를 예측한 것은 중년의 콜레스테롤 수치가 아니었다.",
         "is_benchmark": false
       },
       {
@@ -5037,30 +4960,30 @@
       },
       {
         "seq": 56,
-        "start_ms": 531506,
+        "start_ms": 522506,
         "end_ms": 533506,
-        "hint_ko": "(몸이 가장 아픈 날에도) 기분은 여전히 행복했다.",
+        "hint_ko": "가장 행복하게 짝을 이룬 남녀들은 80대에 몸이 더 아픈 날에도 기분은 똑같이 행복했다고 말했다.",
         "is_benchmark": false
       },
       {
         "seq": 57,
         "start_ms": 554464,
         "end_ms": 563006,
-        "hint_ko": "80대에 다른 사람과 든든하게 연결된 관계에 있으면 보호가 된다.",
+        "hint_ko": "80대에 서로 믿고 기댈 수 있는 관계에 있으면 보호 효과가 있다.",
         "is_benchmark": false
       },
       {
         "seq": 58,
         "start_ms": 563047,
-        "end_ms": 569172,
-        "hint_ko": "필요할 때 상대를 정말 믿고 기댈 수 있다고 느끼는 관계에 있는 사람들은",
+        "end_ms": 572902,
+        "hint_ko": "어려울 때 상대에게 정말 기댈 수 있다고 느끼는 관계에 있는 사람은 기억력이 더 오래 또렷하게 유지된다.",
         "is_benchmark": false
       },
       {
         "seq": 59,
-        "start_ms": 569214,
-        "end_ms": 572902,
-        "hint_ko": "기억력이 더 오래 또렷하게 유지된다.",
+        "start_ms": 572922,
+        "end_ms": 581506,
+        "hint_ko": "반면 상대에게 기댈 수 없다고 느끼는 관계에 있는 사람은 기억력이 더 일찍 떨어진다.",
         "is_benchmark": false
       },
       {
@@ -5072,23 +4995,23 @@
       },
       {
         "seq": 61,
-        "start_ms": 594547,
-        "end_ms": 600006,
-        "hint_ko": "힘들 때 서로 다퉈도, 그 다툼이 기억력에 해를 주지 않았다.",
+        "start_ms": 586006,
+        "end_ms": 591339,
+        "hint_ko": "80대 부부 중에는 날마다 티격태격하는 부부도 있었다.",
         "is_benchmark": false
       },
       {
         "seq": 62,
-        "start_ms": 601589,
-        "end_ms": 610047,
-        "hint_ko": "가깝고 좋은 관계가 건강과 행복에 좋다는 이 메시지는",
+        "start_ms": 591381,
+        "end_ms": 600006,
+        "hint_ko": "하지만 힘들 때 서로 정말 기댈 수 있다고 느끼는 한, 그런 말다툼은 기억력에 해를 끼치지 않았다.",
         "is_benchmark": false
       },
       {
         "seq": 63,
-        "start_ms": 610089,
+        "start_ms": 601589,
         "end_ms": 613006,
-        "hint_ko": "아주 오래된 지혜다.",
+        "hint_ko": "가깝고 좋은 관계가 건강과 행복에 좋다는 이 메시지는 아주 오래된 지혜다.",
         "is_benchmark": false
       },
       {
@@ -5100,16 +5023,16 @@
       },
       {
         "seq": 65,
-        "start_ms": 627339,
-        "end_ms": 634486,
-        "hint_ko": "관계는 어지럽고 복잡하고, 가족과 친구를 챙기는 일은 힘들다.",
+        "start_ms": 619047,
+        "end_ms": 626381,
+        "hint_ko": "우리가 정말 원하는 것은 삶을 좋게 만들고 계속 그렇게 유지해 줄 손쉬운 해결책이다.",
         "is_benchmark": false
       },
       {
         "seq": 66,
-        "start_ms": 634506,
+        "start_ms": 627339,
         "end_ms": 637172,
-        "hint_ko": "멋지거나 화려하지도 않다.",
+        "hint_ko": "관계는 복잡하고 엉망일 때가 많으며, 가족과 친구를 챙기는 수고는 멋지거나 화려하지 않다.",
         "is_benchmark": false
       },
       {
@@ -5122,29 +5045,29 @@
       {
         "seq": 68,
         "start_ms": 640547,
-        "end_ms": 645611,
-        "hint_ko": "75년 연구에서 은퇴 후 가장 행복했던 사람들은",
+        "end_ms": 651464,
+        "hint_ko": "75년 연구에서 은퇴 후 가장 행복했던 사람들은 직장 동료 대신 새로운 놀이 친구를 적극적으로 만든 사람들이었다.",
         "is_benchmark": false
       },
       {
         "seq": 69,
-        "start_ms": 645631,
-        "end_ms": 651464,
-        "hint_ko": "직장 동료 대신 새로운 놀이 친구를 적극적으로 만든 사람들이었다.",
+        "start_ms": 651506,
+        "end_ms": 666089,
+        "hint_ko": "최근 조사의 밀레니얼 세대처럼, 많은 참가자도 젊은 시절에는 좋은 삶을 위해 명성과 부와 큰 성취를 좇아야 한다고 정말 믿었다.",
         "is_benchmark": false
       },
       {
         "seq": 70,
         "start_ms": 666131,
-        "end_ms": 670297,
-        "hint_ko": "하지만 75년 동안 우리 연구는 거듭 보여 줬다. (관계에 기댄 사람이 가장 잘 지냈다)",
+        "end_ms": 679256,
+        "hint_ko": "하지만 75년 동안 우리 연구는 가족, 친구, 공동체와의 관계에 마음을 쏟은 사람들이 가장 잘 지냈다는 것을 거듭 보여 줬다.",
         "is_benchmark": false
       },
       {
         "seq": 71,
         "start_ms": 683089,
         "end_ms": 686839,
-        "hint_ko": "당신이 25살이든 40살이든 60살이든,",
+        "hint_ko": "당신이 25살이든 40살이든 60살이든 생각해 보자.",
         "is_benchmark": false
       },
       {
@@ -5164,36 +5087,36 @@
       {
         "seq": 74,
         "start_ms": 695589,
-        "end_ms": 701694,
-        "hint_ko": "화면 보는 시간을 사람과 보내는 시간으로 바꾸는 것처럼 간단할 수도 있다.",
+        "end_ms": 708422,
+        "hint_ko": "화면 보는 시간을 사람과 보내는 시간으로 바꾸는 것처럼 간단할 수도 있고, 긴 산책이나 데이트처럼 함께 새로운 것을 하며 시들해진 관계에 활기를 불어넣는 것일 수도 있다.",
         "is_benchmark": false
       },
       {
         "seq": 75,
-        "start_ms": 701714,
-        "end_ms": 708422,
-        "hint_ko": "함께 새로운 일을 해서 시들해진 관계에 활기를 넣는 것. 긴 산책이나 데이트처럼.",
+        "start_ms": 709381,
+        "end_ms": 722089,
+        "hint_ko": "아니면 몇 년 동안 말을 안 한 가족에게 연락하는 것일 수도 있다. 흔한 가족 간 불화는 원한을 품은 사람에게 큰 상처를 남기기 때문이다.",
         "is_benchmark": false
       },
       {
         "seq": 76,
-        "start_ms": 717756,
-        "end_ms": 722089,
-        "hint_ko": "(오래된 원한은) 원한을 품은 사람에게 큰 해를 준다.",
-        "is_benchmark": false
-      },
-      {
-        "seq": 77,
         "start_ms": 724006,
         "end_ms": 727922,
         "hint_ko": "마크 트웨인의 말로 마무리하고 싶다.",
         "is_benchmark": false
       },
       {
-        "seq": 78,
+        "seq": 77,
         "start_ms": 729297,
-        "end_ms": 735589,
-        "hint_ko": "백여 년 전, 그는 자기 삶을 돌아보며 이렇게 썼다.",
+        "end_ms": 734297,
+        "hint_ko": "100여 년 전, 그는 자기 삶을 돌아보며",
+        "is_benchmark": false
+      },
+      {
+        "seq": 78,
+        "start_ms": 734339,
+        "end_ms": 745714,
+        "hint_ko": "이렇게 썼다. \"인생은 너무 짧아서 다투고, 사과하고, 속을 끓이고, 따질 시간이 없다.\"",
         "is_benchmark": false
       },
       {
@@ -5217,7 +5140,7 @@
     "title": "Why You Should Talk to Strangers",
     "speaker": "Kio Stark",
     "youtube_id": "rFpDK2KhAgw",
-    "duration_sec": 711,
+    "duration_sec": 712,
     "level": 3,
     "segments": [
       {
@@ -5292,9 +5215,9 @@
       },
       {
         "seq": 11,
-        "start_ms": 91667,
+        "start_ms": 82098,
         "end_ms": 94014,
-        "hint_ko": "(길을 빨리 건너려고 차도 쪽으로 한 발 나가 있었다) 그러면 더 빨리 건널 수 있을 것처럼.",
+        "hint_ko": "어느 날 길모퉁이에서 신호가 바뀌길 기다리고 있었다. 나는 뉴요커라서, 그러면 더 빨리 건널 수 있다는 듯 사실은 차도의 빗물 배수구 위에 서 있었다.",
         "is_benchmark": false
       },
       {
@@ -5348,9 +5271,9 @@
       },
       {
         "seq": 19,
-        "start_ms": 150360,
+        "start_ms": 143058,
         "end_ms": 153478,
-        "hint_ko": "(우리는 낯선 사람을) 믿을 수 없고, 우리를 해칠지도 모른다고 (배운다).",
+        "hint_ko": "정말 슬픈 건, 세계 여러 곳에서 우리가 낯선 사람은 원래 위험하고, 믿을 수 없고, 우리를 해칠 수도 있다고 배우며 자란다는 것이다.",
         "is_benchmark": false
       },
       {
@@ -5376,9 +5299,9 @@
       },
       {
         "seq": 23,
-        "start_ms": 194658,
+        "start_ms": 187773,
         "end_ms": 198428,
-        "hint_ko": "길에서 만나는 낯선 사람이 모두 좋은 뜻을 가진 건 아니라는 걸 안다.",
+        "hint_ko": "딸에게 그렇게 말할 때마다 다시 생각하게 된다. 진심이긴 하지만, 특히 여자로서 길에서 만나는 낯선 사람이 모두 좋은 뜻을 가진 건 아니라는 걸 알기 때문이다.",
         "is_benchmark": false
       },
       {
@@ -5397,23 +5320,23 @@
       },
       {
         "seq": 26,
+        "start_ms": 217970,
+        "end_ms": 224006,
+        "hint_ko": "생각해 보면, 분류 대신 직접 보고 느끼는 지각을 쓰는 건 말처럼 쉽지 않다.",
+        "is_benchmark": false
+      },
+      {
+        "seq": 27,
         "start_ms": 227693,
         "end_ms": 231765,
         "hint_ko": "사람에 관해서는 (분류가) 그 사람을 빨리 파악하는 지름길 같은 것이다.",
         "is_benchmark": false
       },
       {
-        "seq": 27,
-        "start_ms": 232900,
-        "end_ms": 240924,
-        "hint_ko": "남자, 여자, 젊은이, 노인, 피부색, 낯선 사람, 친구로 나누고,",
-        "is_benchmark": false
-      },
-      {
         "seq": 28,
-        "start_ms": 240948,
+        "start_ms": 232900,
         "end_ms": 243353,
-        "hint_ko": "그 상자 안의 정보를 쓴다.",
+        "hint_ko": "우리는 남자, 여자, 젊은이, 노인, 흑인, 갈색 피부, 백인, 낯선 사람, 친구를 보고, 그 상자(분류)에 든 정보를 쓴다.",
         "is_benchmark": false
       },
       {
@@ -5474,9 +5397,9 @@
       },
       {
         "seq": 37,
-        "start_ms": 294619,
+        "start_ms": 286003,
         "end_ms": 297761,
-        "hint_ko": "사회학자들이 '스쳐 가는 친밀감'이라고 부르는 것이다.",
+        "hint_ko": "친밀감과 낯선 사람이라니 직관에 조금 어긋나게 들리겠지만, 이런 짧은 만남은 사회학자들이 '스쳐 가는 친밀감'이라 부르는 느낌으로 이어질 수 있다.",
         "is_benchmark": false
       },
       {
@@ -5502,9 +5425,9 @@
       },
       {
         "seq": 41,
-        "start_ms": 359923,
+        "start_ms": 351240,
         "end_ms": 363915,
-        "hint_ko": "(이런 짧은 만남은) 친구나 가족만큼 우리에게 필요한 것을 준다.",
+        "hint_ko": "이 연구들에서 중요한 점은 이런 만남이 얼마나 의미 있을 수 있는지, 이 특별한 친밀감이 친구나 가족만큼이나 우리에게 필요한 무언가를 준다는 것이다.",
         "is_benchmark": false
       },
       {
@@ -5546,7 +5469,7 @@
         "seq": 47,
         "start_ms": 392550,
         "end_ms": 395939,
-        "hint_ko": "그들이 (우리를) 안다고 여기고, 마음을 읽어 주길 기대한다.",
+        "hint_ko": "그들이 내 마음을 안다고 여기고, 내 마음을 읽어 주길 기대한다.",
         "is_benchmark": false
       },
       {
@@ -5621,9 +5544,9 @@
       },
       {
         "seq": 58,
-        "start_ms": 483665,
+        "start_ms": 474533,
         "end_ms": 487016,
-        "hint_ko": "(지나가야 할 사람에게) \"실례합니다\"라고 말하느니 (다른 방법을 찾는다).",
+        "hint_ko": "덴마크 사람들 말로는, 많은 덴마크인이 낯선 사람에게 말 거는 걸 너무 싫어해서 비켜 달라고 '실례합니다'라고 하느니 차라리 내릴 정류장을 지나친다고 한다.",
         "is_benchmark": false
       },
       {
@@ -5663,9 +5586,9 @@
       },
       {
         "seq": 64,
-        "start_ms": 565145,
-        "end_ms": 569882,
-        "hint_ko": "(길거리 연주자나) 거리에서 연설하는 사람, 웃긴 옷을 입은 사람 (같은 '제3의 것').",
+        "start_ms": 556552,
+        "end_ms": 562364,
+        "hint_ko": "나와 낯선 사람이 있고, 둘 다 보고 한마디 할 수 있는 제3의 무언가가 있다.",
         "is_benchmark": false
       },
       {
@@ -5728,7 +5651,7 @@
         "seq": 73,
         "start_ms": 622548,
         "end_ms": 626430,
-        "hint_ko": "아주 용기가 필요한 일이지만, 보람도 크다.",
+        "hint_ko": "자신을 드러내는 일이라 마음이 약해질 수 있지만, 보람도 클 수 있다.",
         "is_benchmark": false
       },
       {

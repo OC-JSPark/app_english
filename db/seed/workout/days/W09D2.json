@@ -28,9 +28,10 @@
   ],
   "ted": {
     "talk_code": "ted_hill_less_stuff",
-    "listen_start_ms": 72260,
-    "listen_end_ms": 130240,
+    "listen_start_ms": 70260,
+    "listen_end_ms": 137240,
     "segment_seqs": [
+      7,
       8,
       9,
       10,
@@ -39,8 +40,7 @@
       13,
       14,
       15,
-      16,
-      17
+      16
     ]
   },
   "prompts": {

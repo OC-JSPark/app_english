@@ -36,7 +36,6 @@
     "listen_start_ms": 111566,
     "listen_end_ms": 180992,
     "segment_seqs": [
-      11,
       12,
       13,
       14,
@@ -45,7 +44,8 @@
       17,
       18,
       19,
-      20
+      20,
+      21
     ]
   },
   "prompts": {

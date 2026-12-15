@@ -28,9 +28,10 @@
   ],
   "ted": {
     "talk_code": "ted_wujec_marshmallow",
-    "listen_start_ms": 153257,
+    "listen_start_ms": 146257,
     "listen_end_ms": 202237,
     "segment_seqs": [
+      18,
       19,
       20,
       21,
@@ -39,8 +40,7 @@
       24,
       25,
       26,
-      27,
-      28
+      27
     ]
   },
   "prompts": {

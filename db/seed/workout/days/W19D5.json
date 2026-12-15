@@ -38,13 +38,13 @@
   ],
   "ted": {
     "talk_code": "ted_headlee_conversation",
-    "listen_start_ms": 59963,
+    "listen_start_ms": 41263,
     "listen_end_ms": 371163,
     "segment_seqs": [
-      3,
-      7,
+      1,
+      5,
       11,
-      15,
+      14,
       19,
       23,
       27,
