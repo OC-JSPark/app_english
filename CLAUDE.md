@@ -43,6 +43,7 @@ app_english/
 ├─ deploy/             운영 서버용 systemd 서비스(factory-api, DB 백업 타이머, 선택: 전용 cloudflared)·백업 스크립트·앱 설치 파일 빌드(build-app.sh)
 ├─ dist/               (git 제외) build-app.sh가 만든 APK/AAB 모음
 ├─ install.md          전체 구조(휴대폰 앱 → 도메인 → Cloudflare Tunnel → 이 PC) + 진행 순서 + 새 PC 설치 + 운영 서버 구축·앱 빌드·백업·업데이트 안내서
+├─ reboot.md           PC 재부팅 후 다시 켜기 (자동으로 켜지는 것 / 직접 켤 것 / 상태 확인)
 └─ docs/               PRD.md(workout 기획서), workout-api.md(API 예시), 개인정보처리방침 등
 ```
 
